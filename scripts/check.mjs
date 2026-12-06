@@ -86,6 +86,9 @@ for (const file of [...markdownFiles(join(ROOT, 'skills')), ...['README.md', 'CL
 const build = spawnSync(process.execPath, [join(ROOT, 'scripts/build.mjs'), '--check'], { encoding: 'utf8' });
 if (build.status !== 0) problems.push(build.stderr.trim());
 
+const pack = spawnSync(process.execPath, [join(ROOT, 'scripts/package.mjs'), '--check'], { encoding: 'utf8' });
+if (pack.status !== 0) problems.push(pack.stderr.trim());
+
 if (problems.length) {
   console.error(problems.join('\n'));
   console.error(`\ncheck: ${problems.length} problem${problems.length === 1 ? '' : 's'}`);

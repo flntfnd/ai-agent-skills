@@ -29,7 +29,7 @@ skills/bundled/                               one self-contained file per topic 
 scripts/build.mjs                             builds portable/, bundled/ and AGENTS.md
 scripts/check.mjs                             lint, plus a check that the generated files are current
 scripts/package.mjs                           zips portable/ for upload to the Claude apps
-dist/claude-desktop/                          one zip per skill (generated, not committed)
+dist/claude-desktop/                          one zip per skill for the Claude apps (generated)
 checks/                                       compiles every code sample, per language
 ```
 
@@ -135,12 +135,13 @@ Standalone Railway backend work that isn't behind a Next.js route: API servers, 
 - **`skills/portable/`** is for agents that find skills by their descriptions. Same skills, Agent Skills spec fields only, with the Claude-specific wording swapped out.
 - **`skills/bundled/`** is for agents that don't, or that won't follow a pointer from one skill to another. Local and personal models, mostly. Every topic file stands alone: the skill's rules, the topic, and whatever it needs from other skills copied in. Load one file, not the folder. `skills/bundled/INDEX.md` lists them.
 - **`AGENTS.md`** is `CLAUDE.md` for everyone else, with a skill index at the bottom for agents that need a routing table.
-- **`dist/claude-desktop/`** is for the Claude desktop and web apps, which can't read a skills folder on disk. `node scripts/package.mjs` zips each `skills/portable/` skill, reference files included, ready to upload. It's rebuilt from scratch on every run and ignored by git, so nothing there is ever stale in the repo. See Setup for the upload steps.
+- **`dist/claude-desktop/`** is for the Claude desktop and web apps, which can't read a skills folder on disk. Each zip is one `skills/portable/` skill, reference files included, ready to upload. `node scripts/package.mjs` rebuilds them, and the check fails if any zip's contents no longer match its skill, so the committed zips are always current. See Setup for the upload steps.
 
 Don't edit the generated files. Edit `skills/claude/` or `CLAUDE.md`, then:
 
 ```bash
 node scripts/build.mjs    # rebuild portable/, bundled/ and AGENTS.md
+node scripts/package.mjs  # rebuild the zips in dist/claude-desktop
 node scripts/check.mjs    # lint, and fail if anything generated is stale
 ```
 
@@ -182,13 +183,13 @@ cp CLAUDE.md ~/.claude/CLAUDE.md
 
 The skills are symlinks, so edits here are live with nothing to re-copy. `cp -r skills/claude/* ~/.claude/skills/` works too, but it only adds and overwrites: a retired skill stays installed until you delete it by hand.
 
-For the Claude desktop and web apps, which only see skills uploaded to your account:
+For the Claude desktop and web apps, which only see skills uploaded to your account, download the zips you want from [`dist/claude-desktop/`](dist/claude-desktop/). If you've changed a skill locally, rebuild them first:
 
 ```bash
-node scripts/package.mjs    # one zip per skill in dist/claude-desktop (ignored by git)
+node scripts/package.mjs    # one zip per skill in dist/claude-desktop
 ```
 
-Then upload each zip in Customize > Skills (+ > Create skill > Upload a skill). Code execution has to be on in Settings > Capabilities. Uploads belong to your account, so one upload covers both the desktop and web apps. They don't follow the repo: after changing a skill, re-run the script, delete the old version in Customize > Skills, and upload the new zip.
+Then upload each zip in Customize > Skills (+ > Create skill > Upload a skill). Code execution has to be on in Settings > Capabilities. Uploads belong to your account, so one upload covers both the desktop and web apps. They don't follow the repo: after a skill changes, take the new zip, delete the old version in Customize > Skills, and upload the new zip.
 
 For another agent, link `skills/portable/*` into wherever it reads skills and give it `AGENTS.md`:
 
