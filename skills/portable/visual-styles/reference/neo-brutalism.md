@@ -20,6 +20,8 @@ Identifiable at a glance by: hard flat offset shadows on cards and controls (off
 
 **Wrong if:** items are divider-separated rows instead of boxed cards, any shadow has blur above 0, the shadow is grey or translucent, hover and press are subtle tints, or any corner has a radius above 4px.
 
+**Wrong if (default rendition):** it's the generic template: the same saturated yellow, pink, and blue blocks with black boxes and offset shadows that any model produces for "bold." The fills come from the brand, and the loudness lands on this product's actual content: its numbers, its names, its primary action.
+
 ## Token Modifications
 
 ```

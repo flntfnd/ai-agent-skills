@@ -2,7 +2,7 @@
 
 Does the right skill load for a request a real person would type? An agent decides from `name`, `description` and `when_to_use` alone, so this is a test of those three fields.
 
-- `cases.json`: 87 requests, each with the skills that should load.
+- `cases.json`: 96 requests, each with the skills that should load.
 - `run.mjs`: runs them through Claude Code and reports what loaded.
 - `RESULTS.md`: the last recorded run, with a diagnosis for every failure.
 
@@ -14,7 +14,7 @@ Each case is one headless Claude Code session:
 claude -p "<prompt>" --output-format stream-json --verbose --tools Skill
 ```
 
-The runner reads the event stream and records every `Skill` tool call the model makes (`tool_use`, `name: "Skill"`, `input.skill`). That call is the real loading mechanism, not a stand-in for it. The session starts in an empty temp directory, with your user settings, plugins, and `~/.claude/CLAUDE.md` in place, so the ten skills compete with everything else you have installed.
+The runner reads the event stream and records every `Skill` tool call the model makes (`tool_use`, `name: "Skill"`, `input.skill`). That call is the real loading mechanism, not a stand-in for it. The session starts in an empty temp directory, with your user settings, plugins, and `~/.claude/CLAUDE.md` in place, so the twelve skills compete with everything else you have installed.
 
 A case passes when every skill in `expect` loaded and nothing else from the library loaded, apart from skills listed in `also_ok`. Skills from outside the library (the Figma plugin's, for example) are printed and ignored.
 
@@ -46,9 +46,9 @@ Other options: `--model`, `--concurrency` (default 4), `--max-turns` (default 6)
 
 Exit code: 0 when every case passed, 1 when a case failed, 2 when a run errored.
 
-`--set claude` tests what's installed in `~/.claude/skills`, so the symlinks from the main README have to be there. `--set portable` wraps `skills/portable` in a throwaway plugin, loads it with `--plugin-dir`, and switches the installed ten off for that run. The skills then show up as `portable:<name>`, which the runner strips.
+`--set claude` tests what's installed in `~/.claude/skills`, so the symlinks from the main README have to be there. `--set portable` wraps `skills/portable` in a throwaway plugin, loads it with `--plugin-dir`, and switches the installed twelve off for that run. The skills then show up as `portable:<name>`, which the runner strips.
 
-The runner passes `skillOverrides` for the ten skills on the command line. If your `~/.claude/settings.json` turns any of them off, it says so at the top of the run and tests them anyway. Your settings file isn't touched.
+The runner passes `skillOverrides` for the twelve skills on the command line. If your `~/.claude/settings.json` turns any of them off, it says so at the top of the run and tests them anyway. Your settings file isn't touched.
 
 ## What it can't tell you
 

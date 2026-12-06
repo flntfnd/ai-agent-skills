@@ -20,6 +20,8 @@ Identifiable at a glance by: a near-black, slightly blue background, neon accent
 
 **Wrong if:** the background is neutral dark grey, nothing glows, type is all proportional sans with no mono data treatment, cards are standard rounded cards with no edge treatment, corners exceed 4px, or glow is so widespread it signals nothing.
 
+**Wrong if (default rendition):** it's the dark-tech template: purple-to-cyan gradients, a cyan or violet neon with no reason, glow on every card. The accents come from this product's palette and its data. Glow marks what is live or needs attention, so a screen at rest is mostly unlit.
+
 ## Token Modifications
 
 ```

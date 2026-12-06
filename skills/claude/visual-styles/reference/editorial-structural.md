@@ -20,6 +20,8 @@ Identifiable at a glance by: an explicit column grid that's visible and respecte
 
 **Wrong if:** type is all one size or all sans-serif, layout is one centered column with no grid logic, sections are separated by color blocks or cards, the design lacks density, or corners exceed 4px.
 
+**Wrong if (default rendition):** it's the broadsheet template models reach for: Playfair or Newsreader with an italic display line, hairlines everywhere, and small tracked monospace labels. The serif list above is a starting set, not a pick. The face is chosen for this publication, labels follow the small-caps rule above, and the grid serves this content's real hierarchy rather than a newspaper costume.
+
 ## Token Modifications
 
 ```

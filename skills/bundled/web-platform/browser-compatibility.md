@@ -19,7 +19,8 @@ Load the one or two files the task needs. Not the whole set.
 | Topic | File |
 | --- | --- |
 | Markup rules, images, forms, dialog, popover, invoker commands | [reference/html.md](html.md) |
-| Layers, tokens, oklch, `@scope`, container and style queries, `:has()`, fluid type, anchor positioning, web motion rules | [reference/css.md](css.md) |
+| Layers, tokens, oklch, `@scope`, container and style queries, `:has()`, logical properties, fluid type, anchor positioning, web motion rules | [reference/css.md](css.md) |
+| Typography craft: measure, `text-wrap`, heading rhythm, tracking, `text-box` trim in controls, fallback font metrics, tabular numerals, themed selection, caret and scrollbars | [reference/typography.md](typography.md) |
 | Built-ins, Temporal, tsconfig, TypeScript rules | [reference/javascript-typescript.md](javascript-typescript.md) |
 | Cache Components and `"use cache"`, `proxy.ts`, async request APIs, Server Functions, revalidation, prefetching, images, fonts | [reference/nextjs.md](nextjs.md) |
 | Astro compiler rules, islands, content collections, server islands | [reference/astro.md](astro.md) |
@@ -147,6 +148,7 @@ In every current browser. The date is when the last engine shipped. Add 30 month
 | `RegExp.escape` | 2025-05 | |
 | Same-document view transitions, `view-transition-class` | 2025-10 | |
 | Invoker commands (`command`, `commandfor`) | 2025-12 | |
+| `scrollbar-color` | 2025-12 | Safari 26.2 was last. Colors only, width and shape stay native |
 | Navigation API | 2026-01 | |
 | Trusted Types | 2026-02 | |
 | `shape()` | 2026-02 | |
@@ -156,6 +158,7 @@ In every current browser. The date is when the last engine shipped. Add 30 month
 | Container style queries on custom properties | 2026-05 | Range syntax inside `style()` is missing in Safari |
 | `field-sizing` | 2026-06 | |
 | `sibling-index()`, `sibling-count()` | 2026-08 | |
+| `text-box`, `text-box-trim`, `text-box-edge` | 2026-08 | Firefox 154 was last. Firefox for Android may lag. Untrimmed text is the fallback |
 | Scroll-driven animations (`animation-timeline`, `scroll()`, `view()`) | 2026-10-27 | Firefox 159 was last. Keep the `@supports` wrapper until it's widely available |
 
 **Anchor positioning.** The working core (`anchor-name`, `anchor()`, `position-area`, `position-try-fallbacks`, `@position-try`, `anchor-size()`) is in Chrome 125+, Firefox 147+ and Safari 26+. webstatus.dev still lists the group as limited, because the newest initial value (`position-anchor: normal`) only landed in Chrome 151, Firefox 151 and Safari 27. Treat the core as newly available and keep a non-anchored position as the fallback.

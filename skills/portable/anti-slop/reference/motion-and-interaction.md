@@ -1,0 +1,51 @@
+# Motion and Interaction Tells
+
+Motion that performs activity instead of reporting it, and controls that look interactive but do nothing. The rule underneath all of them is in `AGENTS.md`: every animation has a behavioral purpose. These are the ones that never have one. Allowed motion, and how to build it, is `motion-design`.
+
+## Contents
+
+- [Fake Liveness](#fake-liveness)
+- [Decorative Motion](#decorative-motion)
+- [Fake Interactivity](#fake-interactivity)
+- [The Test](#the-test)
+
+## Fake Liveness
+
+| Tell | Legitimate version | Instead |
+| --- | --- | --- |
+| A pinging or pulsing dot beside a status ("All Systems Operational," "AI Engine Active," "Live") with nothing behind it | The dot is bound to real live data and changes when the state changes. Even then it's static at rest, and motion only marks a change | A static status badge component, or no status |
+| A status indicator in the navbar of a marketing page | A real status page link that reports the real state | Remove it |
+| Numbers counting up from zero when scrolled into view | None. The count-up animates a value that isn't changing | The number, set in place, with its source and date |
+| A progress bar at an arbitrary percentage ("94%") | Real progress of a real task | Remove it |
+| Typing effects or blinking cursors in a hero, simulating generation | The product's real output, captured | A real example of the output, static, labeled if synthetic |
+| Text "streaming" into a fake response on submit | The real feature, streaming its real response | Remove it |
+
+## Decorative Motion
+
+| Tell | Legitimate version | Instead |
+| --- | --- | --- |
+| Shimmer sweeps across buttons, pills, or skeleton-free content | A loading skeleton, while content is actually loading | Static controls. State changes on interaction only |
+| Rotating conic "border beams" around cards or buttons | None | A static border, if the component needs one |
+| Cursor-following spotlight glow on cards | None | Nothing. Hover state, if any, on the interactive element itself |
+| Hover lift on every card | A draggable or single-link card | No motion on static content |
+| Auto-scrolling marquees (logos, testimonials, ticker text) | A real live ticker whose content changes | A static row, or nothing. If it can't all be seen at once, it isn't proof |
+| Floating ambient orbs, drifting blobs, hue-spinning backgrounds | None | A still ground |
+| Cursor sparkle trails, emoji bursts on click or copy | None | The platform's normal feedback: a state change, a toast, a haptic |
+| The same fade-up on every section as it scrolls in | None | Content visible by default. If the page earns authored motion, one designed moment, per `motion-design` |
+| Underlines or strokes that draw themselves in on load | None | Static type |
+| Animated gradient text or gradient borders that shift hue | None | Solid color |
+
+## Fake Interactivity
+
+| Tell | Legitimate version | Instead |
+| --- | --- | --- |
+| A "Copy" button on a code block that shows a sparkle burst or "✨ Copied!" | A copy button with the platform's standard confirmation | Standard feedback: the label changes to "Copied" for a moment, announced to assistive tech |
+| A billing toggle that flips to a fabricated annual discount | A real annual price | Show the real prices |
+| A demo input that accepts anything and returns canned text | A real demo, or a clearly labeled recording | A captured real interaction, labeled |
+| Buttons that look primary but go nowhere ("Book a Demo" linked to `#`) | None | Every control does what its label says, or isn't there |
+
+## The Test
+
+For each moving or interactive thing, answer: what changed in the world that this motion reports? If the answer is "nothing, it makes the page feel alive," it's on this list. Live data, a user action, a navigation, and real loading are the only valid answers.
+
+Every motion that survives still honors Reduce Motion, per `motion-design`.

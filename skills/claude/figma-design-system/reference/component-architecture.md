@@ -41,6 +41,37 @@ Card:    Default, Hover, Pressed, Selected, Disabled
 
 Other stateful components take the subset of the button list that applies, plus their own. A toggle adds On/Off.
 
+**Collection states.** Anything that shows a set of items (list, grid, table, feed, search results) has these on top of its loaded state. "Empty" is five different screens, and each says something different:
+
+```
+Loading       skeleton in the loaded layout, not a centered spinner
+First use     never had anything: what goes here, why it matters, the one action that starts it
+Cleared       had items, I removed them: light touch, one way to start again
+No results    a search or filter matched nothing: name the query, offer to clear or change it
+No access     exists but I can't see it: why, and how to get access
+Load error    failed to load: what happened in plain words, and Retry
+Partial       some items loaded, some failed: show what loaded, mark what didn't
+```
+
+A collection that only has "Empty" ships the first-use screen to someone whose search missed, and the error screen to nobody.
+
+**Content stress.** Real content breaks components that placeholder content never touches. Every text-bearing component gets a frame with each of these before it's done, and the code gets the same cases as test fixtures:
+
+| Case | What it catches |
+| --- | --- |
+| A 100+ character name or title, one unbroken word included | Truncation rules, wrapping, layout pushed sideways |
+| A one-character value and an empty optional field | Collapsing containers, orphan labels and separators |
+| Emoji and combining characters in user text | Line height, baseline, width measured in code units instead of graphemes |
+| German or Finnish strings (about 30% longer) | Buttons and tabs that only fit English |
+| RTL (Arabic or Hebrew) | Mirrored layout, directional icons, physical left/right in code |
+| CJK text | Line breaking and fallback fonts |
+| The largest accessibility text size | Fixed heights, clipped labels |
+| 0, 1, and 1,000+ items | Pluralization, pagination, the long-scroll path |
+
+These aren't extra states. They're the same states with content the happy path never sends.
+
+Interaction stress is tested in code, not drawn: submit tapped ten times quickly, offline and slow network mid-action, a second finger added mid-drag, a drag released outside its control. Each one ends in a defined state, never a duplicate request or a control stuck half-moved.
+
 **Property names.** One meaning each, across the whole system:
 
 | Property | Values |

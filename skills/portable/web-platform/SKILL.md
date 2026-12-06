@@ -1,6 +1,6 @@
 ---
 name: web-platform
-description: "Web frontend reference for a Next.js on Vercel, Astro, and Supabase stack. Covers semantic HTML (dialog, popover, invoker commands, forms), custom CSS (cascade layers, oklch tokens, container and style queries, :has(), @scope, anchor positioning), TypeScript (strict tsconfig, Temporal), the Next.js App Router (Server Components, Cache Components and \"use cache\", proxy.ts, Server Functions, revalidation), Astro (islands, content collections, server islands), Supabase through @supabase/ssr (publishable key, RLS, getClaims), WCAG 2.2 AA accessibility, mobile web and PWA, Core Web Vitals, security headers and CSP, Baseline browser support status, and visual techniques (blend modes, clip-path, filters, SVG, Canvas 2D). Use when building, reviewing, or debugging web pages, components, forms, layouts, routing, auth flows, or caching, when fixing performance, accessibility, or cross-browser problems, and when deciding whether a web platform feature is safe to ship."
+description: "Web frontend reference for Next.js on Vercel, Astro, and Supabase. Covers semantic HTML (dialog, popover, invoker commands, forms), custom CSS (cascade layers, oklch tokens, container and style queries, :has(), @scope, anchor positioning, logical properties), typography (measure, line breaks, text-box, font fallbacks), TypeScript (strict tsconfig, Temporal), the Next.js App Router (Server Components, Cache Components and \"use cache\", proxy.ts, Server Functions, revalidation), Astro (islands, content collections, server islands), Supabase through @supabase/ssr (publishable key, RLS, getClaims), WCAG 2.2 AA, mobile web and PWA, Core Web Vitals, security headers and CSP, Baseline browser support status, and visual techniques (blend modes, clip-path, SVG, Canvas 2D). Use when building, reviewing, or debugging web pages, components, forms, layouts, type, routing, auth, or caching, when fixing performance, accessibility, or cross-browser problems, and when deciding whether a web platform feature is safe to ship."
 ---
 
 # Web Platform
@@ -18,7 +18,8 @@ Load the one or two files the task needs. Not the whole set.
 | Topic | File |
 | --- | --- |
 | Markup rules, images, forms, dialog, popover, invoker commands | [reference/html.md](reference/html.md) |
-| Layers, tokens, oklch, `@scope`, container and style queries, `:has()`, fluid type, anchor positioning, web motion rules | [reference/css.md](reference/css.md) |
+| Layers, tokens, oklch, `@scope`, container and style queries, `:has()`, logical properties, fluid type, anchor positioning, web motion rules | [reference/css.md](reference/css.md) |
+| Typography craft: measure, `text-wrap`, heading rhythm, tracking, `text-box` trim in controls, fallback font metrics, tabular numerals, themed selection, caret and scrollbars | [reference/typography.md](reference/typography.md) |
 | Built-ins, Temporal, tsconfig, TypeScript rules | [reference/javascript-typescript.md](reference/javascript-typescript.md) |
 | Cache Components and `"use cache"`, `proxy.ts`, async request APIs, Server Functions, revalidation, prefetching, images, fonts | [reference/nextjs.md](reference/nextjs.md) |
 | Astro compiler rules, islands, content collections, server islands | [reference/astro.md](reference/astro.md) |

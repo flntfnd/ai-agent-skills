@@ -20,6 +20,7 @@ How I build design systems in Figma for iOS/iPadOS/macOS, Android, and Web, on t
 | Applying a visual style to an existing design (restructure, not a token swap) | [reference/applying-styles.md](applying-styles.md) |
 | Build-from-scratch and replicate-an-app order of operations, file structure, Dev Mode handoff, accessibility, anti-patterns | [reference/workflows-and-handoff.md](workflows-and-handoff.md) |
 | The four gates in full, how they scale with the task, the minimum screen set per platform | [reference/gates.md](gates.md) |
+| Screen composition: surface modes, the text budget, status badges in place of eyebrows, minimum spacing and type sizes, the wrong-if list | [reference/screen-composition.md](screen-composition.md) |
 | Figma facts that change: plan gates, limits, beta status, MCP tool and skill names, kit links, dated | [reference/platform-status.md](platform-status.md) |
 
 ### Gates
@@ -51,6 +52,16 @@ figma.currentPage.backgrounds = [{
 
 **Light and dark.** Light and Dark modes on the Semantic Color collection. Review every screen with its top frame set to each.
 
+### Screen Composition
+
+Three more rules, checked on every screen I didn't hand over finished. [reference/screen-composition.md](screen-composition.md) has the tables and the wrong-if list.
+
+1. **Text budget.** One headline, at most one supporting sentence, labels only where a value needs one. No text that describes the interface, no section labels over obvious content, no notes on the canvas. More only when I ask.
+2. **No eyebrows.** A small tinted or monospaced line above a headline is the tell of generated UI. State goes in a badge component with a container and an icon. Flow position goes in a step indicator. Otherwise nothing sits above the headline.
+3. **Room.** Fewer things, never smaller things. Phone minimums: 24 side margins, 20 card padding, 32 between sections, reading text at 17, nothing informational under 13. If it doesn't fit, cut it or let it scroll.
+
+Name the surface mode first: Operate (app screens), Read (docs, articles), or Persuade (landing, marketing). The rules are written for Operate. Read lifts the text budget inside the reading column, and Persuade allows display type past the minimums. Every screen also passes `anti-slop`: the catalog of AI tells that never ship unless I asked for them by name.
+
 ### Lanes
 
 This skill has Figma process and token names. Values and platform rules come from the skill that owns them.
@@ -58,12 +69,15 @@ This skill has Figma process and token names. Values and platform rules come fro
 | Need | Owner |
 | --- | --- |
 | The four gates and the minimum screen set | This skill ([reference/gates.md](gates.md)) |
+| Text budget, status elements, minimum room on a screen | This skill ([reference/screen-composition.md](screen-composition.md)) |
 | Palette values and which primitive each semantic role aliases | `color-system` |
 | Apple type sizes, system colors, the Liquid Glass rule and look, OS versions | `apple-platform` |
 | Material color roles, shape scale, window size classes, library versions | `android-platform` |
 | Web tokens in CSS, breakpoints in code | `web-platform` |
 | Motion token names and values | `motion-design` |
 | The style catalog | `visual-styles` |
+| Originating a direction when I hand the look over, and the 🧪 Directions page | `design-exploration` |
+| AI tells that never ship, and the pre-ship check | `anti-slop` |
 
 ### Session Start
 
@@ -134,6 +148,37 @@ Card:    Default, Hover, Pressed, Selected, Disabled
 ```
 
 Other stateful components take the subset of the button list that applies, plus their own. A toggle adds On/Off.
+
+**Collection states.** Anything that shows a set of items (list, grid, table, feed, search results) has these on top of its loaded state. "Empty" is five different screens, and each says something different:
+
+```
+Loading       skeleton in the loaded layout, not a centered spinner
+First use     never had anything: what goes here, why it matters, the one action that starts it
+Cleared       had items, I removed them: light touch, one way to start again
+No results    a search or filter matched nothing: name the query, offer to clear or change it
+No access     exists but I can't see it: why, and how to get access
+Load error    failed to load: what happened in plain words, and Retry
+Partial       some items loaded, some failed: show what loaded, mark what didn't
+```
+
+A collection that only has "Empty" ships the first-use screen to someone whose search missed, and the error screen to nobody.
+
+**Content stress.** Real content breaks components that placeholder content never touches. Every text-bearing component gets a frame with each of these before it's done, and the code gets the same cases as test fixtures:
+
+| Case | What it catches |
+| --- | --- |
+| A 100+ character name or title, one unbroken word included | Truncation rules, wrapping, layout pushed sideways |
+| A one-character value and an empty optional field | Collapsing containers, orphan labels and separators |
+| Emoji and combining characters in user text | Line height, baseline, width measured in code units instead of graphemes |
+| German or Finnish strings (about 30% longer) | Buttons and tabs that only fit English |
+| RTL (Arabic or Hebrew) | Mirrored layout, directional icons, physical left/right in code |
+| CJK text | Line breaking and fallback fonts |
+| The largest accessibility text size | Fixed heights, clipped labels |
+| 0, 1, and 1,000+ items | Pluralization, pagination, the long-scroll path |
+
+These aren't extra states. They're the same states with content the happy path never sends.
+
+Interaction stress is tested in code, not drawn: submit tapped ten times quickly, offline and slow network mid-action, a second finger added mid-drag, a drag released outside its control. Each one ends in a defined state, never a duplicate request or a control stuck half-moved.
 
 **Property names.** One meaning each, across the whole system:
 

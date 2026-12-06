@@ -19,6 +19,8 @@ skills/claude/rust-conventions/SKILL.md       Rust                      (service
 skills/claude/backend-conventions/SKILL.md    Railway backend services  (API servers, workers, cron; non-Next.js)
 skills/claude/figma-design-system/SKILL.md    Figma design systems      (process, gates, token naming)
 skills/claude/visual-styles/SKILL.md          15 visual styles          (all platforms)
+skills/claude/design-exploration/SKILL.md     Agent-originated design   (only when I hand over the look)
+skills/claude/anti-slop/SKILL.md              AI tells that never ship  (visual, motion, copy, proof, code)
 skills/claude/color-system/SKILL.md           Curated color library     (Swiss + Bauhaus + modernist)
 skills/claude/code-audit/SKILL.md             Audit checklists
 
@@ -41,7 +43,7 @@ The old version was retired outright rather than patched in place. Everything ac
 
 Two consequences that shaped the new structure:
 
-- **The manual routing lines are gone.** They're redundant with the discovery mechanism and can actively fight it. If a skill isn't triggering when it should, the fix is a sharper `description`, not a `CLAUDE.md` line telling Claude to read it. `CLAUDE.md` now holds only what's true on every task regardless of what Claude decides is relevant: stack, lane rules, platform target pins, and floor-level code/UI/motion/privacy rules. 
+- **The manual routing lines are gone.** They're redundant with the discovery mechanism and can actively fight it. If a skill isn't triggering when it should, the fix is a sharper `description`, not a `CLAUDE.md` line telling Claude to read it. `CLAUDE.md` now holds only what's true on every task regardless of what Claude decides is relevant: stack, lane rules, platform target pins, the design-fidelity rule and its one exception, and floor-level code, UI, screen-composition, AI-tell, motion, and privacy rules. 
 - **Every file over ~500 lines got split.** `SKILL.md` is the table of contents; the detail moved into topic-scoped `reference/` files one level deep (`visual-styles`, for instance, went from one 1,567-line file to a short `SKILL.md` plus one reference file per style). This is the biggest single quality change in this pass. It's the difference between Claude loading the whole Apple skill to answer a Liquid Glass question and loading only `reference/liquid-glass.md`.
 
 ---
@@ -61,6 +63,12 @@ Every topic has one owner. The other skills point at it. They don't keep their o
 | Supabase secret key, JWT verification | `backend-conventions` |
 | Rust CI commands | `rust-conventions`. `code-audit` runs them, it doesn't redefine them. |
 | Design-file gates and the minimum screen set | `figma-design-system` (`reference/gates.md`) |
+| Surface modes, text budget, status badges in place of eyebrows, minimum spacing and type on a screen | `figma-design-system` (`reference/screen-composition.md`) |
+| AI tells that never ship, the override rule, grep patterns, the makeover and cover tests | `anti-slop` |
+| Collection empty states and content stress cases | `figma-design-system` (`reference/component-architecture.md`) |
+| Web typography craft (measure, line breaks, `text-box`, fallback metrics) | `web-platform` (`reference/typography.md`) |
+| UX heuristic critique | `code-audit` (`reference/ux-critique.md`) |
+| Originating a direction when I hand over the look: the rut list, the roll, the direction contract, the fresh-context review | `design-exploration` |
 
 Version numbers and anything else that moves fast live in one dated place per skill. Nowhere else.
 
@@ -78,7 +86,7 @@ Jetpack Compose, Material 3 Expressive, current stable Android. M3 color roles a
 
 ### `web-platform`
 
-Semantic HTML, custom CSS, TypeScript, Next.js App Router (Cache Components, `"use cache"`, `proxy.ts`), Astro (content collections, server islands), and Supabase through `@supabase/ssr` with the Vercel/Railway lane rules enforced in actual code patterns. Advanced visual techniques (blend modes, clip-path, SVG, Canvas 2D), security headers, Core Web Vitals, WCAG 2.2. The largest skill in the library, split into reference files by subtopic. `reference/browser-compatibility.md` is the one answer to "is this safe to ship."
+Semantic HTML, custom CSS, TypeScript, Next.js App Router (Cache Components, `"use cache"`, `proxy.ts`), Astro (content collections, server islands), and Supabase through `@supabase/ssr` with the Vercel/Railway lane rules enforced in actual code patterns. Typography craft in `reference/typography.md`: measure, `text-wrap`, heading rhythm, `text-box` trim in controls, fallback font metrics, tabular numerals, themed browser surfaces. Advanced visual techniques (blend modes, clip-path, SVG, Canvas 2D), security headers, Core Web Vitals, WCAG 2.2. The largest skill in the library, split into reference files by subtopic. `reference/browser-compatibility.md` is the one answer to "is this safe to ship."
 
 ### `motion-design`
 
@@ -86,11 +94,19 @@ Cross-platform animation: the spring-vs-ease decision, duration bounds, and redu
 
 ### `figma-design-system`
 
-My opinionated design-system process, not MCP tool mechanics. It explicitly defers mechanical `use_figma`/`get_design_context` call syntax to the installed `figma:figma-use` plugin skills rather than duplicating them. Carries the four hard gates for design-file work: dark canvas first, no empty pages/frames plus the minimum screen set (Auth, Home w/ 4 states, Detail, Settings, Nav shell), token names must match the codebase, both light and dark mode required. `reference/gates.md` has the reasons and how the gates scale, from a full system build down to a one-off edit. Also the single definition of token naming for the whole library. Figma plan gates, limits, and tool names are dated in `reference/platform-status.md`.
+My opinionated design-system process, not MCP tool mechanics. It explicitly defers mechanical `use_figma`/`get_design_context` call syntax to the installed `figma:figma-use` plugin skills rather than duplicating them. Carries the four hard gates for design-file work: dark canvas first, no empty pages/frames plus the minimum screen set (Auth, Home w/ 4 states, Detail, Settings, Nav shell), token names must match the codebase, both light and dark mode required. `reference/gates.md` has the reasons and how the gates scale, from a full system build down to a one-off edit. Also the single definition of token naming for the whole library. `reference/screen-composition.md` holds the three composition rules: keep informational text to a minimum, build status as a badge component and never as an eyebrow line, and give screens room by cutting content, not by shrinking type or spacing. It also names the surface mode (Operate, Read, Persuade) that decides where those rules bend, and points to `anti-slop` for everything else a model reaches for unasked. `reference/component-architecture.md` has the five distinct empty states every collection needs and the content stress cases (long, RTL, CJK, enlarged text, 1,000+ items). Figma plan gates, limits, and tool names are dated in `reference/platform-status.md`.
 
 ### `visual-styles`
 
-15 distinct visual languages (Neo-Minimalism, Neo-Brutalism, Brutalism Pure, Liquid Glass, Glassmorphism, Neumorphism, Claymorphism, Kinetic Typography, Futuristic/Sci-Fi, Bento Grid, Editorial/Structural, Organic/Biomorphic, Texture/Tactile, Retro Computing, Calm/Anti-Distraction), each with its own reference file: Visual Signature, "Wrong if" checklist, token modifications, component rules, accessibility, and iOS/Android/Web implementation code. `SKILL.md` only routes. Each style file is self-contained, so one style loads one file.
+15 distinct visual languages (Neo-Minimalism, Neo-Brutalism, Brutalism Pure, Liquid Glass, Glassmorphism, Neumorphism, Claymorphism, Kinetic Typography, Futuristic/Sci-Fi, Bento Grid, Editorial/Structural, Organic/Biomorphic, Texture/Tactile, Retro Computing, Calm/Anti-Distraction), each with its own reference file: Visual Signature, "Wrong if" checklist, token modifications, component rules, accessibility, and iOS/Android/Web implementation code. `SKILL.md` only routes. Each style file is self-contained, so one style loads one file. Four of them (Neo-Minimalism, Editorial, Futuristic, Neo-Brutalism) are also the looks models drift to unprompted, so those files carry an extra "Wrong if (default rendition)" line: the style with nothing of the product in it fails.
+
+### `design-exploration`
+
+The one time the agent designs instead of implementing, and only when I explicitly hand over the look. An agent left to its own taste lands on the same few looks every time, so the process is built against that. It derives seven candidate directions from the audience's world (never the product category, never the four looks models drift to). A shell one-liner reading `/dev/urandom` assigns one, so the agent's favorite doesn't win by default, and deals two challengers from `visual-styles`. Each challenger gets a verdict, and even a declined one has to lend the assigned direction one discipline. Three directions go into Figma as frames on a `🧪 Directions` page, on a variable collection with one mode per direction: assigned, strongest alternate, and the category standard played straight. I pick. The pick is written as a six-block contract, formalized through `figma-design-system` into real tokens and screens, and from there normal fidelity applies. A subagent with no history reviews the result against the contract and returns ship, fix, rebuild, or recapture, with bounded correction rounds. `reference/mode-reach.md` limits how far a direction reaches: on working screens and on native platforms, it lends type, palette, density, and one signature move, never navigation or controls.
+
+### `anti-slop`
+
+The patterns that make work read as unattended model output, and the rule that none of them ship. Five families, one reference file each: visual (purple-to-cyan gradients, gradient text, glow and orbs, glass cards, nested cards, colored side stripes, emoji squircles, eyebrow pills, the one italic serif word, marker underlines, bento by default), motion and interaction (pulsing status dots tied to nothing, shimmer, rotating border beams, count-up stats, marquees, fake AI input bars), copy (negative parallelism, false reveals, fragment triads, the hype vocabulary, emoji in text), fake proof (invented testimonials, borrowed logos, made-up metrics), and code (emoji and narration in comments, hype in logs). Each tell has its legitimate version and what to do instead, with SwiftUI and Compose equivalents. A ban lifts only when I name the thing or a chosen style is built on it. Fake proof never ships as real, even on request. `reference/detection.md` has `rg` patterns (each one tested against real generated pages and native samples), the makeover test (would ten stock edits turn a plain page into this?), and the cover test (hide the name: could it be any product?). The rule's floor is in `CLAUDE.md` because a skill only loads when its description matches.
 
 ### `color-system`
 
@@ -98,7 +114,7 @@ Named primitives from Swiss International Style poster design and the Bauhaus pr
 
 ### `code-audit`
 
-Report-only audit checklist in six categories: code, UI/design-system coherence, audio thread, security, Figma file handoff, and the Rust toolchain gates. One severity scheme (critical, warning, minor) and one report format. It finds and reports. It doesn't fix unless asked.
+Report-only audit checklist in seven categories: code, UI/design-system coherence, audio thread, security, Figma file handoff, the Rust toolchain gates, and a UX critique that runs only when asked (Nielsen's ten heuristics scored 0 to 4, plus a cognitive-load count, in `reference/ux-critique.md`). The UI pass runs the `anti-slop` checks, and the code pass flags emoji and narration in comments and logs. Fake proof on a shipping surface is critical. One severity scheme (critical, warning, minor) and one report format. It finds and reports. It doesn't fix unless asked.
 
 ### `rust-conventions`
 

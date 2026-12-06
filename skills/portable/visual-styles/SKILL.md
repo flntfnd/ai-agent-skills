@@ -19,6 +19,8 @@ When a style IS specified, a project has exactly one. Pick it before touching to
 
 The test: if someone sees a thumbnail and can't immediately name the style, the implementation is wrong. Read the chosen file's Visual Signature first. Fix structure before tokens.
 
+**Four styles double as the default look.** Neo-Minimalism, Editorial / Structural, Futuristic / Sci-Fi, and Neo-Brutalism are also where a model lands on its own when a brief leaves the look open: cream and serif, broadsheet hairlines, neon on near-black, offset-shadow blocks. Chosen on purpose, they're fine. The failure is the generic rendition, the style's look with nothing of the product in it. Those four files each carry a "Wrong if (default rendition)" line. The thumbnail test has a second half: name the style, then name the product.
+
 **Loading pattern.** Identify the style below, then load that one reference file and nothing else from this skill. Every file has the same sections in the same order: Visual Signature (structural requirements, "Wrong if"), Token Modifications, Component Rules, Accessibility, Platform Implementation (signature technique, then one sample each for iOS / SwiftUI, Android / Compose, Web).
 
 All three platforms are first-class targets for every style except Liquid Glass, which is an Apple system material.
@@ -91,4 +93,4 @@ These hold for every style on every platform. Reference files add only what is s
 
 ## Related Skills
 
-This skill doesn't load these; name the ones a task needs up front. Beyond the token owners above: `apple-platform` owns Liquid Glass, SwiftUI Canvas, and Metal shader modifiers; `android-platform` owns Material 3 theming, Compose Canvas, AGSL, and RenderEffect; `motion-design` also covers GSAP, Three.js, and shaders.
+This skill doesn't load these; name the ones a task needs up front. `design-exploration` deals two of these styles as challengers when I hand an agent the look, so every style file has to stand on its own as a system, not only as a skin. `anti-slop` bans many patterns some styles are built on (glass, glow, bento tiles, offset shadows). A style I chose lifts the ban for its own signature only. Beyond the token owners above: `apple-platform` owns Liquid Glass, SwiftUI Canvas, and Metal shader modifiers; `android-platform` owns Material 3 theming, Compose Canvas, AGSL, and RenderEffect; `motion-design` also covers GSAP, Three.js, and shaders.

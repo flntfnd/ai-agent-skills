@@ -11,8 +11,8 @@ import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(HERE, '..', '..');
 const SKILLS = [
-  'android-platform', 'apple-platform', 'backend-conventions', 'code-audit', 'color-system',
-  'figma-design-system', 'motion-design', 'rust-conventions', 'visual-styles', 'web-platform',
+  'android-platform', 'anti-slop', 'apple-platform', 'backend-conventions', 'code-audit', 'color-system',
+  'design-exploration', 'figma-design-system', 'motion-design', 'rust-conventions', 'visual-styles', 'web-platform',
 ];
 const DEFAULT_SAMPLE = 12;
 const PLUGIN_NAME = 'portable';

@@ -20,6 +20,7 @@ How I build design systems in Figma for iOS/iPadOS/macOS, Android, and Web, on t
 | Applying a visual style to an existing design (restructure, not a token swap) | [reference/applying-styles.md](applying-styles.md) |
 | Build-from-scratch and replicate-an-app order of operations, file structure, Dev Mode handoff, accessibility, anti-patterns | [reference/workflows-and-handoff.md](workflows-and-handoff.md) |
 | The four gates in full, how they scale with the task, the minimum screen set per platform | [reference/gates.md](gates.md) |
+| Screen composition: surface modes, the text budget, status badges in place of eyebrows, minimum spacing and type sizes, the wrong-if list | [reference/screen-composition.md](screen-composition.md) |
 | Figma facts that change: plan gates, limits, beta status, MCP tool and skill names, kit links, dated | [reference/platform-status.md](platform-status.md) |
 
 ### Gates
@@ -51,6 +52,16 @@ figma.currentPage.backgrounds = [{
 
 **Light and dark.** Light and Dark modes on the Semantic Color collection. Review every screen with its top frame set to each.
 
+### Screen Composition
+
+Three more rules, checked on every screen I didn't hand over finished. [reference/screen-composition.md](screen-composition.md) has the tables and the wrong-if list.
+
+1. **Text budget.** One headline, at most one supporting sentence, labels only where a value needs one. No text that describes the interface, no section labels over obvious content, no notes on the canvas. More only when I ask.
+2. **No eyebrows.** A small tinted or monospaced line above a headline is the tell of generated UI. State goes in a badge component with a container and an icon. Flow position goes in a step indicator. Otherwise nothing sits above the headline.
+3. **Room.** Fewer things, never smaller things. Phone minimums: 24 side margins, 20 card padding, 32 between sections, reading text at 17, nothing informational under 13. If it doesn't fit, cut it or let it scroll.
+
+Name the surface mode first: Operate (app screens), Read (docs, articles), or Persuade (landing, marketing). The rules are written for Operate. Read lifts the text budget inside the reading column, and Persuade allows display type past the minimums. Every screen also passes `anti-slop`: the catalog of AI tells that never ship unless I asked for them by name.
+
 ### Lanes
 
 This skill has Figma process and token names. Values and platform rules come from the skill that owns them.
@@ -58,12 +69,15 @@ This skill has Figma process and token names. Values and platform rules come fro
 | Need | Owner |
 | --- | --- |
 | The four gates and the minimum screen set | This skill ([reference/gates.md](gates.md)) |
+| Text budget, status elements, minimum room on a screen | This skill ([reference/screen-composition.md](screen-composition.md)) |
 | Palette values and which primitive each semantic role aliases | `color-system` |
 | Apple type sizes, system colors, the Liquid Glass rule and look, OS versions | `apple-platform` |
 | Material color roles, shape scale, window size classes, library versions | `android-platform` |
 | Web tokens in CSS, breakpoints in code | `web-platform` |
 | Motion token names and values | `motion-design` |
 | The style catalog | `visual-styles` |
+| Originating a direction when I hand the look over, and the 🧪 Directions page | `design-exploration` |
+| AI tells that never ship, and the pre-ship check | `anti-slop` |
 
 ### Session Start
 
@@ -142,6 +156,7 @@ The gates define when a design is complete. They aren't a toll on every edit.
 | --- | --- |
 | New file, new design system, or a platform's screen set | All four gates in full, in order. |
 | New screen or component in an existing file | Gates 1, 3 and 4 for everything created, and nothing left empty (gate 2). The minimum screen set is owed only if the task is to complete that platform. |
+| Direction frames for `design-exploration` | Gate 1 on the `🧪 Directions` page. Gate 3 through a `Directions` variable collection that uses the real semantic names, one mode per direction. Gate 4 is deferred: each direction is shown in one scheme, and both are owed in full at formalization, which runs as a new-system or new-screen build. |
 | Small one-off edit to an existing file (fix a label, adjust one component, swap an icon) | Make the edit. Don't leave the file worse on any gate: no new hardcoded values, no new token names that diverge from code, both modes still correct for what was touched. |
 
 On anything short of a full build, report violations that were already in the file. A white canvas on a page nobody asked about, a missing dark value on an unrelated token, an incomplete screen set. Don't fix them silently, and don't use them as a reason to refuse the edit. Rewriting a file beyond the request is its own failure. Fix them when I ask, or when the edit can't be done correctly without it.

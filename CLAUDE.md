@@ -92,6 +92,22 @@ Designs come from Figma. My job is design, Claude's job is implementation.
 
 If a layout, spacing, color, component structure, or animation behavior isn't specified, ask. Don't fill in the blanks with whatever looks reasonable. Don't introduce visual patterns or UI conventions that weren't in the original design. Don't substitute stock components for custom ones because they're close enough. They're not.
 
+One exception: when I explicitly hand the look to the agent ("experiment," "your call," "come up with a direction"), the `design-exploration` skill replaces asking. It ends once the chosen direction is formalized in Figma, and fidelity applies again from there.
+
+# Screen Composition
+When I ask for a screen to be designed, not only implemented, three rules hold. The `figma-design-system` skill has the detail in `reference/screen-composition.md`.
+
+Informational text stays at a minimum unless I ask for more. One headline, at most one supporting sentence, labels only where a value needs one. No copy that describes the interface.
+
+No eyebrows. A small tinted or monospaced line above a headline reads as generated. State is a badge component, flow position is a step indicator, otherwise nothing sits above the headline.
+
+Nothing cramped. Fewer things, never smaller things. If content doesn't fit at the minimum spacing and type sizes, cut it or let it scroll.
+
+# AI Tells
+Nothing ships that reads as unattended model output. That covers purple and cyan gradients, gradient text, glow, glass cards, nested cards, colored side stripes, emoji in UI, copy, or code, pulsing dots tied to nothing, count-up stats, marquees, "it's not just X, it's Y," and fake testimonials, logos, or numbers. The `anti-slop` skill has the full catalog and the pre-ship check.
+
+A ban lifts only when I name the thing, or when a style I chose is built on it. "Make it look modern" names nothing. Fake proof never ships as real, even on request. It goes in as a marked placeholder.
+
 # Privacy
 No analytics, telemetry, or tracking without explicit opt-in in the spec.
 

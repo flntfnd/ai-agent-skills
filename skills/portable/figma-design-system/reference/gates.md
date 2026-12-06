@@ -48,6 +48,7 @@ The gates define when a design is complete. They aren't a toll on every edit.
 | --- | --- |
 | New file, new design system, or a platform's screen set | All four gates in full, in order. |
 | New screen or component in an existing file | Gates 1, 3 and 4 for everything created, and nothing left empty (gate 2). The minimum screen set is owed only if the task is to complete that platform. |
+| Direction frames for `design-exploration` | Gate 1 on the `🧪 Directions` page. Gate 3 through a `Directions` variable collection that uses the real semantic names, one mode per direction. Gate 4 is deferred: each direction is shown in one scheme, and both are owed in full at formalization, which runs as a new-system or new-screen build. |
 | Small one-off edit to an existing file (fix a label, adjust one component, swap an icon) | Make the edit. Don't leave the file worse on any gate: no new hardcoded values, no new token names that diverge from code, both modes still correct for what was touched. |
 
 On anything short of a full build, report violations that were already in the file. A white canvas on a page nobody asked about, a missing dark value on an unrelated token, an incomplete screen set. Don't fix them silently, and don't use them as a reason to refuse the edit. Rewriting a file beyond the request is its own failure. Fix them when I ask, or when the edit can't be done correctly without it.

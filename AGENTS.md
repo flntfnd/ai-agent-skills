@@ -94,6 +94,22 @@ Designs come from Figma. My job is design, the agent's job is implementation.
 
 If a layout, spacing, color, component structure, or animation behavior isn't specified, ask. Don't fill in the blanks with whatever looks reasonable. Don't introduce visual patterns or UI conventions that weren't in the original design. Don't substitute stock components for custom ones because they're close enough. They're not.
 
+One exception: when I explicitly hand the look to the agent ("experiment," "your call," "come up with a direction"), the `design-exploration` skill replaces asking. It ends once the chosen direction is formalized in Figma, and fidelity applies again from there.
+
+# Screen Composition
+When I ask for a screen to be designed, not only implemented, three rules hold. The `figma-design-system` skill has the detail in `reference/screen-composition.md`.
+
+Informational text stays at a minimum unless I ask for more. One headline, at most one supporting sentence, labels only where a value needs one. No copy that describes the interface.
+
+No eyebrows. A small tinted or monospaced line above a headline reads as generated. State is a badge component, flow position is a step indicator, otherwise nothing sits above the headline.
+
+Nothing cramped. Fewer things, never smaller things. If content doesn't fit at the minimum spacing and type sizes, cut it or let it scroll.
+
+# AI Tells
+Nothing ships that reads as unattended model output. That covers purple and cyan gradients, gradient text, glow, glass cards, nested cards, colored side stripes, emoji in UI, copy, or code, pulsing dots tied to nothing, count-up stats, marquees, "it's not just X, it's Y," and fake testimonials, logos, or numbers. The `anti-slop` skill has the full catalog and the pre-ship check.
+
+A ban lifts only when I name the thing, or when a style I chose is built on it. "Make it look modern" names nothing. Fake proof never ships as real, even on request. It goes in as a marked placeholder.
+
 # Privacy
 No analytics, telemetry, or tracking without explicit opt-in in the spec.
 
@@ -148,12 +164,14 @@ If your agent finds skills by their descriptions, skip this. If it doesn't, this
 | Skill | What it is | File |
 | --- | --- | --- |
 | `android-platform` | Android platform design and implementation with Kotlin, Jetpack Compose and Material 3 Expressive (M3E). | `android-platform/SKILL.md` |
+| `anti-slop` | The list of AI tells that never ship, each with what to do instead: purple-to-cyan gradients and gradient text, glow and ambient orbs, glass cards everywhere, nested cards, fat colored left borders, emoji icon tiles, eyebrow pills, the one italic serif word, marker underlines, bento by default, pulsing status dots tied to nothing, shimmer, count-up stats, marquees, fake testimonials, logos, and numbers, "it's not just X, it's Y" and the other prose tropes, emoji-narrated code comments, plus SwiftUI and Compose equivalents, the override rule, grep patterns, and a pre-ship check. | `anti-slop/SKILL.md` |
 | `apple-platform` | Apple platform design system reference for SwiftUI on iOS 27, iPadOS 27, and macOS 27 Golden Gate (Xcode 27 SDK). | `apple-platform/SKILL.md` |
 | `backend-conventions` | Railway backend conventions for standalone compute outside the Next.js request cycle -- API servers, background workers, cron jobs, queue consumers. | `backend-conventions/SKILL.md` |
-| `code-audit` | Report-only audit against the house rules in AGENTS.md across six categories -- general code quality, UI and design-system coherence, real-time audio thread safety, auth/API/data-layer security (Supabase keys, RLS, JWT verification, input validation, PII in logs, retired config and legacy keys), Figma design file handoff readiness, and the Rust toolchain gates (fmt, clippy, tests, cargo audit, cargo deny). | `code-audit/SKILL.md` |
+| `code-audit` | Report-only audit against the house rules in AGENTS.md across seven categories -- general code quality, UI and design-system coherence, a heuristic UX critique, real-time audio thread safety, auth/API/data-layer security (Supabase keys, RLS, JWT verification, input validation, PII in logs, retired config and legacy keys), Figma design file handoff readiness, and the Rust toolchain gates (fmt, clippy, tests, cargo audit, cargo deny). | `code-audit/SKILL.md` |
 | `color-system` | Curated historical color palette drawn from Swiss International Style poster design (Muller-Brockmann, Hofmann, Ballmer, 1950s-1970s) and the Bauhaus primary triad (Itten), plus a mid-century modernist palette and warm/cool neutral ramps for interfaces. | `color-system/SKILL.md` |
+| `design-exploration` | Process for letting the agent originate a visual direction instead of implementing a given one. | `design-exploration/SKILL.md` |
 | `figma-design-system` | Process for building Figma design systems (iOS/iPadOS/macOS, Android, Web) on the official Figma MCP server, and the single definition of design token naming for the whole skill library. | `figma-design-system/SKILL.md` |
 | `motion-design` | Cross-platform animation reference for web, iOS/iPadOS/macOS (SwiftUI), and Android (Jetpack Compose), and the canonical definition of the motion tokens (spring, duration, easing) other skills use. | `motion-design/SKILL.md` |
 | `rust-conventions` | Operational Rust conventions for production code, extending the floor rules in AGENTS.md. | `rust-conventions/SKILL.md` |
 | `visual-styles` | Reference for 15 deliberate visual design languages applied as overrides of native platform defaults on iOS, iPadOS, macOS, Android, and Web -- Neo-Minimalism, Neo-Brutalism, Brutalism (Pure), Liquid Glass, Glassmorphism/Frosted glass, Neumorphism/Soft UI, Claymorphism, Kinetic Typography, Futuristic/Sci-Fi/HUD, Bento Grid, Editorial/Structural, Organic/Biomorphic, Texture/Tactile/grain, Retro Computing (Y2K, CRT, terminal, retro window chrome), and Calm/Anti-Distraction. | `visual-styles/SKILL.md` |
-| `web-platform` | Web frontend reference for a Next.js on Vercel, Astro, and Supabase stack. | `web-platform/SKILL.md` |
+| `web-platform` | Web frontend reference for Next.js on Vercel, Astro, and Supabase. | `web-platform/SKILL.md` |

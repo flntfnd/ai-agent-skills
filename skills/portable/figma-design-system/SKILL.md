@@ -20,6 +20,7 @@ How I build design systems in Figma for iOS/iPadOS/macOS, Android, and Web, on t
 | Applying a visual style to an existing design (restructure, not a token swap) | [reference/applying-styles.md](reference/applying-styles.md) |
 | Build-from-scratch and replicate-an-app order of operations, file structure, Dev Mode handoff, accessibility, anti-patterns | [reference/workflows-and-handoff.md](reference/workflows-and-handoff.md) |
 | The four gates in full, how they scale with the task, the minimum screen set per platform | [reference/gates.md](reference/gates.md) |
+| Screen composition: surface modes, the text budget, status badges in place of eyebrows, minimum spacing and type sizes, the wrong-if list | [reference/screen-composition.md](reference/screen-composition.md) |
 | Figma facts that change: plan gates, limits, beta status, MCP tool and skill names, kit links, dated | [reference/platform-status.md](reference/platform-status.md) |
 
 ## Gates
@@ -51,6 +52,16 @@ figma.currentPage.backgrounds = [{
 
 **Light and dark.** Light and Dark modes on the Semantic Color collection. Review every screen with its top frame set to each.
 
+## Screen Composition
+
+Three more rules, checked on every screen I didn't hand over finished. [reference/screen-composition.md](reference/screen-composition.md) has the tables and the wrong-if list.
+
+1. **Text budget.** One headline, at most one supporting sentence, labels only where a value needs one. No text that describes the interface, no section labels over obvious content, no notes on the canvas. More only when I ask.
+2. **No eyebrows.** A small tinted or monospaced line above a headline is the tell of generated UI. State goes in a badge component with a container and an icon. Flow position goes in a step indicator. Otherwise nothing sits above the headline.
+3. **Room.** Fewer things, never smaller things. Phone minimums: 24 side margins, 20 card padding, 32 between sections, reading text at 17, nothing informational under 13. If it doesn't fit, cut it or let it scroll.
+
+Name the surface mode first: Operate (app screens), Read (docs, articles), or Persuade (landing, marketing). The rules are written for Operate. Read lifts the text budget inside the reading column, and Persuade allows display type past the minimums. Every screen also passes `anti-slop`: the catalog of AI tells that never ship unless I asked for them by name.
+
 ## Lanes
 
 This skill has Figma process and token names. Values and platform rules come from the skill that owns them.
@@ -58,12 +69,15 @@ This skill has Figma process and token names. Values and platform rules come fro
 | Need | Owner |
 | --- | --- |
 | The four gates and the minimum screen set | This skill ([reference/gates.md](reference/gates.md)) |
+| Text budget, status elements, minimum room on a screen | This skill ([reference/screen-composition.md](reference/screen-composition.md)) |
 | Palette values and which primitive each semantic role aliases | `color-system` |
 | Apple type sizes, system colors, the Liquid Glass rule and look, OS versions | `apple-platform` |
 | Material color roles, shape scale, window size classes, library versions | `android-platform` |
 | Web tokens in CSS, breakpoints in code | `web-platform` |
 | Motion token names and values | `motion-design` |
 | The style catalog | `visual-styles` |
+| Originating a direction when I hand the look over, and the 🧪 Directions page | `design-exploration` |
+| AI tells that never ship, and the pre-ship check | `anti-slop` |
 
 ## Session Start
 

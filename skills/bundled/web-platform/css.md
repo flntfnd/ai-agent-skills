@@ -19,7 +19,8 @@ Load the one or two files the task needs. Not the whole set.
 | Topic | File |
 | --- | --- |
 | Markup rules, images, forms, dialog, popover, invoker commands | [reference/html.md](html.md) |
-| Layers, tokens, oklch, `@scope`, container and style queries, `:has()`, fluid type, anchor positioning, web motion rules | [reference/css.md](css.md) |
+| Layers, tokens, oklch, `@scope`, container and style queries, `:has()`, logical properties, fluid type, anchor positioning, web motion rules | [reference/css.md](css.md) |
+| Typography craft: measure, `text-wrap`, heading rhythm, tracking, `text-box` trim in controls, fallback font metrics, tabular numerals, themed selection, caret and scrollbars | [reference/typography.md](typography.md) |
 | Built-ins, Temporal, tsconfig, TypeScript rules | [reference/javascript-typescript.md](javascript-typescript.md) |
 | Cache Components and `"use cache"`, `proxy.ts`, async request APIs, Server Functions, revalidation, prefetching, images, fonts | [reference/nextjs.md](nextjs.md) |
 | Astro compiler rules, islands, content collections, server islands | [reference/astro.md](astro.md) |
@@ -107,6 +108,7 @@ Who owns what:
 - [@scope](#scope)
 - [Container and Style Queries](#container-and-style-queries)
 - [:has()](#has)
+- [Logical Properties](#logical-properties)
 - [Fluid Type and Viewport Units](#fluid-type-and-viewport-units)
 - [Anchor Positioning](#anchor-positioning)
 - [Motion Rules](#motion-rules)
@@ -225,6 +227,36 @@ html:has(dialog:modal) { overflow: hidden; }
 ```
 
 Use `:user-invalid`, not `:invalid`. It only matches after the user has interacted, so an empty required field isn't red on load.
+
+### Logical Properties
+
+Write layout in flow-relative terms: `inline` runs along a line of text, `block` runs between lines. The same stylesheet then mirrors correctly for RTL with no second set of rules.
+
+```css
+.callout {
+    margin-block-end: var(--spacing-4);
+    padding-inline: var(--spacing-4);
+    border-start-end-radius: var(--radius-md);
+    text-align: start;
+}
+
+.dismiss {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+}
+```
+
+| Physical | Logical |
+| --- | --- |
+| `margin-left`, `padding-right` | `margin-inline-start`, `padding-inline-end` |
+| `left`, `right`, `top`, `bottom` | `inset-inline-start`, `inset-inline-end`, `inset-block-start`, `inset-block-end` |
+| `text-align: left` | `text-align: start` |
+| `float: left` | `float: inline-start` |
+| `border-top-left-radius` | `border-start-start-radius` |
+| `width`, `height` | `inline-size`, `block-size` |
+
+Physical properties stay where the direction is physical: a shadow's light source, a `translate` in an animation, `left: 50%` with `translate: -50%` for centering. Directional icons (back arrows, chevrons, progress) flip under `:dir(rtl)`. Media, logos, and checkmarks don't.
 
 ### Fluid Type and Viewport Units
 

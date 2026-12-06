@@ -15,7 +15,8 @@ Load the one or two files the task needs. Not the whole set.
 | Topic | File |
 | --- | --- |
 | Markup rules, images, forms, dialog, popover, invoker commands | [reference/html.md](html.md) |
-| Layers, tokens, oklch, `@scope`, container and style queries, `:has()`, fluid type, anchor positioning, web motion rules | [reference/css.md](css.md) |
+| Layers, tokens, oklch, `@scope`, container and style queries, `:has()`, logical properties, fluid type, anchor positioning, web motion rules | [reference/css.md](css.md) |
+| Typography craft: measure, `text-wrap`, heading rhythm, tracking, `text-box` trim in controls, fallback font metrics, tabular numerals, themed selection, caret and scrollbars | [reference/typography.md](typography.md) |
 | Built-ins, Temporal, tsconfig, TypeScript rules | [reference/javascript-typescript.md](javascript-typescript.md) |
 | Cache Components and `"use cache"`, `proxy.ts`, async request APIs, Server Functions, revalidation, prefetching, images, fonts | [reference/nextjs.md](nextjs.md) |
 | Astro compiler rules, islands, content collections, server islands | [reference/astro.md](astro.md) |

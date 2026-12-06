@@ -1,6 +1,6 @@
 ---
 name: code-audit
-description: "Report-only audit against the house rules in AGENTS.md across six categories -- general code quality, UI and design-system coherence, real-time audio thread safety, auth/API/data-layer security (Supabase keys, RLS, JWT verification, input validation, PII in logs, retired config and legacy keys), Figma design file handoff readiness, and the Rust toolchain gates (fmt, clippy, tests, cargo audit, cargo deny). Groups findings by category, rates each one critical, warning, or minor with a location, and changes nothing unless asked. Use when the user asks for an audit, a pre-merge or pre-handoff sweep, a security check of auth, API, or data-layer code, a Figma file handoff check, or wants dead code, leaks, hardcoded design values, token drift, RLS or JWT gaps, or audio-thread allocations found and reported. Rust review depth lives in rust-conventions, the design-file gates and Figma process in figma-design-system; this skill is the checklist and the report format."
+description: "Report-only audit against the house rules in AGENTS.md across seven categories -- general code quality, UI and design-system coherence, a heuristic UX critique, real-time audio thread safety, auth/API/data-layer security (Supabase keys, RLS, JWT verification, input validation, PII in logs, retired config and legacy keys), Figma design file handoff readiness, and the Rust toolchain gates (fmt, clippy, tests, cargo audit, cargo deny). Rates each finding critical, warning, or minor with a location, and changes nothing unless asked. Use when the user asks for an audit, a pre-merge or pre-handoff sweep, a security check of auth, API, or data-layer code, a Figma file handoff check, a UX review or critique of a flow, or wants dead code, leaks, hardcoded design values, token drift, RLS or JWT gaps, or audio-thread allocations found and reported. Rust review depth lives in rust-conventions, the design-file gates and Figma process in figma-design-system; this skill is the checklist and the report format."
 ---
 
 # Audit
@@ -21,6 +21,7 @@ An audit reports. It doesn't fix. Don't edit files, don't run `--fix`, don't ins
 | DSP or a real-time audio callback | Code, Audio Thread |
 | Auth, API routes, database, storage, env or config | Code, Security |
 | A Figma file headed for handoff | Design Files |
+| A flow or screen I ask to have UX-reviewed or critiqued | UX. Only when asked, it's judgment, not a rule check |
 | Any Rust crate | Code, Rust Toolchain, plus the audit checklist in `rust-conventions` |
 
 ## Severity
@@ -56,6 +57,7 @@ Totals: <n> critical, <n> warning, <n> minor
 4. **Performance**: unnecessary re-renders, N+1 queries, unbounded queries or lists, blocking work on the main thread
 5. **Deprecated APIs**: anything with a current replacement available
 6. **Tests**: critical paths and business logic covered. Auth, RLS, and JWT verification paths have explicit tests.
+7. **Comment and log tells**: emoji in comments, logs, or commit messages, comments narrating the obvious, hype and banner comments. List in `anti-slop` (`reference/code.md`). Minor each, warning when they're throughout a file.
 
 Security findings go under Security, not here.
 
@@ -70,6 +72,13 @@ Token names come from `figma-design-system`. Motion tokens come from `motion-des
 5. **Animation**: timing values hardcoded? Motion consistent with defined tokens? Reduced motion handled?
 6. **Custom vs. stock**: any stock components standing in where custom was intended?
 7. **Accessibility**: contrast, target size, labels, and focus order, per the platform skill's accessibility reference
+8. **Screen composition**: eyebrow text above headings, copy that describes the interface, text over budget, type or spacing under the minimums. Criteria are in `figma-design-system` (`reference/screen-composition.md`).
+10. **AI tells**: run the `anti-slop` grep pass and its makeover and cover tests (`reference/detection.md`), including copy and comments. Fake proof on a shipping surface is critical. Any other tell, or two on one screen, is a warning. A tell is fine only with an override that skill allows, so name it.
+9. **Collection states and content stress**: lists and grids missing the distinct empty states, text-bearing components with no handling for long, RTL, or enlarged text. Lists are in `figma-design-system` (`reference/component-architecture.md`). On web, physical `left`/`right` properties where logical ones belong (`web-platform`, `reference/css.md`).
+
+## UX
+
+Run this only when I ask for a UX review or critique of a flow or screen. Walk the flow as the person using it, score Nielsen's ten heuristics 0 to 4, count the cognitive load at each decision point, and report findings in the standard format with the heuristic each one breaks. The procedure, scoring anchors, and report header are in [reference/ux-critique.md](reference/ux-critique.md).
 
 ## Audio Thread
 
@@ -128,6 +137,8 @@ Run this on a Figma file before handoff. `figma-design-system` owns the four gat
 8. **Hardcoded values**: any layer with a raw hex fill, raw opacity, or raw font size instead of a variable binding
 9. **Detached instances**: an instance detached from its main component stops updating with it. Flag every one.
 10. **Accessibility annotations**: icon-only controls without labels, unlabeled form fields, missing contrast notes
+11. **Screen composition**: eyebrow labels, status text without a badge container, text over budget, type or spacing under the minimums, canvas notes nobody asked for. Check against `reference/screen-composition.md`. Each one is a warning. Tells from the `anti-slop` catalog are warnings too, and fake proof is critical.
+12. **Collection states**: every list, grid, and results screen has its distinct empty states (first use, cleared, no results, no access, load error) and the content stress frames, per `reference/component-architecture.md`
 
 A failed gate is critical. It blocks handoff.
 
