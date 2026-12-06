@@ -42,6 +42,11 @@ One line each. The reference files have the reasoning, the legitimate version, a
 - The middle pricing card raised, beamed, and badged "MOST POPULAR" by reflex.
 - Fake macOS window chrome (traffic-light dots) around code or screenshots.
 - A uniform 1200px centered container with identical section padding, top to bottom.
+- A component kit as installed: shadcn/ui or Tailwind UI defaults, indigo buttons, Lucide icons on every card. One radius on everything.
+- Dark as the only scheme.
+- 3D blobs or AI imagery where the product or people should be. Mock dashboards. No human anywhere.
+- The stock pricing table (Starter $0, Pro $29, Enterprise Custom). An FAQ accordion because pages have one.
+- Unfinished defaults: the framework's favicon and title, no link preview, builder badges, the default 404.
 
 **Motion and interaction** ([reference/motion-and-interaction.md](motion-and-interaction.md))
 - Pulsing or pinging status dots tied to no live data. "All Systems Operational" with no system behind it.
@@ -52,6 +57,8 @@ One line each. The reference files have the reasoning, the legitimate version, a
 - Floating ambient orbs, cursor sparkle trails, emoji bursts on click.
 - The same fade-up on every section. Underlines that draw themselves in.
 - Fake AI input bars ("Ask AI anything...") and progress bars that represent nothing.
+- Meteors and lines chasing the scroll. Content that only exists after a scroll animation.
+- Scroll-jacking. Menus and information that only appear on hover. Spinners on a timer.
 
 **Copy** ([reference/copy.md](copy.md))
 - "It's not just X, it's Y." "That's not X. That's Y." Any manufactured reversal.
@@ -62,6 +69,11 @@ One line each. The reference files have the reasoning, the legitimate version, a
 - "✨ Generate with AI →" CTA grammar: an emoji, a verb, an arrow.
 - Em dashes. Already banned in `AGENTS.md`, and banned in shipped copy too.
 - Hype status copy: "Thinking Really Hard," "Quantum Synced," "Zero config."
+- Inflated significance ("stands as a testament," "a pivotal moment"), trailing "-ing" clauses (", highlighting..."), "serves as" for "is," "Experts say," the "despite its challenges" paragraph, "In summary."
+- Stock headings: "Everything you need to," "Built for," "From X to Y in minutes."
+- Staccato fragments. Short. Clipped. Everywhere. The em-dash ban isn't permission to chop.
+- Title Case headings, bold through running prose, bold-label bullets by default.
+- Leftovers: "Certainly!", "I hope this helps," `[Insert ...]`, `2026-XX-XX`, `example.com`, `utm_source=chatgpt.com`.
 
 **Fake proof** ([reference/copy.md](copy.md#fake-proof))
 - Testimonials from people who don't exist. The cast is always the same: Dr. Sarah Chen, Marcus Vance, Elena Rostova, Alex Rivera, Liam Thorne, Priya Patel, at NexusAI, ApexFlow, OrbitLabs, VeloSynapse, AetherCloud.
@@ -73,6 +85,7 @@ One line each. The reference files have the reasoning, the legitimate version, a
 - Emoji in comments, logs, commit messages, and identifiers.
 - Comments narrating the obvious ("Abort safely if element wasn't found!").
 - Hype and exclamation marks in comments, "Pro tip" comments, decorative banner comments.
+- Dummy data arrays in shipping code, `alert()` for errors, two ways of doing one job, dependencies nothing imports.
 
 ### Before Calling Anything Done
 
@@ -167,6 +180,50 @@ rg -n -i 'trusted by|loved by|join [0-9,.]+[kKmM]?\+|99\.99%|\+[0-9]{3,}%|SOC ?2
 ```
 
 Every number on a marketing surface gets checked against a source, grep hit or not.
+
+**Unthemed kits and single-scheme builds:**
+
+```bash
+rg -n 'bg-(indigo|violet)-[4-6]00|from "lucide-react"|--radius:\s*0\.(5|625)rem'   # kit defaults: check each is themed from tokens
+rg -l 'prefers-color-scheme|color-scheme' src/ || echo "no scheme handling: dark-only or light-only?"
+```
+
+**Unfinished defaults and leftovers**, over source, `public/`, and content:
+
+```bash
+rg -n '<title>\s*(Create Next App|Vite \+ React|React App)|(vite|next|vercel)\.svg|Built with Lovable|Made (in|with) Bolt|Powered by v0|lovable-tagger|gpteng\.co|lovable-uploads'
+rg -n -i "certainly!|i hope this helps|let me know if you|here is (a|the) (revised|updated)|would you like me to|\[(insert|your|company)[^\]]*\]|INSERT_[A-Z_]+|20[0-9]{2}-XX-XX|example\.com|utm_source=(chatgpt|openai|copilot)|referrer=grok|lorem ipsum|it['’]s important to note"
+```
+
+Also open the built site once: favicon, the tab title on three pages, a shared link's preview, and a URL that doesn't exist.
+
+**More copy shapes:**
+
+```bash
+rg -n -i "\b(stands|serves) as\b|pivotal|underscor|deeply rooted|indelible|evolving landscape|reflects broader|faces (several )?challenges|should not be confused with|in summary|in conclusion|everything you need to|built for (modern|teams)|from \w+ to \w+ in (minutes|seconds)|experts (say|argue)|industry reports"
+rg -n -i ', (highlighting|underscoring|emphasizing|ensuring|reflecting|symbolizing|showcasing|fostering|cultivating|contributing)\b'   # trailing -ing clause
+rg -n -i '\b(quietly|steady|dependable|multifaceted|universally)\b'   # newer vocabulary: only a cluster means anything
+rg -n '^#{1,4} ([A-Z][a-z]+ ){2,}[A-Z][a-z]+' docs/ content/          # Title Case headings
+rg -c '^\s*[-*] \*\*[^*]+\*\*:?' docs/ content/                       # bold-label bullets per file
+```
+
+**More motion and interaction:**
+
+```bash
+rg -n -i "addEventListener\(\s*['\"](wheel|touchmove)|scroll-snap-type:\s*(y|both)\s+mandatory"   # scroll-jacking
+rg -n -i ':hover[^{]*\{[^}]*(display:\s*(block|flex)|visibility:\s*visible|opacity:\s*1)'        # hover-only reveal: is there a focus and touch path?
+rg -n -i 'setTimeout\(.*(loading|spinner|skeleton)'                                              # timer loading
+rg -n -i '@keyframes\s+[\w-]*(meteor|aurora|spotlight|shooting)'
+```
+
+**Code:**
+
+```bash
+rg -n '\b(alert|confirm)\(' src/
+rg -n -i '\b(mock|dummy|fake|sample)[A-Z_]?\w*\s*=' src/ -g '!**/*.test.*' -g '!**/__tests__/**' -g '!**/fixtures/**'
+```
+
+For dependencies nothing imports, run the ecosystem's own check (`npx knip` for JS and TS, `cargo machete` for Rust) rather than a pattern.
 
 **SwiftUI:**
 

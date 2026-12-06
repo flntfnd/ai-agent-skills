@@ -104,7 +104,7 @@ No eyebrows. A small tinted or monospaced line above a headline reads as generat
 Nothing cramped. Fewer things, never smaller things. If content doesn't fit at the minimum spacing and type sizes, cut it or let it scroll.
 
 # AI Tells
-Nothing ships that reads as unattended model output. That covers purple and cyan gradients, gradient text, glow, glass cards, nested cards, colored side stripes, emoji in UI, copy, or code, pulsing dots tied to nothing, count-up stats, marquees, "it's not just X, it's Y," and fake testimonials, logos, or numbers. The `anti-slop` skill has the full catalog and the pre-ship check.
+Nothing ships that reads as unattended model output. That covers purple and cyan gradients, gradient text, glow, glass cards, nested cards, colored side stripes, emoji in UI, copy, or code, pulsing dots tied to nothing, count-up stats, marquees, component kits left unthemed, scaffold or chat leftovers ("Certainly!", `[Insert ...]`, the framework's favicon), "it's not just X, it's Y," and fake testimonials, logos, or numbers. The `anti-slop` skill has the full catalog and the pre-ship check.
 
 A ban lifts only when I name the thing, or when a style I chose is built on it. "Make it look modern" names nothing. Fake proof never ships as real, even on request. It goes in as a marked placeholder.
 

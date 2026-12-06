@@ -70,6 +70,50 @@ rg -n -i 'trusted by|loved by|join [0-9,.]+[kKmM]?\+|99\.99%|\+[0-9]{3,}%|SOC ?2
 
 Every number on a marketing surface gets checked against a source, grep hit or not.
 
+**Unthemed kits and single-scheme builds:**
+
+```bash
+rg -n 'bg-(indigo|violet)-[4-6]00|from "lucide-react"|--radius:\s*0\.(5|625)rem'   # kit defaults: check each is themed from tokens
+rg -l 'prefers-color-scheme|color-scheme' src/ || echo "no scheme handling: dark-only or light-only?"
+```
+
+**Unfinished defaults and leftovers**, over source, `public/`, and content:
+
+```bash
+rg -n '<title>\s*(Create Next App|Vite \+ React|React App)|(vite|next|vercel)\.svg|Built with Lovable|Made (in|with) Bolt|Powered by v0|lovable-tagger|gpteng\.co|lovable-uploads'
+rg -n -i "certainly!|i hope this helps|let me know if you|here is (a|the) (revised|updated)|would you like me to|\[(insert|your|company)[^\]]*\]|INSERT_[A-Z_]+|20[0-9]{2}-XX-XX|example\.com|utm_source=(chatgpt|openai|copilot)|referrer=grok|lorem ipsum|it['’]s important to note"
+```
+
+Also open the built site once: favicon, the tab title on three pages, a shared link's preview, and a URL that doesn't exist.
+
+**More copy shapes:**
+
+```bash
+rg -n -i "\b(stands|serves) as\b|pivotal|underscor|deeply rooted|indelible|evolving landscape|reflects broader|faces (several )?challenges|should not be confused with|in summary|in conclusion|everything you need to|built for (modern|teams)|from \w+ to \w+ in (minutes|seconds)|experts (say|argue)|industry reports"
+rg -n -i ', (highlighting|underscoring|emphasizing|ensuring|reflecting|symbolizing|showcasing|fostering|cultivating|contributing)\b'   # trailing -ing clause
+rg -n -i '\b(quietly|steady|dependable|multifaceted|universally)\b'   # newer vocabulary: only a cluster means anything
+rg -n '^#{1,4} ([A-Z][a-z]+ ){2,}[A-Z][a-z]+' docs/ content/          # Title Case headings
+rg -c '^\s*[-*] \*\*[^*]+\*\*:?' docs/ content/                       # bold-label bullets per file
+```
+
+**More motion and interaction:**
+
+```bash
+rg -n -i "addEventListener\(\s*['\"](wheel|touchmove)|scroll-snap-type:\s*(y|both)\s+mandatory"   # scroll-jacking
+rg -n -i ':hover[^{]*\{[^}]*(display:\s*(block|flex)|visibility:\s*visible|opacity:\s*1)'        # hover-only reveal: is there a focus and touch path?
+rg -n -i 'setTimeout\(.*(loading|spinner|skeleton)'                                              # timer loading
+rg -n -i '@keyframes\s+[\w-]*(meteor|aurora|spotlight|shooting)'
+```
+
+**Code:**
+
+```bash
+rg -n '\b(alert|confirm)\(' src/
+rg -n -i '\b(mock|dummy|fake|sample)[A-Z_]?\w*\s*=' src/ -g '!**/*.test.*' -g '!**/__tests__/**' -g '!**/fixtures/**'
+```
+
+For dependencies nothing imports, run the ecosystem's own check (`npx knip` for JS and TS, `cargo machete` for Rust) rather than a pattern.
+
 **SwiftUI:**
 
 ```bash

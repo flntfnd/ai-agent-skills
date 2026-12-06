@@ -42,6 +42,11 @@ One line each. The reference files have the reasoning, the legitimate version, a
 - The middle pricing card raised, beamed, and badged "MOST POPULAR" by reflex.
 - Fake macOS window chrome (traffic-light dots) around code or screenshots.
 - A uniform 1200px centered container with identical section padding, top to bottom.
+- A component kit as installed: shadcn/ui or Tailwind UI defaults, indigo buttons, Lucide icons on every card. One radius on everything.
+- Dark as the only scheme.
+- 3D blobs or AI imagery where the product or people should be. Mock dashboards. No human anywhere.
+- The stock pricing table (Starter $0, Pro $29, Enterprise Custom). An FAQ accordion because pages have one.
+- Unfinished defaults: the framework's favicon and title, no link preview, builder badges, the default 404.
 
 **Motion and interaction** ([reference/motion-and-interaction.md](motion-and-interaction.md))
 - Pulsing or pinging status dots tied to no live data. "All Systems Operational" with no system behind it.
@@ -52,6 +57,8 @@ One line each. The reference files have the reasoning, the legitimate version, a
 - Floating ambient orbs, cursor sparkle trails, emoji bursts on click.
 - The same fade-up on every section. Underlines that draw themselves in.
 - Fake AI input bars ("Ask AI anything...") and progress bars that represent nothing.
+- Meteors and lines chasing the scroll. Content that only exists after a scroll animation.
+- Scroll-jacking. Menus and information that only appear on hover. Spinners on a timer.
 
 **Copy** ([reference/copy.md](copy.md))
 - "It's not just X, it's Y." "That's not X. That's Y." Any manufactured reversal.
@@ -62,6 +69,11 @@ One line each. The reference files have the reasoning, the legitimate version, a
 - "✨ Generate with AI →" CTA grammar: an emoji, a verb, an arrow.
 - Em dashes. Already banned in `AGENTS.md`, and banned in shipped copy too.
 - Hype status copy: "Thinking Really Hard," "Quantum Synced," "Zero config."
+- Inflated significance ("stands as a testament," "a pivotal moment"), trailing "-ing" clauses (", highlighting..."), "serves as" for "is," "Experts say," the "despite its challenges" paragraph, "In summary."
+- Stock headings: "Everything you need to," "Built for," "From X to Y in minutes."
+- Staccato fragments. Short. Clipped. Everywhere. The em-dash ban isn't permission to chop.
+- Title Case headings, bold through running prose, bold-label bullets by default.
+- Leftovers: "Certainly!", "I hope this helps," `[Insert ...]`, `2026-XX-XX`, `example.com`, `utm_source=chatgpt.com`.
 
 **Fake proof** ([reference/copy.md](copy.md#fake-proof))
 - Testimonials from people who don't exist. The cast is always the same: Dr. Sarah Chen, Marcus Vance, Elena Rostova, Alex Rivera, Liam Thorne, Priya Patel, at NexusAI, ApexFlow, OrbitLabs, VeloSynapse, AetherCloud.
@@ -73,6 +85,7 @@ One line each. The reference files have the reasoning, the legitimate version, a
 - Emoji in comments, logs, commit messages, and identifiers.
 - Comments narrating the obvious ("Abort safely if element wasn't found!").
 - Hype and exclamation marks in comments, "Pro tip" comments, decorative banner comments.
+- Dummy data arrays in shipping code, `alert()` for errors, two ways of doing one job, dependencies nothing imports.
 
 ### Before Calling Anything Done
 
@@ -132,6 +145,8 @@ Motion that performs activity instead of reporting it, and controls that look in
 | The same fade-up on every section as it scrolls in | None | Content visible by default. If the page earns authored motion, one designed moment, per `motion-design` |
 | Underlines or strokes that draw themselves in on load | None | Static type |
 | Animated gradient text or gradient borders that shift hue | None | Solid color |
+| Meteors, shooting stars, beams, or lines that chase the scroll or the cursor | None | A still page |
+| Content that only appears after a scroll-triggered animation, so a fast scroll, a failed script, or Reduce Motion leaves gaps | None | Content present in the HTML and visible by default. Motion, if any, enhances what's already there |
 
 ### Fake Interactivity
 
@@ -141,6 +156,9 @@ Motion that performs activity instead of reporting it, and controls that look in
 | A billing toggle that flips to a fabricated annual discount | A real annual price | Show the real prices |
 | A demo input that accepts anything and returns canned text | A real demo, or a clearly labeled recording | A captured real interaction, labeled |
 | Buttons that look primary but go nowhere ("Book a Demo" linked to `#`) | None | Every control does what its label says, or isn't there |
+| Scroll-jacking: the page takes over the wheel or the swipe, snaps between panels, or scrolls at its own speed | A full-screen presentation the person entered on purpose, with a way out | Native scrolling. Scroll-driven effects, if any, follow the scroll, never replace it |
+| Menus, actions, or key information that only appear on hover | Secondary affordances that also appear on focus and have a touch equivalent | Visible controls. Anything shown on hover is also reachable by focus and by touch |
+| Spinners or skeletons on a timer with no request behind them, "to feel like it's working" | None | Show loading only while something is loading |
 
 ### The Test
 

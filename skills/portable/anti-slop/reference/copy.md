@@ -7,6 +7,7 @@ Words that read as generated. They apply to every string a person will read: UI 
 - [Sentence Shapes](#sentence-shapes)
 - [Vocabulary](#vocabulary)
 - [Decoration in Text](#decoration-in-text)
+- [Leftovers](#leftovers)
 - [Fake Proof](#fake-proof)
 - [Writing It Instead](#writing-it-instead)
 
@@ -24,6 +25,15 @@ These are structures, so swapping the words doesn't fix them. Rewrite the senten
 | The landscape opener | "In today's rapidly evolving landscape..." "We stand at a pivotal inflection point..." "For decades, X waited for its own moment." | Throat-clearing before the point |
 | The testament close | "serves as a testament to," "stands at the intersection of," "bridges the gap between" | Sounds like a conclusion, says nothing |
 | The "theater" dismissal | "Security theater," "productivity theater" | A recurring generated tic. Say what the thing does or doesn't do |
+| Inflated significance | "stands as a testament," "marks a pivotal moment," "underscores its importance," "reflects broader trends," "deeply rooted," "left an indelible mark" | Claims a small fact means something large, instead of stating the fact |
+| The trailing "-ing" clause | "...launched in 2024, highlighting its commitment to..." ", ensuring..." ", reflecting..." ", fostering..." | Bolts an unearned interpretation onto a plain sentence. Cut everything after the comma |
+| Avoiding "is" and "has" | "serves as," "stands as," "functions as," "boasts," "features" where "is" or "has" would do | Inflation by verb choice. Use the plain verb |
+| Vague attribution | "Experts say," "Industry reports suggest," "Many teams find" | A claim with no one behind it. Name the source, or make the claim yourself and own it |
+| The challenges formula | "Despite its strengths, X faces several challenges..." ending on a vague hopeful note or a "Future outlook" | A template paragraph. Say what the specific limitation is, or skip it |
+| Other reversals | "Y rather than X," "should not be confused with," "does not by itself establish" | The negative parallelism above in newer clothes. Once in a while is fine. As a habit it's a tell |
+| Stock section headings | "Everything you need to...," "Built for...," "Designed for...," "Simple, fast, reliable," "From X to Y in minutes" | Headings any product could use. A heading names what this section actually says |
+| The closing summary | "In summary," "Overall," "In conclusion," a last paragraph restating the section | The reader just read it. End on the last real point |
+| Staccato fragments | Short. Clipped. Sentences. Everywhere. A period wherever a dash used to be | What newer models produce after being trained off em dashes. Banning the dash isn't permission to chop. Vary length the way speech does |
 
 ## Vocabulary
 
@@ -34,6 +44,7 @@ Cut on sight in product and marketing copy. Each has a plain replacement that sa
 - **Smoothness adjectives:** seamless, frictionless, effortless, holistic, intuitive, robust, cutting-edge, next-generation, world-class, enterprise-grade, best-in-class, game-changing, mission-critical.
 - **Quiet adverbs:** quietly, effortlessly, relentlessly, seamlessly, thoughtfully, deeply, genuinely, truly.
 - **Scale filler:** at scale, at hyper-scale, 10x, in milliseconds, from day one, zero-config, measurable ROI.
+- **Newer vocabulary**, weaker evidence, flag only in clusters: quietly, steady, dependable, practical, matters, clearer, multifaceted, universally, prioritize, foster, leverage, echoed.
 - **Hype status text:** "Thinking Really Hard," "Quantum Synced," "AI Engine Active," "RGB Overclocked," "All vibes green."
 
 A word from this list is fine when it's literally true and the plainest option ("the export is seamless" is never that). The test: could a competitor paste the sentence onto their own page unchanged? Then it's slop.
@@ -47,8 +58,21 @@ A word from this list is fine when it's literally true and the plainest option (
 | CTA grammar: emoji, verb, arrow ("✨ Generate with AI →") | A verb phrase that names the action: "Generate a summary" |
 | Alert labels as hype ("✨ AI Insight:", "🚀 Deployment Ready:", "⚡ Pro Tip:") | The alert's content, led by what happened, with a semantic status component for severity |
 | Em dashes | Commas, colons, periods, or parentheses. Already a rule in `AGENTS.md`, and it applies to shipped copy |
-| Title Case Hype On Every Heading | Sentence case, per the platform |
 | "Introducing," "Now available," "v2.0" announcement chrome in the hero | A real release goes in a dismissible banner or a changelog |
+| Title Case On Every Heading In Docs And UI | Sentence case, per the platform |
+| Bold scattered through running prose | Bold only for a term being defined, or a warning someone must not miss |
+| Every list item opening with a bold label and a colon, by default | Plain items. Bold labels only where the label is the lookup key, as in a reference list |
+
+## Leftovers
+
+Text from the conversation or the scaffold that made it into the product. Each one proves nobody read what shipped.
+
+| Tell | Instead |
+| --- | --- |
+| Chat leftovers: "Certainly!", "I hope this helps," "Let me know if you'd like...," "Here is a revised version," "Would you like me to..." | Delete. Shipped text never addresses the person who asked for it |
+| Unfilled placeholders: `[Insert value proposition]`, `[Company Name]`, `INSERT_URL_HERE`, `2026-XX-XX` | Real content. A placeholder kept on purpose is marked as one, per Fake Proof below, and never ships |
+| `example.com` links, `#` hrefs, and `utm_source=chatgpt.com` (or `openai`, `copilot.com`) on real links | Real destinations, tracking parameters stripped |
+| Hedging disclaimers in product copy: "based on available information," "details may vary," "it's important to note" | State what's known. A real caveat says what it applies to |
 
 ## Fake Proof
 

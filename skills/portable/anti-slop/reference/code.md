@@ -42,5 +42,10 @@ These aren't decoration, but they show up with the rest and mark code as unatten
 - **Options objects merged with "defaults"** for a function with one caller.
 - **A utility file of one-line wrappers** around platform APIs.
 - **Every branch logging**, so the log is a transcript of control flow.
+- **Hard-coded dummy data in shipping code**: `mockUsers`, `sampleProducts`, a `const data = [...]` standing in for the real query.
+- **`alert()` and `confirm()` for errors and decisions** instead of the design system's error and dialog components.
+- **Two ways of doing one job**: two routers, two fetching styles, two date libraries, two class-merging helpers. Each generation pass added its own.
+- **Dependencies nothing imports**, left from an approach that was abandoned.
+- **Utility class lists that fight**: repeated or conflicting spacing and color classes on one element.
 
 `code-audit` reports these under Code. `rust-conventions` covers the Rust-specific forms.

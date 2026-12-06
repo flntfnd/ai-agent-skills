@@ -1,6 +1,6 @@
 ---
 name: anti-slop
-description: "The list of AI tells that never ship, each with what to do instead: purple-to-cyan gradients and gradient text, glow and ambient orbs, glass cards everywhere, nested cards, fat colored left borders, emoji icon tiles, eyebrow pills, the one italic serif word, marker underlines, bento by default, pulsing status dots tied to nothing, shimmer, count-up stats, marquees, fake testimonials, logos, and numbers, \"it's not just X, it's Y\" and the other prose tropes, emoji-narrated code comments, plus SwiftUI and Compose equivalents, the override rule, grep patterns, and a pre-ship check. Use when building, restyling, or reviewing any UI, page, screen, component, or design file, writing or editing interface or marketing copy, or writing or cleaning up code comments, log lines, or commit messages, and whenever asked whether something looks AI-generated, generic, vibecoded, or like slop."
+description: "The list of AI tells that never ship, each with what to do instead: purple-to-cyan gradients and gradient text, glow and ambient orbs, glass cards everywhere, nested cards, fat colored left borders, emoji icon tiles, eyebrow pills, the one italic serif word, marker underlines, bento by default, pulsing status dots tied to nothing, shimmer, count-up stats, marquees, fake testimonials, logos, and numbers, \"it's not just X, it's Y\" and the other prose tropes, unthemed component kits, scaffold and chat leftovers, emoji-narrated code comments, plus SwiftUI and Compose equivalents, the override rule, grep patterns, and a pre-ship check. Use when building, restyling, or reviewing any UI, page, screen, component, or design file, writing or editing interface or marketing copy, or writing or cleaning up code comments, log lines, or commit messages, and whenever asked whether something looks AI-generated, generic, vibecoded, or like slop."
 ---
 
 # Anti-Slop
@@ -41,6 +41,11 @@ One line each. The reference files have the reasoning, the legitimate version, a
 - The middle pricing card raised, beamed, and badged "MOST POPULAR" by reflex.
 - Fake macOS window chrome (traffic-light dots) around code or screenshots.
 - A uniform 1200px centered container with identical section padding, top to bottom.
+- A component kit as installed: shadcn/ui or Tailwind UI defaults, indigo buttons, Lucide icons on every card. One radius on everything.
+- Dark as the only scheme.
+- 3D blobs or AI imagery where the product or people should be. Mock dashboards. No human anywhere.
+- The stock pricing table (Starter $0, Pro $29, Enterprise Custom). An FAQ accordion because pages have one.
+- Unfinished defaults: the framework's favicon and title, no link preview, builder badges, the default 404.
 
 **Motion and interaction** ([reference/motion-and-interaction.md](reference/motion-and-interaction.md))
 - Pulsing or pinging status dots tied to no live data. "All Systems Operational" with no system behind it.
@@ -51,6 +56,8 @@ One line each. The reference files have the reasoning, the legitimate version, a
 - Floating ambient orbs, cursor sparkle trails, emoji bursts on click.
 - The same fade-up on every section. Underlines that draw themselves in.
 - Fake AI input bars ("Ask AI anything...") and progress bars that represent nothing.
+- Meteors and lines chasing the scroll. Content that only exists after a scroll animation.
+- Scroll-jacking. Menus and information that only appear on hover. Spinners on a timer.
 
 **Copy** ([reference/copy.md](reference/copy.md))
 - "It's not just X, it's Y." "That's not X. That's Y." Any manufactured reversal.
@@ -61,6 +68,11 @@ One line each. The reference files have the reasoning, the legitimate version, a
 - "✨ Generate with AI →" CTA grammar: an emoji, a verb, an arrow.
 - Em dashes. Already banned in `AGENTS.md`, and banned in shipped copy too.
 - Hype status copy: "Thinking Really Hard," "Quantum Synced," "Zero config."
+- Inflated significance ("stands as a testament," "a pivotal moment"), trailing "-ing" clauses (", highlighting..."), "serves as" for "is," "Experts say," the "despite its challenges" paragraph, "In summary."
+- Stock headings: "Everything you need to," "Built for," "From X to Y in minutes."
+- Staccato fragments. Short. Clipped. Everywhere. The em-dash ban isn't permission to chop.
+- Title Case headings, bold through running prose, bold-label bullets by default.
+- Leftovers: "Certainly!", "I hope this helps," `[Insert ...]`, `2026-XX-XX`, `example.com`, `utm_source=chatgpt.com`.
 
 **Fake proof** ([reference/copy.md](reference/copy.md#fake-proof))
 - Testimonials from people who don't exist. The cast is always the same: Dr. Sarah Chen, Marcus Vance, Elena Rostova, Alex Rivera, Liam Thorne, Priya Patel, at NexusAI, ApexFlow, OrbitLabs, VeloSynapse, AetherCloud.
@@ -72,6 +84,7 @@ One line each. The reference files have the reasoning, the legitimate version, a
 - Emoji in comments, logs, commit messages, and identifiers.
 - Comments narrating the obvious ("Abort safely if element wasn't found!").
 - Hype and exclamation marks in comments, "Pro tip" comments, decorative banner comments.
+- Dummy data arrays in shipping code, `alert()` for errors, two ways of doing one job, dependencies nothing imports.
 
 ## Before Calling Anything Done
 

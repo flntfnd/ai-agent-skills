@@ -42,6 +42,11 @@ One line each. The reference files have the reasoning, the legitimate version, a
 - The middle pricing card raised, beamed, and badged "MOST POPULAR" by reflex.
 - Fake macOS window chrome (traffic-light dots) around code or screenshots.
 - A uniform 1200px centered container with identical section padding, top to bottom.
+- A component kit as installed: shadcn/ui or Tailwind UI defaults, indigo buttons, Lucide icons on every card. One radius on everything.
+- Dark as the only scheme.
+- 3D blobs or AI imagery where the product or people should be. Mock dashboards. No human anywhere.
+- The stock pricing table (Starter $0, Pro $29, Enterprise Custom). An FAQ accordion because pages have one.
+- Unfinished defaults: the framework's favicon and title, no link preview, builder badges, the default 404.
 
 **Motion and interaction** ([reference/motion-and-interaction.md](motion-and-interaction.md))
 - Pulsing or pinging status dots tied to no live data. "All Systems Operational" with no system behind it.
@@ -52,6 +57,8 @@ One line each. The reference files have the reasoning, the legitimate version, a
 - Floating ambient orbs, cursor sparkle trails, emoji bursts on click.
 - The same fade-up on every section. Underlines that draw themselves in.
 - Fake AI input bars ("Ask AI anything...") and progress bars that represent nothing.
+- Meteors and lines chasing the scroll. Content that only exists after a scroll animation.
+- Scroll-jacking. Menus and information that only appear on hover. Spinners on a timer.
 
 **Copy** ([reference/copy.md](copy.md))
 - "It's not just X, it's Y." "That's not X. That's Y." Any manufactured reversal.
@@ -62,6 +69,11 @@ One line each. The reference files have the reasoning, the legitimate version, a
 - "✨ Generate with AI →" CTA grammar: an emoji, a verb, an arrow.
 - Em dashes. Already banned in `AGENTS.md`, and banned in shipped copy too.
 - Hype status copy: "Thinking Really Hard," "Quantum Synced," "Zero config."
+- Inflated significance ("stands as a testament," "a pivotal moment"), trailing "-ing" clauses (", highlighting..."), "serves as" for "is," "Experts say," the "despite its challenges" paragraph, "In summary."
+- Stock headings: "Everything you need to," "Built for," "From X to Y in minutes."
+- Staccato fragments. Short. Clipped. Everywhere. The em-dash ban isn't permission to chop.
+- Title Case headings, bold through running prose, bold-label bullets by default.
+- Leftovers: "Certainly!", "I hope this helps," `[Insert ...]`, `2026-XX-XX`, `example.com`, `utm_source=chatgpt.com`.
 
 **Fake proof** ([reference/copy.md](copy.md#fake-proof))
 - Testimonials from people who don't exist. The cast is always the same: Dr. Sarah Chen, Marcus Vance, Elena Rostova, Alex Rivera, Liam Thorne, Priya Patel, at NexusAI, ApexFlow, OrbitLabs, VeloSynapse, AetherCloud.
@@ -73,6 +85,7 @@ One line each. The reference files have the reasoning, the legitimate version, a
 - Emoji in comments, logs, commit messages, and identifiers.
 - Comments narrating the obvious ("Abort safely if element wasn't found!").
 - Hype and exclamation marks in comments, "Pro tip" comments, decorative banner comments.
+- Dummy data arrays in shipping code, `alert()` for errors, two ways of doing one job, dependencies nothing imports.
 
 ### Before Calling Anything Done
 
@@ -107,6 +120,7 @@ What each tell looks like, the narrow case where a legitimate version exists, an
 - [Type](#type)
 - [Layout and Structure](#layout-and-structure)
 - [Components](#components)
+- [Unfinished Defaults](#unfinished-defaults)
 - [Native Equivalents](#native-equivalents)
 
 ### Color
@@ -119,6 +133,8 @@ What each tell looks like, the narrow case where a legitimate version exists, an
 | Washed-out gray body text (slate-400 on slate-950, gray on color) | None | `text/secondary` from the palette, checked at 4.5:1. On a colored surface, tint secondary text from that surface's hue |
 | Seven accent colors in rotation (purple card, cyan card, emerald card, amber card...) | Data series and status, where each color means one thing | One accent. Status colors only where a state exists |
 | Raw Tailwind palette values as brand tokens (`#6366f1`, `#8b5cf6`, `#a855f7`, `#06b6d4`, `#ec4899`, `#94a3b8`) | None. Even a purple brand gets its own values | Named primitives in the token file |
+| Indigo or violet primary buttons (`bg-indigo-500`, `bg-violet-600`) copied from component-kit samples | A brand that owns that hue, set from its own token | The interactive color from the project's palette |
+| Dark as the only scheme, with no light mode at all | A product used only in the dark, and even then the decision is written down | Both schemes, per `AGENTS.md` and the gates in `figma-design-system` |
 
 ### Surfaces and Depth
 
@@ -130,6 +146,7 @@ What each tell looks like, the narrow case where a legitimate version exists, an
 | Glass (backdrop blur plus translucency) as the card finish | Liquid Glass on an Apple app's navigation layer. A chosen Glassmorphism style | Opaque surfaces from the elevation tokens |
 | A hairline white border at 10% on every dark card, under a wide soft shadow | One floating panel that needs both | Declare elevation once: border or shadow |
 | Hover lift (`translateY(-2px)` plus a bigger shadow) on every card | A card that is a single link or drag target, where the lift says "this moves" | No hover change on static content. For links, a state change on the link itself |
+| One corner radius on every element, from chips to page sections | A chosen style whose rule is a single radius (Brutalism's zero, for one) | A radius scale tied to component size. A nested corner is the outer radius minus the padding |
 
 ### Type
 
@@ -154,6 +171,11 @@ What each tell looks like, the narrow case where a legitimate version exists, an
 | A uniform 1200px centered column with identical section padding everywhere | A Read surface with a real measure | Rhythm: dense passages and quiet ones, tight groups and generous separations, per `screen-composition.md` |
 | Numbered sections (01, 02, 03) where order means nothing | A real sequence: steps, a process, a ranking | Headings alone |
 | Hero, logo marquee, three features, stats row, testimonials, pricing, CTA band, in that order | None. It's a template, not a structure | The order this product's story needs. Start from what the visitor must believe, then pick the proof |
+| Abstract 3D shapes, gradient blobs, or AI-generated imagery where the product or the people should be | Illustration that is the brand's real, commissioned art | A real screenshot, a real photo, or the product's own output. If none exists yet, a marked placeholder |
+| Mock dashboards: a chart-and-cards collage that isn't any real screen of the product | A real screen, captured, with demonstration data labeled synthetic | The real interface, or nothing |
+| No human anywhere on a page selling to humans: no founder, team, customer, or real face | Products where people truly aren't the point (an API, a library) | Who made it and who uses it, real and with permission |
+| The stock pricing table: Starter $0, Pro $29, Enterprise "Custom," identical checkmark lists | Real tiers that happen to look like that | The real plans, with the real differences leading. If pricing isn't set, a marked placeholder |
+| An FAQ accordion added because landing pages have one | Real questions real customers asked | Answer the questions in the page itself. If an FAQ exists, it holds real questions |
 
 ### Components
 
@@ -169,6 +191,20 @@ What each tell looks like, the narrow case where a legitimate version exists, an
 | An "Ask AI anything..." input bar with a sparkle icon and a "Run" button | The product's actual AI input, wired to the real feature | Remove it if it isn't the feature. If it is, design it like any other input |
 | Sparkle (✨, SF Symbol `sparkles`, Material `auto_awesome`) as decoration | The platform's own symbol on a feature that really is generative AI, in the place the platform uses it | No sparkle. A generative feature is named by what it does |
 | A brand mark that is an emoji or a glyph | None | The real logo, or the name set in type. Never invent a brand mark |
+| A component kit as installed: shadcn/ui or Tailwind UI with its default theme (zinc neutrals, default radius, default ring), Lucide line icons on every card (sparkles, rocket, shield, zap) | A kit used as primitives and themed entirely from the project's tokens | The kit's structure with the project's tokens. Icons only where they label something, from one chosen set |
+
+### Unfinished Defaults
+
+The scaffold showing through. Each one says nobody looked at the finished product. None has a legitimate version on a shipping surface.
+
+| Tell | Instead |
+| --- | --- |
+| The framework's favicon (the Vite bolt, the React atom, the Vercel triangle) or none | The product's own icon, in every size the platforms ask for |
+| The scaffold's page title ("Create Next App," "Vite + React + TS," "React App") or one title on every page | A title per page: what it is, then the product |
+| No link preview: a blank card when shared | Open Graph and Twitter card tags with a real image per shareable page |
+| Builder badges and watermarks ("Built with Lovable," "Made in Bolt," "Powered by v0") and builder subdomains in production | Removed, on the product's own domain |
+| The framework's default 404 and error pages | Designed pages in the product's voice, with a way back |
+| Lorem ipsum, a placeholder meta description, or "Your tagline here" | Real copy, or a marked placeholder that can't pass for copy |
 
 ### Native Equivalents
 
