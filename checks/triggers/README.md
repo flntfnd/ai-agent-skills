@@ -93,7 +93,7 @@ Nothing here drives Codex or a local model. Do it by hand:
 3. Note which skills the agent opened. Read it off the transcript if the agent shows its file reads. If it doesn't, ask afterwards: "Which skill files did you read for that?"
 4. Compare with `expect` and `also_ok`. Same rule: everything in `expect`, nothing outside both lists.
 
-For a model with no skill support, paste the ten `name` and `description` pairs from `skills/portable/*/SKILL.md` above the prompt and ask which it would load. That's an approximation: it tests the wording, not the agent's loading. To print the pairs:
+For a model with no skill support, paste the twelve `name` and `description` pairs from `skills/portable/*/SKILL.md` above the prompt and ask which it would load. That's an approximation: it tests the wording, not the agent's loading. To print the pairs:
 
 ```bash
 for f in skills/portable/*/SKILL.md; do sed -n '2,/^---$/p' "$f" | sed '$d'; echo; done
