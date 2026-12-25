@@ -221,7 +221,7 @@ val fill = Brush.verticalGradient(
 
 Box(
     Modifier
-        .offset(y = travel)
+        .offset { IntOffset(0, travel.roundToPx()) }   // lambda form: reads the animated value at layout, no recomposition
         .then(
             if (pressed) Modifier else Modifier
                 .dropShadow(shape, Shadow(radius = contactOffset, color = toneDark, offset = DpOffset(0.dp, contactOffset)))
