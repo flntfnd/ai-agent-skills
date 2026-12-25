@@ -494,7 +494,7 @@ async fn require_user(mut req: Request, next: Next) -> Result<Response, AppError
 }
 ```
 
-Hand-roll a `Service` only when `from_fn` genuinely can't express what's needed.
+Hand-roll a `Service` only when `from_fn` can't express what's needed.
 
 ##### Supabase JWT verification
 

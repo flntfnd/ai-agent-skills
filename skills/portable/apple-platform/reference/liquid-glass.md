@@ -4,20 +4,20 @@ The rule is in SKILL.md: navigation layer only, never content, and cards are con
 
 ## Contents
 
-- [Material Variants](#material-variants)
+- [Material variants](#material-variants)
 - [Core API](#core-api)
 - [Shapes](#shapes)
 - [GlassEffectContainer](#glasseffectcontainer)
-- [Morphing and Transitions](#morphing-and-transitions)
-- [Button Styles](#button-styles)
-- [What the User Controls](#what-the-user-controls)
-- [Dynamic Adaptation](#dynamic-adaptation)
-- [Glass Levels](#glass-levels)
-- [Token Reference](#token-reference)
-- [Layering Anti-Patterns](#layering-anti-patterns)
+- [Morphing and transitions](#morphing-and-transitions)
+- [Button styles](#button-styles)
+- [What the user controls](#what-the-user-controls)
+- [Dynamic adaptation](#dynamic-adaptation)
+- [Glass levels](#glass-levels)
+- [Token reference](#token-reference)
+- [Layering anti-patterns](#layering-anti-patterns)
 - [Performance](#performance)
 
-## Material Variants
+## Material variants
 
 `.regular` is the default. Use it for all navigation-layer controls and for anything that carries text.
 
@@ -102,7 +102,7 @@ GlassEffectContainer(spacing: 20) {
 }
 ```
 
-## Morphing and Transitions
+## Morphing and transitions
 
 Morphing needs three things: elements in the same `GlassEffectContainer`, a unique `glassEffectID` per element in a shared namespace, and an animated state change.
 
@@ -130,7 +130,7 @@ GlassEffectContainer(spacing: 30) {
 - `.materialize`: fades content and animates the material without matching geometry. For effects farther apart than the spacing.
 - `.identity`: no change.
 
-## Button Styles
+## Button styles
 
 ```swift
 Button("Secondary") { }.buttonStyle(.glass)
@@ -142,7 +142,7 @@ Button("Primary") { }.buttonStyle(.glassProminent).tint(.blue)
 
 Use these before building a button out of `.glassEffect(.regular.interactive())`. The styles carry the system's press, hover, and focus behavior.
 
-## What the User Controls
+## What the user controls
 
 Four system settings change the material. Standard components and `.glassEffect()` follow all of them with no code. Apple doesn't expose the slider value to apps.
 
@@ -153,11 +153,11 @@ Four system settings change the material. Standard components and `.glassEffect(
 
 The slider is unavailable while Reduce Transparency or Increase Contrast is on, so those two win. Design at the system default. Then check custom glass at both ends of the slider and under each accessibility setting. If a layout only works when the glass is very clear, it doesn't work. See `accessibility.md`.
 
-## Dynamic Adaptation
+## Dynamic adaptation
 
 Glass adapts automatically between light and dark based on what's behind it. Small elements (nav bars, tab bars) flip. Large elements (sidebars) are more opaque and adapt without flipping. Don't override this behavior.
 
-## Glass Levels
+## Glass levels
 
 ```swift
 enum GlassLevel {
@@ -169,7 +169,7 @@ enum GlassLevel {
 
 Define these in the token system and apply them consistently. Don't mix chrome-level and element-level glass in one container without a reason.
 
-## Token Reference
+## Token reference
 
 ```swift
 enum GlassTokens {
@@ -195,7 +195,7 @@ Radii come from the shared `Radius` tokens in `color-typography.md`: `Radius.r2x
 
 `Stroke` and `Shadow` are for design-file approximations and for non-glass surfaces beside glass. Don't stack them on a `.glassEffect()`. Pills use `.capsule`.
 
-## Layering Anti-Patterns
+## Layering anti-patterns
 
 These are common mistakes. Don't make them.
 

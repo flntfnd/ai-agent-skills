@@ -6,7 +6,7 @@ Dark surfaces, neon accents that glow, grids as foreground elements, data-visual
 
 **Not to be confused with**: Retro Computing (nostalgic, lo-fi, scanlines, one phosphor color; this is crisp, forward-looking, multi-accent), Glassmorphism (blurred translucent panels; here panels are opaque with luminous edges), a generic dark theme (neutral grey, no glow, no grid, no mono data).
 
-## Visual Signature
+## Visual signature
 
 Identifiable at a glance by: a near-black, slightly blue background, neon accents that emit glow, visible grid lines at low opacity, monospace data readouts, angular minimal chrome. It should feel like a command center.
 
@@ -22,7 +22,7 @@ Identifiable at a glance by: a near-black, slightly blue background, neon accent
 
 **Wrong if (default rendition):** it's the dark-tech template: purple-to-cyan gradients, a cyan or violet neon with no reason, glow on every card. The accents come from this product's palette and its data. Glow marks what is live or needs attention, so a screen at rest is mostly unlit.
 
-## Token Modifications
+## Token modifications
 
 ```
 color/semantic/background/primary   → #0A0A0F (near black, slight blue)
@@ -44,7 +44,7 @@ motion: fast and standard ease tokens for state changes. Live indicators pulse o
 dark-native: the app stays dark regardless of system appearance.
 ```
 
-## Component Rules
+## Component rules
 
 - Primary buttons glow on hover and focus.
 - Pulsing is a status signal for live indicators: one or two per screen.
@@ -60,7 +60,7 @@ dark-native: the app stays dark regardless of system appearance.
 - Pulses and animated grids stop under Reduce Motion.
 - If a light variant is required, design it as a separate palette (pale cool grey, accent lines without glow). Don't invert.
 
-## Platform Implementation
+## Platform implementation
 
 Signature technique: bloom. Layered CSS or shadow glow is enough for product UI; hero and canvas scenes need real bloom post-processing or neon looks flat (Three.js bloom pass, grid shader plane, additive particles: see `motion-design`).
 

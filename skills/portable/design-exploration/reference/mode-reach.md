@@ -1,4 +1,4 @@
-# Mode Reach
+# Mode reach
 
 How much of a surface a direction gets to shape. The modes themselves are defined in `figma-design-system` (`reference/screen-composition.md`). This file says what a direction may take over in each one.
 
@@ -7,8 +7,8 @@ How much of a surface a direction gets to shape. The modes themselves are define
 - [Operate](#operate)
 - [Read](#read)
 - [Persuade](#persuade)
-- [Native Platforms](#native-platforms)
-- [Challenger Pool by Mode](#challenger-pool-by-mode)
+- [Native platforms](#native-platforms)
+- [Challenger pool by mode](#challenger-pool-by-mode)
 
 ## Operate
 
@@ -38,7 +38,7 @@ Here the visitor is judging the design itself, so the direction can shape the wh
 - **The object appears once.** If the direction is a physical thing, show it at one size, from one angle, with its real shape. A book spreads to two pages, not three. Extra content goes onto the object's own surfaces or into the next section, never onto duplicates of it.
 - **Cover, don't perform.** The direction's material is the background and the main surfaces, and its type sets the headlines. One area acts out the idea. Everything else just sits in the material.
 
-## Native Platforms
+## Native platforms
 
 On iOS, iPadOS, macOS, and Android every mode gets tighter. Structure, navigation, and interaction belong to HIG or Material 3, as `apple-platform` and `android-platform` describe. A direction works inside the space the platform leaves:
 
@@ -47,9 +47,9 @@ On iOS, iPadOS, macOS, and Android every mode gets tighter. Structure, navigatio
 
 If the direction needs its own tab bar, a different back gesture, or web-style controls, it has left the platform. Rework it, or move the idea into content and type.
 
-## Challenger Pool by Mode
+## Challenger pool by mode
 
-The roll deals from the `visual-styles` Quick Reference table, minus:
+The roll deals from the `visual-styles` Quick reference table, minus:
 
 | Excluded | When |
 | --- | --- |

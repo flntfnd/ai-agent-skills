@@ -1,17 +1,17 @@
-# Performance and Lifecycle (Web)
+# Performance and lifecycle (web)
 
 Motion that works in a demo and fails over an afternoon: animations running below the fold, loops that never stop, a WebGL context the browser took back, listeners stacking up on every route change. This is how to keep animated pages cheap while they run and clean when they go away, and how to prove both. The APIs for building the motion are in [web-css-transitions.md](web-css-transitions.md), [gsap.md](gsap.md), and [threejs-core.md](threejs-core.md).
 
 ## Contents
 
-- [Measure First](#measure-first)
-- [Pause What Can't Be Seen](#pause-what-cant-be-seen)
-- [The First Frame and Fallbacks](#the-first-frame-and-fallbacks)
-- [WebGL Context Loss](#webgl-context-loss)
+- [Measure first](#measure-first)
+- [Pause what can't be seen](#pause-what-cant-be-seen)
+- [The first frame and fallbacks](#the-first-frame-and-fallbacks)
+- [WebGL context loss](#webgl-context-loss)
 - [Teardown](#teardown)
 - [Verify](#verify)
 
-## Measure First
+## Measure first
 
 Don't optimize from the source. Find out what's actually running, at the top of the page, the middle, the footer, and at a mobile width.
 
@@ -29,7 +29,7 @@ console.table({ running: running.length, offscreen: offscreen.length });
 
 `document.getAnimations()` returns CSS animations, CSS transitions, and Web Animations, including the ones on `::before` and `::after`, which are easy to miss in the source. GSAP tweens and `requestAnimationFrame` loops don't appear there. For those, record a few seconds in the browser's performance panel with the page scrolled to the footer: any script work or paint in a frame where nothing visible is moving is a loop that should be stopped.
 
-## Pause What Can't Be Seen
+## Pause what can't be seen
 
 `requestAnimationFrame` stops in a hidden tab. It doesn't stop for content scrolled out of view, and neither do CSS animations. Both keep costing CPU, GPU, and battery for pixels nobody sees.
 
@@ -91,7 +91,7 @@ For Three.js, the same observer calls `renderer.setAnimationLoop(render)` and `r
 
 **Timers.** `setInterval` and `setTimeout` keep running offscreen and are throttled, not stopped, in hidden tabs. Anything visual on a timer belongs in a gated loop instead.
 
-## The First Frame and Fallbacks
+## The first frame and fallbacks
 
 The page is complete before any script runs. Motion and WebGL enhance a finished first frame. They never build it.
 
@@ -100,7 +100,7 @@ The page is complete before any script runs. Motion and WebGL enhance a finished
 - **One smooth-scroll engine.** Lenis or nothing. Never Lenis and ScrollSmoother, never two Lenis instances, never a hand-rolled wheel handler next to either. Each one fights the others for the scroll position ([gsap.md](gsap.md#lenis-smooth-scrolling)).
 - **Reduced motion is the final state.** Under `prefers-reduced-motion: reduce`, show where each animation would have ended. Shortening the same travel isn't reduced motion. The policy is in [cross-platform-tokens.md](cross-platform-tokens.md#reduced-motion-policy).
 
-## WebGL Context Loss
+## WebGL context loss
 
 The browser can take a WebGL context back at any time: GPU memory pressure, a driver reset, too many contexts on one page, a laptop switching GPUs. The canvas goes blank and stays blank unless the page handles it. `WebGLRenderer` already calls `preventDefault()` on the lost event, which is what allows a restore, and it rebuilds its own GL state on restore. The page still owns everything else.
 

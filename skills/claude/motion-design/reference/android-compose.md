@@ -1,22 +1,22 @@
-# Android / Jetpack Compose Motion
+# Android / Jetpack Compose motion
 
 The `AnimationSpec` system and Material 3 Expressive `MotionScheme`. On Android the scheme is the first source of motion values. The `Motion.*` tokens from [cross-platform-tokens.md](cross-platform-tokens.md#definitions-per-platform) are for custom motion the scheme doesn't cover. Theme setup, shape morphing, and typography are in the `android-platform` skill.
 
 ## Status
 
-`MotionScheme` and `MaterialExpressiveTheme` need the `material3` version named in `android-platform/SKILL.md` (Version Snapshot). Library versions and opt-in requirements live there. The scheme values below are Material's published ones as of November 2026.
+`MotionScheme` and `MaterialExpressiveTheme` need the `material3` version named in `android-platform/SKILL.md` (version snapshot). Library versions and opt-in requirements live there. The scheme values below are Material's published ones as of November 2026.
 
 ## Contents
 
-- [Spring and Tween](#spring-and-tween)
+- [Spring and tween](#spring-and-tween)
 - [M3 Expressive MotionScheme](#m3-expressive-motionscheme)
 - [Animation APIs](#animation-apis)
-- [Shared Element Transitions](#shared-element-transitions)
-- [Fling / Decay](#fling--decay)
+- [Shared element transitions](#shared-element-transitions)
+- [Fling / decay](#fling--decay)
 - [Performance](#performance)
 - [Reduce Motion](#reduce-motion)
 
-## Spring and Tween
+## Spring and tween
 
 ```kotlin
 // Spring is the default spec for Compose animations.
@@ -110,7 +110,7 @@ Calling `animateTo` on a running `Animatable` cancels the old animation and cont
 
 For appearing and disappearing content use `AnimatedVisibility` and `AnimatedContent`. In lazy lists, `Modifier.animateItem()` animates insertion, removal, and reordering.
 
-## Shared Element Transitions
+## Shared element transitions
 
 ```kotlin
 SharedTransitionLayout {
@@ -145,7 +145,7 @@ SharedTransitionLayout {
 
 Elements are matched by key. `sharedElement` has to be called inside both a `SharedTransitionLayout` and an `AnimatedContent` or `AnimatedVisibility` scope. Pass those scopes down explicitly when the elements live in separate composables. Use `sharedElement` when the content is visually the same in both places (an image), `sharedBounds` when the container persists but its content changes (a card expanding into a screen).
 
-## Fling / Decay
+## Fling / decay
 
 For gesture release with natural deceleration. Decay has no target. It starts at the release velocity and slows to a stop.
 

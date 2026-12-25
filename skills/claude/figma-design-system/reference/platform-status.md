@@ -1,10 +1,10 @@
-# Figma Status
+# Figma status
 
 **As of November 10, 2026.** The one place in this skill for Figma facts that move: plan gates, limits, beta status, tool and skill names. Every other file states process and points here. If this date is more than a few months old, check the links at the bottom before relying on a plan gate, a limit, or a tool name.
 
 Apple OS versions and what changed between them are in `apple-platform` (reference/platform-status.md). Android library versions are in `android-platform`.
 
-## Figma MCP Server
+## Figma MCP server
 
 **Which server.** The remote server (`https://mcp.figma.com/mcp`) has the write tools. The desktop server is read-focused.
 
@@ -52,7 +52,7 @@ Workflow skills, loaded for the job: `figma-generate-library` (variables, compon
 - **Glass** has been out of beta since January 27, 2026: any layer type, per-corner radius, Splay. Not rendered in SVG export or Figma Sites.
 - **Shaders** (custom effects and fills) have been generally available since November 2, 2026, through the `figma-shaders` skill.
 
-## Checking and Handoff
+## Checking and handoff
 
 - **Check designs:** Organization and Enterprise, plus Education and Government. Not on Professional. One page at a time, 25,000 layers per selection.
 - **Code Connect:** Dev or Full seat on Professional, Organization, Enterprise. Professional gets one active library and one framework.
@@ -60,11 +60,11 @@ Workflow skills, loaded for the job: `figma-generate-library` (variables, compon
 - **Code Connect UI** mappings feed the MCP server but show only a file and component name in Inspect. Snippets in Inspect need CLI template files.
 - **Dev Mode:** Professional, Organization, Enterprise.
 
-## Still in Beta
+## Still in beta
 
 Figma Motion, code layers, Figma Specs, and Figma Sites are open beta. Don't make a design system depend on one without saying so.
 
-## Apple Design Kits in Figma
+## Apple design kits in Figma
 
 Apple's kits for the current OS are on Figma Community, linked from developer.apple.com/design/resources:
 - iOS and iPadOS 27: `figma.com/community/file/1651309003795292092`

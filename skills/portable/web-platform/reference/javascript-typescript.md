@@ -4,9 +4,9 @@ Support status for every built-in named here is in `browser-compatibility.md`. S
 
 - [Built-ins](#built-ins)
 - [Temporal](#temporal)
-- [TypeScript Configuration](#typescript-configuration)
-- [TypeScript Rules](#typescript-rules)
-- [Async and Modules](#async-and-modules)
+- [TypeScript configuration](#typescript-configuration)
+- [TypeScript rules](#typescript-rules)
+- [Async and modules](#async-and-modules)
 
 ## Built-ins
 
@@ -62,7 +62,7 @@ Pick the type that matches the data. `Instant` for a timestamp, `ZonedDateTime` 
 
 For display, `Intl.DateTimeFormat`, `Intl.RelativeTimeFormat` and `Intl.DurationFormat` need no library. Never add `moment` or another date library.
 
-## TypeScript Configuration
+## TypeScript configuration
 
 TypeScript 7 is the native compiler. Same language, much faster checks. `strict` is on by default, the default `target` is the current ES edition, and `baseUrl` no longer exists.
 
@@ -93,7 +93,7 @@ Frameworks own most of the config. Next.js writes its `tsconfig.json`, and Astro
 - Temporal's types are in the `esnext` lib (`"esnext.temporal"` for just that part).
 - If a linter or plugin needs the JS-based compiler API, alias `@typescript/typescript6` for that tool. Don't downgrade the project.
 
-## TypeScript Rules
+## TypeScript rules
 
 - `any` is a type-safety hole, and it spreads to everything it touches. Data from outside the program (network, `FormData`, `JSON.parse`, storage) is `unknown` until a schema or type guard has checked it. A type assertion (`as User`) is not a check.
 - Discriminated unions, not optional fields and boolean flags: `{ ok: true; data: T } | { ok: false; error: string }`.
@@ -106,7 +106,7 @@ function assertNever(value: never): never {
 }
 ```
 
-## Async and Modules
+## Async and modules
 
 - Sequential `await` in a loop is a waterfall. If the calls don't depend on each other, start them together and await `Promise.all`, or `Promise.allSettled` when every outcome matters.
 - Break up long tasks by yielding between chunks (`yieldToMain` in `browser-compatibility.md`).

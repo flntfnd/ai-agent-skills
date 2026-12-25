@@ -6,7 +6,7 @@ Minimalism with warmth. Not the cold white-on-white of 2018: warm neutrals, a se
 
 **Not to be confused with**: Calm / Anti-Distraction (suppresses brand and chrome for long sessions; this is still an expressive branded surface), Editorial / Structural (dense, multi-column, rule-heavy; this is sparse and single-flow), Texture / Tactile (grain is the identifier there; here it's optional and never noticed first).
 
-## Visual Signature
+## Visual signature
 
 Identifiable at a glance by: large areas of warm off-white, serif display type at light weight, no boxed containers, content separated by space or a single hairline. Navigation is text against the page, with no bar.
 
@@ -22,7 +22,7 @@ Identifiable at a glance by: large areas of warm off-white, serif display type a
 
 **Wrong if (default rendition):** it's the cream page, light serif with an italic accent, and terracotta button any model produces when asked for "tasteful." The warm neutral, the serif, and the one accent come from this product's palette and a face picked for it. Cover the logo: if the screen could belong to any wellness or productivity brand, it's the default, not the style.
 
-## Token Modifications
+## Token modifications
 
 ```
 color/primitive/neutral -- warm-tinted, not pure gray
@@ -46,7 +46,7 @@ typography/weight/body    → Regular (400)
 motion: ease tokens only (standard, ambient). No spring tokens, nothing snappy.
 ```
 
-## Component Rules
+## Component rules
 
 - Hairlines are one device pixel on native, 1px on web. Never a full border.
 - Where a surface must separate, use the `background/secondary` tint, not an outline or shadow.
@@ -60,7 +60,7 @@ motion: ease tokens only (standard, ambient). No spring tokens, nothing snappy.
 - With no fills or shadows to carry state, focus and selection need an explicit outline or underline.
 - Text links are underlined: the palette is near-monochrome.
 
-## Platform Implementation
+## Platform implementation
 
 Signature technique: restraint. No GPU effect identifies this style, and adding one usually breaks it.
 
@@ -107,4 +107,4 @@ h1 { font-family: var(--font-heading); font-weight: 300; text-wrap: balance; }
 .list > * + * { border-top: 1px solid var(--color-semantic-border-default); }
 nav { background: none; border: 0; }
 ```
-Page changes are slow cross-fades through same-document View Transitions with the ease tokens.
+Page changes are slow cross-fades through same-document view transitions with the ease tokens.

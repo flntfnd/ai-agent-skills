@@ -6,7 +6,7 @@ Soft extruded surfaces. Elements rise out of or press into the background throug
 
 **Not to be confused with**: Claymorphism (inflated elements with their own pastel fills that stand off the background; here every element matches it), Glassmorphism (translucent, needs a rich background), Texture / Tactile (material grain on flat geometry).
 
-## Visual Signature
+## Visual signature
 
 Identifiable at a glance by: one base color on every surface -- page, cards, buttons -- with no borders and no hierarchy through color. Depth comes only from the paired shadow. Buttons look raised; pressed and selected states look pushed in.
 
@@ -18,7 +18,7 @@ Identifiable at a glance by: one base color on every surface -- page, cards, but
 
 **Wrong if:** surfaces use different fills, an element has a visible stroke at default contrast settings, a shadow is single rather than paired, the two shadows disagree about the light, or text and icons are tone-on-tone.
 
-## Token Modifications
+## Token modifications
 
 ```
 color/semantic/background/primary = background/secondary = background/elevated → one base
@@ -37,7 +37,7 @@ shadow/inset:  inset 2px 2px 6px tone-dark,  inset -2px -2px 6px tone-light
 radius: 16-24px on interactive elements
 ```
 
-## Component Rules
+## Component rules
 
 - Buttons are raised at rest, inset while pressed.
 - Toggles, segmented controls, and tabs show the selected option inset AND marked with the accent. Shadow direction alone isn't a state.
@@ -54,7 +54,7 @@ This style fails accessibility by default. These fixes are part of the style, no
 - A shadow change isn't a focus indicator: focus is an accent ring.
 - Disabled flattens the element (no shadow) and keeps its label at 3:1 or better.
 
-## Platform Implementation
+## Platform implementation
 
 Signature technique: none beyond shadows. The work is the paired-shadow system, tones derived from the base, and base-color discipline.
 

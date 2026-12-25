@@ -6,7 +6,7 @@ Stripped to structure. No decorative layer. The raw-HTML aesthetic held to curre
 
 **Not to be confused with**: Neo-Brutalism (fills, hard offset shadows, press-collapse), Editorial / Structural (serif, refined, multi-column), Retro Computing (period costume with screen effects; Pure imitates no era).
 
-## Visual Signature
+## Visual signature
 
 Identifiable at a glance by: extreme type-scale contrast (display at 6-8rem beside body at 1rem), full-width solid rules as the only dividers, monospace or raw grotesque type, no shadows, no radius, no color beyond ink, paper, and at most one stark accent. It looks like a well-built HTML document and feels slightly confrontational.
 
@@ -20,7 +20,7 @@ Identifiable at a glance by: extreme type-scale contrast (display at 6-8rem besi
 
 **Wrong if:** anything has a shadow or a radius, colors beyond ink/paper/one accent appear, rules are grey hairlines, the type scale steps evenly instead of jumping, any container has a resting fill, or anything animates beyond the inversion.
 
-## Token Modifications
+## Token modifications
 
 ```
 color/semantic/background/primary → paper (#FFFFFF or #F0EDE8)
@@ -37,7 +37,7 @@ typography: one family, monospace or grotesque
 motion: none. The inversion is instant.
 ```
 
-## Component Rules
+## Component rules
 
 - No cards, no illustrations, no icons except where the icon is the function.
 - Tables are the primary data layout.
@@ -52,7 +52,7 @@ motion: none. The inversion is instant.
 - The visual language is the document outline, so headings, landmarks, and table markup must be real.
 - Display type must wrap and reflow at 200% zoom and 320px width.
 
-## Platform Implementation
+## Platform implementation
 
 Signature technique: none, intentionally. Document flow and typography; any effect breaks the style.
 

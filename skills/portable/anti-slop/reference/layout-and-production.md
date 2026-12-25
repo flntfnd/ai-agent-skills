@@ -1,4 +1,4 @@
-# Layout and Production Defects
+# Layout and production defects
 
 The tells in [visual.md](visual.md) are things a model adds by reflex. These are things it leaves behind because nobody looked at the result. None of them has a legitimate version. Each is a defect with one fix, and each reads to a person as "nobody checked this," which costs the same trust as a gradient headline.
 
@@ -6,15 +6,15 @@ Most of them only show up in the rendered surface. Source review misses them. Ch
 
 ## Contents
 
-- [Space and Grouping](#space-and-grouping)
-- [Edges and Containers](#edges-and-containers)
-- [Type in Place](#type-in-place)
-- [Material and Scheme](#material-and-scheme)
-- [States and Actions](#states-and-actions)
-- [Rendered Truth](#rendered-truth)
-- [Native Equivalents](#native-equivalents)
+- [Space and grouping](#space-and-grouping)
+- [Edges and containers](#edges-and-containers)
+- [Type in place](#type-in-place)
+- [Material and scheme](#material-and-scheme)
+- [States and actions](#states-and-actions)
+- [Rendered truth](#rendered-truth)
+- [Native equivalents](#native-equivalents)
 
-## Space and Grouping
+## Space and grouping
 
 | Defect | How it shows | Fix |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ Most of them only show up in the rendered surface. Source review misses them. Ch
 | Body content touching the viewport edge on narrow widths | Text flush against the glass | A page gutter token applied at every width |
 | Desktop columns collapsed into one long stack on mobile with nothing re-ordered | The primary action ends up under three screens of secondary content | Decide mobile order on purpose. The action and the main content come first |
 
-## Edges and Containers
+## Edges and containers
 
 | Defect | How it shows | Fix |
 | --- | --- | --- |
@@ -42,7 +42,7 @@ Most of them only show up in the rendered surface. Source review misses them. Ch
 | A popover, tooltip, or menu clipped by an ancestor's `overflow` | The menu is cut off at the card edge | Render it in the top layer: the `popover` attribute or `<dialog>` on web, position with anchor positioning. Native popovers handle this already |
 | A sticky or fixed layer covering content, controls, focus, or system UI | The focused field sits under the sticky header. The last list row is under the floating button | `scroll-padding` and `scroll-margin` sized to the sticky layer, safe-area insets on native, and content padding equal to any floating control |
 
-## Type in Place
+## Type in place
 
 | Defect | How it shows | Fix |
 | --- | --- | --- |
@@ -55,7 +55,7 @@ Most of them only show up in the rendered surface. Source review misses them. Ch
 | The same phrase in the label, the caption, the heading, and the button | Every element repeats the others | Each element says one new thing, or isn't there |
 | A widow or orphan in focal copy | One word alone on the last line of a headline | `text-wrap: balance` on headings, `pretty` on paragraphs, per `web-platform` (`reference/typography.md`) |
 
-## Material and Scheme
+## Material and scheme
 
 | Defect | How it shows | Fix |
 | --- | --- | --- |
@@ -67,7 +67,7 @@ Most of them only show up in the rendered surface. Source review misses them. Ch
 | Color as the only signal for a state | The error is red and nothing else | A label, an icon, or a shape change alongside the color |
 | Texture applied evenly over everything | Grain across the text, lowering contrast | Texture on grounds and imagery, never under body text. A chosen Texture style defines where |
 
-## States and Actions
+## States and actions
 
 | Defect | How it shows | Fix |
 | --- | --- | --- |
@@ -81,7 +81,7 @@ Most of them only show up in the rendered surface. Source review misses them. Ch
 | Hover motion that shifts nearby layout | Neighbors reflow when one item grows | Transform, not size. Or reserve the space |
 | Two components that do the same job behaving differently | One list swipes to delete, the other has a menu | One interaction pattern per job across the product |
 
-## Rendered Truth
+## Rendered truth
 
 The surface has to be checked as it renders. Every item here passes a source review and fails on screen.
 
@@ -100,7 +100,7 @@ The surface has to be checked as it renders. Every item here passes a source rev
 | Focus hidden under a sticky layer or clipped by a container | Keyboard users lose the focus ring | `scroll-margin` on focusable targets, and no `overflow: hidden` cutting off focus rings |
 | A polished state hiding an unfinished flow | The happy path is beautiful, the error path is a raw string | Build the states the flow needs before polishing any one of them |
 
-## Native Equivalents
+## Native equivalents
 
 | Defect | SwiftUI | Compose |
 | --- | --- | --- |

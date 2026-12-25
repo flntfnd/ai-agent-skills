@@ -1,17 +1,17 @@
-# Finish Review
+# Finish review
 
 Step 8. A reviewer that never saw the work being built judges it against the contract. The builder can't do this: after hours inside a direction it sees what it meant, not what's there.
 
 ## Contents
 
-- [When It Runs](#when-it-runs)
+- [When it runs](#when-it-runs)
 - [Captures](#captures)
-- [The Packet](#the-packet)
-- [Reviewer Brief](#reviewer-brief)
-- [Acting on the Disposition](#acting-on-the-disposition)
+- [The packet](#the-packet)
+- [Reviewer brief](#reviewer-brief)
+- [Acting on the disposition](#acting-on-the-disposition)
 - [Reporting](#reporting)
 
-## When It Runs
+## When it runs
 
 After formalization for a design-only exploration, reviewing the Figma screens. Again after the build if code was in scope, reviewing the running result. Once per stage, not after every edit.
 
@@ -29,7 +29,7 @@ The reviewer has no browser, no simulator, and no Figma access. It judges only w
 
 Put them in `design/directions/<surface>/review/`, next to the contract. Settle or disable entrance motion before capturing, since an element hidden mid-animation reads as missing. Then look at each file and check it matches its name: nothing blank, nothing mid-load, every filename pointing at the screen it says. An invalid capture wastes a whole review round.
 
-## The Packet
+## The packet
 
 Everything the reviewer gets, as paths and quoted text:
 
@@ -43,7 +43,7 @@ Everything the reviewer gets, as paths and quoted text:
 
 Never pass your own summary of how it went. The reviewer gets the evidence, not the narration.
 
-## Reviewer Brief
+## Reviewer brief
 
 Spawn a fresh subagent with no conversation history (the Agent tool in Claude Code, a new session elsewhere). Tell it it may not edit files, then give it the packet and this brief:
 
@@ -62,7 +62,7 @@ Spawn a fresh subagent with no conversation history (the Agent tool in Claude Co
 
 Wait for it with one long timeout, not repeated polling. If it comes back empty or missing sections, spawn it once more with the same packet.
 
-## Acting on the Disposition
+## Acting on the disposition
 
 | Word | What happens |
 | --- | --- |

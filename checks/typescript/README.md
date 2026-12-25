@@ -1,10 +1,10 @@
-# TypeScript Sample Check
+# TypeScript sample check
 
 Type-checks every `ts`, `tsx` and `typescript` code fence under `skills/claude/`. The markdown is the source on every run. No sample text lives in this folder.
 
 If a sample doesn't compile against the versions the skills name, this fails.
 
-## Run It
+## Run it
 
 ```bash
 checks/typescript/run.sh
@@ -23,7 +23,7 @@ A failure prints the tsc errors, then one `FAIL` line per sample pointing back a
 
 `--self-test` injects a broken sample and passes only if the check catches it.
 
-## How It Works
+## How it works
 
 - `extract.mjs` writes each fence to `.build/<project>/`. A first line of `// app/items/actions.ts` is the destination, so samples can import each other the way the skill shows. A fence without one lands in the project root. Every sample gets `export {};` appended so it's a module.
 - Two projects, two tsconfigs. `web/` is the strict config from web-platform with bundler resolution. `backend/` is the same flags with NodeNext, because those samples import with `.js` extensions.
@@ -31,13 +31,13 @@ A failure prints the tsc errors, then one `FAIL` line per sample pointing back a
 - `run.sh` runs `next typegen` before tsc, because `PageProps` only exists after Next generates route types.
 - `report.mjs` turns the tsc logs into the summary line.
 
-## Samples That Need Help
+## Samples that need help
 
 `samples.config.mjs` is the only place a sample gets special treatment. Skip one, move one, or wrap a fragment. Every skip needs a reason. Right now the table is empty.
 
 A new skill with TypeScript fences fails the run until it's added to `projects` in that file. That's deliberate.
 
-## Bumping a Version
+## Bumping a version
 
 When a skill's version snapshot changes:
 

@@ -8,7 +8,7 @@ when_to_use: Use when the user asks for an audit, a pre-merge or pre-handoff swe
 
 An audit reports. It doesn't fix. Don't edit files, don't run `--fix`, don't install missing tools unless I ask.
 
-## How It Runs
+## How it runs
 
 1. **Scope.** Run the categories the work touches. Name the ones you skipped and why.
 2. **Inspect.** Read the actual code or file. Every finding has a location: `path:line`, or page and layer name in a design file. If you couldn't confirm it, say so. Don't report a guess as a finding.
@@ -20,11 +20,11 @@ An audit reports. It doesn't fix. Don't edit files, don't run `--fix`, don't ins
 | --- | --- |
 | Any code | Code |
 | Views, components, styles, tokens | Code, UI |
-| DSP or a real-time audio callback | Code, Audio Thread |
+| DSP or a real-time audio callback | Code, Audio thread |
 | Auth, API routes, database, storage, env or config | Code, Security |
 | A Figma file headed for handoff | Design Files |
 | A flow or screen I ask to have UX-reviewed or critiqued | UX. Only when asked, it's judgment, not a rule check |
-| Any Rust crate | Code, Rust Toolchain, plus the audit checklist in `rust-conventions` |
+| Any Rust crate | Code, Rust toolchain, plus the audit checklist in `rust-conventions` |
 | Work built from a reference someone pointed to, or I ask whether it's too close | Originality |
 | A build being reported as done, or a result I asked to be held to a bar | Verification |
 
@@ -38,7 +38,7 @@ An audit reports. It doesn't fix. Don't edit files, don't run `--fix`, don't ins
 
 Between two levels, pick the higher one and say why.
 
-## Report Format
+## Report format
 
 ```
 ## <Category>
@@ -100,7 +100,7 @@ Run this when the work was built from a reference, or when I ask whether it's to
 
 Run this before reporting a build as done, and whenever I ask for a result held to a bar ("polished," "matches the design," "get it to a 9"). Turn the request into an acceptance matrix of checkable gates, have someone who didn't build it judge it from a fresh context, attach real evidence for every gate, and stop honestly when a gate is blocked. Scoring, the evidence rules, and the report are in [reference/verification-loop.md](reference/verification-loop.md).
 
-## Audio Thread
+## Audio thread
 
 Run this on any DSP or real-time audio code. For Rust, `rust-conventions` has the crate-level detail.
 
@@ -143,7 +143,7 @@ Each of these is a finding. It's a warning while it still works and critical onc
 | `railway.json` or `railway.toml` in the repo | Railway stops reading them on 2026-12-01. Config is `.railway/railway.ts`. |
 | `middleware.ts` in a Next.js 16 project | It's `proxy.ts` now |
 
-## Design Files (Figma)
+## Design files (Figma)
 
 Run this on a Figma file before handoff. `figma-design-system` owns the four gates (`reference/gates.md` has the criteria and how they scale with the task), token naming, the component and state lists, and handoff. Check against it. Don't re-derive them here.
 
@@ -162,7 +162,7 @@ Run this on a Figma file before handoff. `figma-design-system` owns the four gat
 
 A failed gate is critical. It blocks handoff.
 
-## Rust Toolchain
+## Rust toolchain
 
 Run the tools. Reading the code isn't enough. `rust-conventions` owns these commands and the manual review checklist that goes with them. If a tool isn't installed, report that. Don't skip the check.
 

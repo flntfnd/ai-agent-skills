@@ -6,7 +6,7 @@ Inflated forms. Elements look like soft clay or silicone pressed onto the page: 
 
 **Not to be confused with**: Neumorphism (elements share the background color and are extruded from it; clay elements have their own fill and stand off the background, so there's no single-base-color rule and no built-in contrast problem), Texture / Tactile (grain on flat geometry; clay is smooth and gets its feel from volume), Organic / Biomorphic (irregular silhouettes; clay is regular rounded geometry, inflated).
 
-## Visual Signature
+## Visual signature
 
 Identifiable at a glance by: puffy pastel elements with large radii on a pale background, each with a light inner highlight top-left, a darker inner shade bottom-right, and a soft shadow in its own color below. Nothing is flat and nothing is sharp.
 
@@ -21,7 +21,7 @@ Identifiable at a glance by: puffy pastel elements with large radii on a pale ba
 
 **Wrong if:** elements share the background color (that's Neumorphism), a fill is flat with no inner highlight and shade, the outer shadow is grey, black, or hard-edged, any radius is under 20px, fills are saturated, neon, or dark, borders define the shapes, or the whole screen is clay with no flat surface to rest on.
 
-## Token Modifications
+## Token modifications
 
 ```
 color/semantic/background/primary  → pale neutral or tint (#F3F0FA)
@@ -39,7 +39,7 @@ typography: rounded sans, Medium to Bold
 motion: press squishes (scale 0.96) on the expressive spring token
 ```
 
-## Component Rules
+## Component rules
 
 - Buttons squish on press: scale down, outer shadow shortens. Release springs back.
 - Selected state changes the fill to `interactive/primary` and adds a glyph. Volume alone isn't a state.
@@ -55,7 +55,7 @@ motion: press squishes (scale 0.96) on the expressive spring token
 - A scale change isn't a focus indicator: focus is an ink ring outside the outer shadow.
 - Under Reduce Motion the squish becomes a shade change with no scale.
 
-## Platform Implementation
+## Platform implementation
 
 Signature technique: three shadows on a filled shape. Inner highlight, inner shade, colored outer shadow.
 

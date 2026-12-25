@@ -25,7 +25,7 @@ for ((o, l), r) in out.iter_mut().zip(left).zip(right) {
 }
 ```
 
-The adapters that replace most index arithmetic: `zip`, `enumerate` (when the index is data, not an accessor), `windows`/`array_windows`, `chunks_exact`, `rev`, and `split_at_mut` for two disjoint mutable halves. Index when the algorithm is genuinely about positions (binary search, a matrix kernel), and say so in a comment.
+The adapters that replace most index arithmetic: `zip`, `enumerate` (when the index is data, not an accessor), `windows`/`array_windows`, `chunks_exact`, `rev`, and `split_at_mut` for two disjoint mutable halves. Index when the algorithm is about positions (binary search, a matrix kernel), and say so in a comment.
 
 Don't collect just to loop. `users.iter().map(|u| u.name.clone()).collect::<Vec<_>>()` followed by a `for` allocates a vector and clones every element to do what `for user in &users` does for free. Collect only when you need the collection itself.
 

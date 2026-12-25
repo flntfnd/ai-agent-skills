@@ -1,4 +1,4 @@
-# Motion Tokens
+# Motion tokens
 
 This is the one definition of the motion token names and their values on every platform. The other files in this skill, and the `apple-platform`, `android-platform`, `web-platform`, and `visual-styles` skills, use these names and don't define their own. Change a value here and nowhere else.
 
@@ -6,14 +6,14 @@ Three families, matching the spring-vs-ease rule. **Spring tokens** for user-tri
 
 ## Contents
 
-- [Spring Tokens](#spring-tokens)
-- [Duration Tokens](#duration-tokens)
-- [Easing Tokens](#easing-tokens)
-- [Definitions per Platform](#definitions-per-platform)
-- [Reduced Motion Policy](#reduced-motion-policy)
+- [Spring tokens](#spring-tokens)
+- [Duration tokens](#duration-tokens)
+- [Easing tokens](#easing-tokens)
+- [Definitions per platform](#definitions-per-platform)
+- [Reduced motion policy](#reduced-motion-policy)
 - [Anti-Patterns](#anti-patterns)
 
-## Spring Tokens
+## Spring tokens
 
 One spring per token, written three ways. All three platforms run the same spring: mass 1, stiffness (2π / duration)², damping ratio 1 - bounce.
 
@@ -28,7 +28,7 @@ A spring's duration is perceptual, not its settle time. The CSS `--spring-*-dura
 
 Android apps themed with Material 3 Expressive take component and component-like motion from `MaterialTheme.motionScheme` instead. See `android-platform`. `Motion.Spring.*()` is for custom motion the scheme doesn't cover.
 
-## Duration Tokens
+## Duration tokens
 
 For system-triggered motion, always paired with an easing token. Springs don't take a duration token.
 
@@ -42,7 +42,7 @@ For system-triggered motion, always paired with an easing token. Springs don't t
 
 Nothing shorter than **micro**. Below that, make the change instant. Nothing longer than **700ms** in product UI. If an animation needs longer to feel right, more motion isn't the fix. Scroll-scrubbed and ambient WebGL sequences have no duration of their own, so they're exempt.
 
-## Easing Tokens
+## Easing tokens
 
 | Token | Curve | Use | Swift | Kotlin | CSS |
 | --- | --- | --- | --- | --- | --- |
@@ -57,7 +57,7 @@ Linear isn't a token. It's only right for continuous loops and scroll-linked mot
 
 Swift is the one exception to the naming rule. SwiftUI animations carry their duration, so `motion/ease/<name>` becomes two things: `Motion.Curve.<name>` is the bare curve, and `Motion.Ease.<name>` is the ready-to-use `Animation`, the curve at its default duration. The pairs are `Motion.Ease.enter` (enter, standard), `exit` (exit, fast), `standard` (standard, standard), `emphasized` (emphasized, slow), `expoOut` (expo-out, cinematic), `fade` (enter, fast), and `ambient` (sine-in-out, cinematic). In Kotlin `Motion.Ease.enter`, `exit`, and `standard` alias Compose's `LinearOutSlowInEasing`, `FastOutLinearInEasing`, and `FastOutSlowInEasing`. Call sites use the token name.
 
-## Definitions per Platform
+## Definitions per platform
 
 One definition site per platform. Call sites reference the token, never a raw curve, duration, or spring constant.
 
@@ -189,7 +189,7 @@ tween<Float>(durationMillis = Motion.Duration.standard, easing = Motion.Ease.ent
 
 GSAP registers the easing tokens under the same names (`"enter"`, `"expo-out"`, and so on). See [gsap.md](gsap.md#setup).
 
-## Reduced Motion Policy
+## Reduced motion policy
 
 The policy lives here. Each platform file only shows the API that reads the setting. The reasons are in [foundations.md](foundations.md#why-reduced-motion-matters).
 
@@ -204,7 +204,7 @@ When the user asks for reduced motion:
 
 Android's "Remove animations" goes further. It zeroes the animator duration scale, so Compose animations jump to their end state and no substitute fade runs. See [android-compose.md](android-compose.md#reduce-motion).
 
-## Anti-Patterns
+## Anti-patterns
 
 **Linear motion on interactive elements.** Nothing physical moves at constant velocity. Use a spring or an ease.
 

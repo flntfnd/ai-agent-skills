@@ -1,4 +1,4 @@
-# Verification Loop
+# Verification loop
 
 How work gets called done. Building is one job and judging is another. This file is the judging half: turn the request into gates someone can check, have someone who didn't build it check them, show the evidence, and stop honestly. The rest of `code-audit` checks work against the house rules. This checks it against what was asked.
 
@@ -6,15 +6,15 @@ Run it when I ask for a result held to a bar ("make it polished," "get it to a 9
 
 ## Contents
 
-- [The Contract](#the-contract)
-- [The Acceptance Matrix](#the-acceptance-matrix)
-- [Maker and Judge](#maker-and-judge)
+- [The contract](#the-contract)
+- [The acceptance matrix](#the-acceptance-matrix)
+- [Maker and judge](#maker-and-judge)
 - [Scoring](#scoring)
 - [Evidence](#evidence)
 - [Rounds and Stopping](#rounds-and-stopping)
 - [Report](#report)
 
-## The Contract
+## The contract
 
 Before building, write down in a few lines:
 
@@ -25,7 +25,7 @@ Before building, write down in a few lines:
 
 If a gate can't be written because the request is ambiguous, that's the one question to ask. Don't start on a guess.
 
-## The Acceptance Matrix
+## The acceptance matrix
 
 Words like "polished," "perfect," "fast," "matches," and "clean" aren't checkable. Turn each one into gates with a method and a pass condition before work starts. Writing the bar after the work exists lets the work set the bar.
 
@@ -41,7 +41,7 @@ Words like "polished," "perfect," "fast," "matches," and "clean" aren't checkabl
 
 Prefer a measurement to a judgment wherever one exists: a contrast ratio, a frame time, a count, a diff. Keep judgment gates for what can't be measured, and give those an anchor (see [Scoring](#scoring)).
 
-## Maker and Judge
+## Maker and judge
 
 Whoever built it doesn't grade it. The builder knows what it was meant to look like and sees that instead of what's there.
 

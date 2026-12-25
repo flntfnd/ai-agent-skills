@@ -3,7 +3,7 @@ name: web-platform
 description: Web frontend reference for Next.js on Vercel, Astro, and Supabase. Covers semantic HTML (dialog, popover, invoker commands, forms), custom CSS (cascade layers, oklch tokens, container and style queries, :has(), @scope, anchor positioning, logical properties), typography (measure, line breaks, text-box, font fallbacks), TypeScript (strict tsconfig, Temporal), the Next.js App Router (Server Components, Cache Components and "use cache", proxy.ts, Server Functions, revalidation), Astro (islands, content collections, server islands), Supabase through @supabase/ssr (publishable key, RLS, getClaims), WCAG 2.2 AA, mobile web and PWA, Core Web Vitals, security headers and CSP, Baseline browser support status, and visual techniques (blend modes, clip-path, SVG, Canvas 2D). Use when building, reviewing, or debugging web pages, components, forms, layouts, type, routing, auth, or caching, when fixing performance, accessibility, or cross-browser problems, and when deciding whether a web platform feature is safe to ship.
 ---
 
-# Web Platform
+# Web platform
 
 How I build for the web: browser-native HTML, CSS and JS, the Next.js App Router, Astro, and Supabase auth. Plus the accessibility, performance, security and visual details that separate hand-built work from component-library output.
 
@@ -11,7 +11,7 @@ Evergreen browsers only. No legacy prefixes. No polyfills for anything above 95%
 
 JavaScript causes most performance problems. Load less of it. Move logic to the server. If CSS or HTML can do it, that's where it goes.
 
-## Reference Files
+## Reference files
 
 Load the one or two files the task needs. Not the whole set.
 
@@ -33,7 +33,7 @@ Load the one or two files the task needs. Not the whole set.
 
 Other skills own the rest. Motion tokens and CSS motion technique: `motion-design`. Palette values: `color-system`. Token names: `figma-design-system` (`reference/token-architecture.md`). Style languages: `visual-styles`. Anything on Railway, including the Supabase secret key and JWT verification: `backend-conventions`. Keystatic on Astro sites: `site-content-editing`.
 
-## Version Snapshot
+## Version snapshot
 
 As of December 2026. Version numbers live in this table and nowhere else. Support status lives in `reference/browser-compatibility.md` and nowhere else. If that date is more than a few months old, run `npm view <package> version` and read the release blog before trusting it.
 
@@ -47,7 +47,7 @@ As of December 2026. Version numbers live in this table and nowhere else. Suppor
 | `@supabase/supabase-js` | 2.x | Publishable and secret keys. Supabase removes the legacy JWT API keys at the end of 2026 |
 | Zod | 4 | Astro re-exports it as `astro/zod` |
 
-## Rules for Every Web Task
+## Rules for every web task
 
 **CSS layer order.** Declare it once at the top of the root stylesheet. A later layer beats an earlier one regardless of specificity:
 
@@ -71,7 +71,7 @@ As of December 2026. Version numbers live in this table and nowhere else. Suppor
 
 **Support policy.** Baseline widely available: use it freely. Newly available: use it, with an `@supports` or feature-detected fallback only where a miss would break function, not polish. Limited availability: progressive enhancement only. Check `reference/browser-compatibility.md` before reaching for anything newer than container queries.
 
-## Common Mistakes
+## Common mistakes
 
 | Mistake | Why it's wrong |
 | --- | --- |

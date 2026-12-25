@@ -1,4 +1,4 @@
-# Three.js: Shaders, Post-Processing & Particles
+# Three.js: shaders, post-processing & particles
 
 GLSL for scroll-driven image reveals, the post-processing pipeline, style-specific shader looks, and GPU particle systems. Read [threejs-core.md](threejs-core.md) first for renderer choice, scene setup, and memory management.
 
@@ -10,13 +10,13 @@ Every GLSL example here targets `WebGLRenderer`, `ShaderMaterial`, and `EffectCo
 
 ## Contents
 
-- [Image Reveal Shaders](#image-reveal-shaders)
-- [Post-Processing with EffectComposer](#post-processing-with-effectcomposer)
-- [Post-Processing on WebGPURenderer](#post-processing-on-webgpurenderer)
-- [Style-Specific Shaders](#style-specific-shaders)
-- [Particle Systems](#particle-systems)
+- [Image reveal shaders](#image-reveal-shaders)
+- [Post-processing with EffectComposer](#post-processing-with-effectcomposer)
+- [Post-processing on WebGPURenderer](#post-processing-on-webgpurenderer)
+- [Style-specific shaders](#style-specific-shaders)
+- [Particle systems](#particle-systems)
 
-## Image Reveal Shaders
+## Image reveal shaders
 
 ```glsl
 // Fragment shader: scroll-triggered image reveal with distortion
@@ -58,7 +58,7 @@ gsap.to(material.uniforms.uProgress, {
 });
 ```
 
-## Post-Processing with EffectComposer
+## Post-processing with EffectComposer
 
 `EffectComposer` is the `WebGLRenderer` post-processing pipeline: an ordered list of passes, each drawing a full-screen quad. Each pass costs a full-resolution draw, so three or four is a practical ceiling on mobile.
 
@@ -105,7 +105,7 @@ renderer.setAnimationLoop(render);
 composer.setSize(window.innerWidth, window.innerHeight);
 ```
 
-## Post-Processing on WebGPURenderer
+## Post-processing on WebGPURenderer
 
 `RenderPipeline` replaces `EffectComposer`. It was called `PostProcessing` before r183. Effects are TSL nodes composed into one output node. The system merges passes where it can and supports multiple render targets natively, so stacked effects cost less than the same composer chain.
 
@@ -145,7 +145,7 @@ renderPipeline.outputNode = fxaa(outputPass);
 
 Film grain (`film`), depth of field (`dof`), and the other common effects live in `three/addons/tsl/display/`. Read the node's source header for its parameters before using it.
 
-## Style-Specific Shaders
+## Style-specific shaders
 
 Each visual style has its own shader or post-processing approach. These are the GPU layer for the style. All GLSL, for `ShaderMaterial` or `ShaderPass`.
 
@@ -263,7 +263,7 @@ gsap.to(bokehPass.uniforms.focus, {
 });
 ```
 
-## Particle Systems
+## Particle systems
 
 ```javascript
 // Points with per-particle attributes, animated in the vertex shader

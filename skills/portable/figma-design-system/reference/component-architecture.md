@@ -1,20 +1,20 @@
-# Component Architecture
+# Component architecture
 
 ## Contents
-- [Structure Rules](#structure-rules)
-- [Component Inventory and States](#component-inventory-and-states)
-- [Auto Layout](#auto-layout)
-- [Responsive Components and Frame Widths](#responsive-components-and-frame-widths)
-- [Component Properties](#component-properties)
+- [Structure rules](#structure-rules)
+- [Component inventory and states](#component-inventory-and-states)
+- [Auto layout](#auto-layout)
+- [Responsive components and frame widths](#responsive-components-and-frame-widths)
+- [Component properties](#component-properties)
 - [Slots](#slots)
-- [Interactive Components](#interactive-components)
-- [Variables in Prototypes](#variables-in-prototypes)
-- [Platform Variants](#platform-variants)
+- [Interactive components](#interactive-components)
+- [Variables in prototypes](#variables-in-prototypes)
+- [Platform variants](#platform-variants)
 
-## Structure Rules
+## Structure rules
 
 Every component:
-- Outer frame: Auto Layout, defines padding and overall sizing
+- Outer frame: Auto layout, defines padding and overall sizing
 - Inner groups: organized by content zone
 - All colors: semantic color variables
 - All spacing: spacing number variables
@@ -23,7 +23,7 @@ Every component:
 
 **Variables versus styles.** A variable holds one value. A style composes several. Every single value is a variable. Styles exist only as composites built from variables: text styles, effect styles (shadow stacks), gradient paint styles. Solid color styles are legacy.
 
-## Component Inventory and States
+## Component inventory and states
 
 The component list and the state list are defined here and nowhere else. Other files and skills point here.
 
@@ -83,9 +83,9 @@ Interaction stress is tested in code, not drawn: submit tapped ten times quickly
 | `Breakpoint` | `Mobile`, `Tablet`, `Desktop` (Web) |
 | `SizeClass` | `Compact`, `Regular`, `Large` (iOS/iPadOS) |
 
-## Auto Layout
+## Auto layout
 
-Every component uses Auto Layout. No exceptions. A component without it breaks when content changes.
+Every component uses Auto layout. No exceptions. A component without it breaks when content changes.
 
 **Direction.** Horizontal for rows (nav bars, button groups, list rows). Vertical for columns (cards, forms, modals). Grid for real two-dimensional layouts where items span rows or columns. Don't fake a grid with nested rows and columns, and don't use grid where a wrapping row does the job.
 
@@ -99,7 +99,7 @@ Every component uses Auto Layout. No exceptions. A component without it breaks w
 
 **Absolute positioning.** Sparingly, and only for elements that overlay others on purpose: badges on icons, decorative elements, glass overlays. Clip the frame when absolute children shouldn't affect the flow.
 
-## Responsive Components and Frame Widths
+## Responsive components and frame widths
 
 For a component that changes across widths, make a variant property whose values match the breakpoint names. Figma Sites switches variants by matching variant values to breakpoint names. The same pattern serves documentation and handoff.
 
@@ -112,7 +112,7 @@ Desktop: 1024+
 
 Android screens are framed by window size class, not these breakpoints: compact under 600dp, medium 600-839, expanded 840-1199, large 1200-1599, extra-large 1600 and up. Frame structures and the navigation component for each class are in `android-platform`. Apple device frames and size classes are in `apple-platform`.
 
-## Component Properties
+## Component properties
 
 Use a component property for everything that's customizable. No override-hacking.
 
@@ -145,7 +145,7 @@ How slots behave:
 - Removing a slot property resets that slot in every instance. Do it on a branch, not on a published library's main file.
 - Name the slot property after the code prop it maps to (`leading`, `content`, `footer`).
 
-## Interactive Components
+## Interactive components
 
 Every stateful component is interactive. Not "should be." Is. A component page with static variants and no prototype connections is incomplete. Wire interactions while building the component, not after.
 
@@ -167,7 +167,7 @@ Same mandatory wiring for:
 
 Focused, Disabled, and Loading have no trigger. They're variants, set per instance. Don't move to the next component until interactions are wired.
 
-## Variables in Prototypes
+## Variables in prototypes
 
 When a prototype needs logic beyond state transitions, use variables with prototype actions (paid plans). Boolean variables show or hide. Number variables drive counters and progress. String variables drive dynamic labels.
 
@@ -180,6 +180,6 @@ Example: cart item counter
 
 One frame and a few variable actions replace dozens of duplicate frames.
 
-## Platform Variants
+## Platform variants
 
 A platform-specific component is a variant of the base component, not a separate component. A Card has iOS, Android, and Web variants through the `Platform` property. They share token bindings and adapt their visual treatment to the platform.

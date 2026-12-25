@@ -1,16 +1,16 @@
-# Decide and Contract
+# Decide and contract
 
 Steps 4 and 5. The directions become three Figma frames, I pick one, and the pick is written down as a contract before anything else gets built.
 
 ## Contents
 
-- [4. The Frames](#4-the-frames)
-- [4. The Choice](#4-the-choice)
-- [The Usual](#the-usual)
-- [Unattended Runs](#unattended-runs)
-- [5. The Contract](#5-the-contract)
+- [4. The frames](#4-the-frames)
+- [4. The choice](#4-the-choice)
+- [The usual](#the-usual)
+- [Unattended runs](#unattended-runs)
+- [5. The contract](#5-the-contract)
 
-## 4. The Frames
+## 4. The frames
 
 Three directions, in this order:
 
@@ -40,7 +40,7 @@ Build them in Figma, with `figma-design-system` and the `figma:figma-use` and `f
 
 Fix what fails, then recheck all three in one batch.
 
-## 4. The Choice
+## 4. The choice
 
 Ask with the structured question tool (AskUserQuestion in Claude Code). One question, three options in frame order, each with:
 
@@ -51,17 +51,17 @@ Put the Figma link to the `🧪 Directions` page in the question text so I can l
 
 An answer can carry words. A pick plus a change ("B, but less orange") means build B with that change, and the change goes into the contract. Never pick for me while I'm present. The verdicts inform the choice, they don't make it.
 
-## The Usual
+## The usual
 
 The category standard is always one of the three, because familiar and effective is a legitimate place to end up. It's there for me to choose, not you. Don't recommend it, don't compare it with the roll, and don't let its presence tone the other two down.
 
 If I pick it, the convention is what gets committed to. Ask me once for a few products it should stand next to, and match their level of craft. Build the standard at full fidelity, with no irony and no smuggled quirk. If I say it's a standing preference for this product, record it in the project's brand notes so future explorations start there.
 
-## Unattended Runs
+## Unattended runs
 
 When nobody can answer (a background or headless agent, a long autonomous task), build all three frames anyway, take the assigned direction, and say so in the first line of the report, with the Figma link, so I can switch. An unattended run gets one review correction round (see [finish-review.md](finish-review.md)), then stops and reports.
 
-## 5. The Contract
+## 5. The contract
 
 Write it before formalizing, in `design/directions/<surface>.md` at the project root, committed with the work. Six short blocks, about 150 words total:
 

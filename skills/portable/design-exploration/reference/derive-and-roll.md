@@ -1,16 +1,16 @@
-# Derive, Roll, Weigh
+# Derive, roll, weigh
 
 Steps 1 to 3. The output is one assigned direction, already raised, plus the alternates that earned a place. Nothing is drawn yet.
 
 ## Contents
 
-- [The Rut](#the-rut)
+- [The rut](#the-rut)
 - [1. Derive](#1-derive)
 - [2. Roll](#2-roll)
 - [3. Weigh](#3-weigh)
 - [Re-rolls](#re-rolls)
 
-## The Rut
+## The rut
 
 Write these down first, for this product. They're what every unguided run produces, so none of them may be one of the seven candidates. These are direction-level ruts. Element-level tells (gradient text, glow, fake proof) are `anti-slop`'s, and no candidate may need them:
 
@@ -50,7 +50,7 @@ od -An -N6 -tu2 /dev/urandom
 That prints three numbers from 0 to 65535. Call them `r1 r2 r3`.
 
 - **Assigned direction:** candidate `(r1 mod 7) + 1` from the ordered list.
-- **Challengers:** two styles from `visual-styles`. Use the 16-row Quick Reference table, minus any row the mode or platform rules out ([mode-reach.md](mode-reach.md)). Liquid Glass is out everywhere except an Apple app's navigation layer. Number the remaining rows in table order. Challenger one is row `(r2 mod n) + 1`. Challenger two is row `(r3 mod (n - 1)) + 1`, counted with challenger one removed.
+- **Challengers:** two styles from `visual-styles`. Use the 16-row Quick reference table, minus any row the mode or platform rules out ([mode-reach.md](mode-reach.md)). Liquid Glass is out everywhere except an Apple app's navigation layer. Number the remaining rows in table order. Challenger one is row `(r2 mod n) + 1`. Challenger two is row `(r3 mod (n - 1)) + 1`, counted with challenger one removed.
 - **Record the line** for the contract: `roll: r1 r2 r3 -> candidate <k>, <style>, <style>`.
 
 If `/dev/urandom` isn't available, use the platform's cryptographic random source, and say which. Never substitute a guess.

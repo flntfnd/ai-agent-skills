@@ -3,23 +3,23 @@
 Figma mechanics only: how to build the effect, what the API can't do, and when to use Apple's kit. Where glass belongs, the SwiftUI API, the regular and clear variants, and how the material looks in the current OS are all in `apple-platform` (reference/liquid-glass.md, and reference/platform-status.md for what changed between releases). Read those first. Nothing here overrides them.
 
 ## Contents
-- [Start From Apple's Kit](#start-from-apples-kit)
-- [States the System Draws](#states-the-system-draws)
-- [Critical Rules](#critical-rules)
+- [Start from Apple's kit](#start-from-apples-kit)
+- [States the system draws](#states-the-system-draws)
+- [Critical rules](#critical-rules)
 - [Step-by-Step](#step-by-step)
-- [Glass Tokens](#glass-tokens)
-- [Regular, Clear, Identity](#regular-clear-identity)
-- [Building Glass Components](#building-glass-components)
+- [Glass tokens](#glass-tokens)
+- [Regular, clear, identity](#regular-clear-identity)
+- [Building glass components](#building-glass-components)
 - [Known Limitations](#known-limitations)
-- [Glass Anti-Patterns](#glass-anti-patterns)
+- [Glass anti-patterns](#glass-anti-patterns)
 
-## Start From Apple's Kit
+## Start from Apple's kit
 
 For system chrome (tab bars, toolbars, sidebars, sheets, alerts, standard controls), use the components in Apple's current iOS and iPadOS and macOS Figma kits. Links are in [platform-status.md](platform-status.md). They carry Apple's own glass settings, and their component names line up with code names, which is what the token-name gate wants. Don't hand-dial a tab bar Apple already ships.
 
 The recipe below is for custom glass elements the kit doesn't have. Put the nearest kit component beside the one being built and match its edge, highlight, and diffusion before settling values.
 
-## States the System Draws
+## States the system draws
 
 Figma can't simulate two system behaviors. Draw them as states.
 
@@ -28,7 +28,7 @@ Figma can't simulate two system behaviors. Draw them as states.
 
 The parameter ranges below were tuned against iOS 26. The current material diffuses more, with a darker edge and a brighter highlight. Bias frost toward the top of its range for anything over scrolling content, and match the kit component.
 
-## Critical Rules
+## Critical rules
 
 **Fill opacity below 100%.** Glass doesn't render on a fully opaque fill.
 
@@ -38,7 +38,7 @@ The parameter ranges below were tuned against iOS 26. The current material diffu
 
 **Stack order matters.** Glass renders what's directly behind it in the layer stack. Glass behind glass doesn't compound. Figma doesn't factor background glass into foreground glass.
 
-## Step-by-Step
+## Step-by-step
 
 1. Set up the background: a rich image, gradient, or layered content where the glass will sit.
 
@@ -63,7 +63,7 @@ The parameter ranges below were tuned against iOS 26. The current material diffu
 
 Steps 6 and 7 are the `GlassTokens.Stroke` and `GlassTokens.Shadow` values from `apple-platform`. They exist to approximate in a design file what the system draws by itself in SwiftUI. They don't get implemented on a `.glassEffect()`.
 
-## Glass Tokens
+## Glass tokens
 
 Define the glass values as number variables in a Glass collection with two modes, Regular and Clear. Switching the mode previews the difference across every glass element at once.
 
@@ -93,7 +93,7 @@ These are Figma-only tokens. No code syntax, because code never sets them.
 - Report parameter binding and splay as outstanding manual work. Don't claim a glass component is fully token-bound when it isn't.
 - Take a screenshot. If the edge highlight is missing, the effect was applied by script and needs re-checking in the panel. That goes on the manual list too.
 
-## Regular, Clear, Identity
+## Regular, clear, identity
 
 Which variant a surface gets is `apple-platform`'s rule. In Figma:
 
@@ -103,13 +103,13 @@ Which variant a surface gets is `apple-platform`'s rule. In Figma:
 
 **Identity** (glass conditionally off). A variant with the effect removed. Boolean component properties toggle layers, not effects.
 
-## Building Glass Components
+## Building glass components
 
 Build glass elements as components with a `Variant` property (`Regular` / `Clear`) that switches configuration by mode switch, not by re-applying the effect.
 
 Inside the component:
 - Background layer: slot (accepts any content behind the glass)
-- Glass frame: Auto Layout, semi-transparent fill, glass effect applied
+- Glass frame: Auto layout, semi-transparent fill, glass effect applied
 - Highlight stroke and depth shadow from steps 6 and 7
 
 The component has to sit over real content for the glass to show. Alone on an empty canvas it looks flat. That's expected, not a bug. On the Components page, give each glass component a rich backdrop frame so it can be judged where it's documented.
@@ -123,7 +123,7 @@ The component has to sit over real content for the glass to show. Alone on an em
 - Background blur and glass conflict on the same layer.
 - Doesn't render over a fill at 100% opacity.
 
-## Glass Anti-Patterns
+## Glass anti-patterns
 
 Glass on list rows, cards, or body text. Navigation layer only.
 

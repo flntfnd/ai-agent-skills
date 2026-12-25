@@ -4,15 +4,15 @@ How to find tells mechanically, and the tests that catch what a pattern can't. A
 
 ## Contents
 
-- [The Grep Pass](#the-grep-pass)
-- [The Makeover Test](#the-makeover-test)
-- [The Cover Test](#the-cover-test)
+- [The grep pass](#the-grep-pass)
+- [The makeover test](#the-makeover-test)
+- [The cover test](#the-cover-test)
 - [Clusters](#clusters)
-- [The Removal Test](#the-removal-test)
-- [Naming the Fix](#naming-the-fix)
+- [The removal test](#the-removal-test)
+- [Naming the fix](#naming-the-fix)
 - [Reporting](#reporting)
 
-## The Grep Pass
+## The grep pass
 
 Run over the changed files, or the whole UI tree for a review. `rg` respects `.gitignore` and skips build output. Add `-g '!*.min.*'` if vendored files get in the way.
 
@@ -95,6 +95,11 @@ Also open the built site once: favicon, the tab title on three pages, a shared l
 rg -n -i "\b(stands|serves) as\b|pivotal|underscor|deeply rooted|indelible|evolving landscape|reflects broader|faces (several )?challenges|should not be confused with|in summary|in conclusion|everything you need to|built for (modern|teams)|from \w+ to \w+ in (minutes|seconds)|experts (say|argue)|industry reports"
 rg -n -i ', (highlighting|underscoring|emphasizing|ensuring|reflecting|symbolizing|showcasing|fostering|cultivating|contributing)\b'   # trailing -ing clause
 rg -n -i '\b(quietly|steady|dependable|multifaceted|universally)\b'   # newer vocabulary: only a cluster means anything
+rg -n -i '\b(associated with|in connection (with|to)|linked to)\b'      # vague connection: is the real relationship known?
+rg -n -i '\b(could|may|might) (potentially|possibly)\b|generally tends to'   # stacked qualifiers
+rg -n -i "this (section|page|guide|document) (covers|explains|describes|will)|in this (guide|section),? we|below you['’]ll find|as (you know|mentioned (above|earlier))"   # writing about the document
+rg -n -i 'featured in|profiled (in|by)|(national|regional|tech|trade) (media|outlets|publications)'   # coverage as substance
+rg -n -i '^#{1,4} .*(challenges and|and recognition|future outlook|legacy)'   # formula headings
 rg -n '^#{1,4} ([A-Z][a-z]+ ){2,}[A-Z][a-z]+' docs/ content/          # Title Case headings
 rg -c '^\s*[-*] \*\*[^*]+\*\*:?' docs/ content/                       # bold-label bullets per file
 ```
@@ -145,7 +150,7 @@ rg -n 'rememberInfiniteTransition'                                        # infi
 rg -n 'Icons\.\w+\.AutoAwesome'                                           # sparkle decoration
 ```
 
-## The Makeover Test
+## The makeover test
 
 These ten edits are enough to turn a plain, human-made page into something that reads as generated. Hold the work against them. If it already looks like the result, it fails, whatever else is true:
 
@@ -162,7 +167,7 @@ These ten edits are enough to turn a plain, human-made page into something that 
 
 Picture the edits applied to a local plumber's site that says "we actually pick up the phone." The before-picture is the target: plain, specific, and obviously one business.
 
-## The Cover Test
+## The cover test
 
 Cover the product name and logo, then ask:
 
@@ -185,7 +190,7 @@ Tells travel together because one bad decision produces several. When hits clust
 
 The fix for a cluster is the decision, not the symptoms. Generic AI SaaS gets a direction (`design-exploration`, or the native default). Card pileup gets a layout rebuilt with space. Motion theater gets every motion put through [the test in motion-and-interaction.md](motion-and-interaction.md#the-test). Polish before truth stops the polish until the flow and its states work.
 
-## The Removal Test
+## The removal test
 
 How to fix a tell. Subtract first. A replacement has to earn its place.
 
@@ -195,7 +200,7 @@ How to fix a tell. Subtract first. A replacement has to earn its place.
 4. **If something real is lost, make the smallest change that keeps it.** A nested card that was grouping things becomes space and a divider. A glow that marked the live item becomes the selected-state token. Keep the direction. A cleanup that resets the whole look has thrown out the parts that were right.
 5. **Check the neighbors.** Removing a border can expose surface tokens that were too close. Fix the token, not the instance.
 
-## Naming the Fix
+## Naming the fix
 
 Precise names keep revisions surgical. "Make it better" gets a restyle. These get one change each:
 

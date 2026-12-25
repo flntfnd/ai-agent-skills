@@ -1,14 +1,14 @@
-# Workflows and Handoff
+# Workflows and handoff
 
 ## Contents
-- [File Structure](#file-structure)
-- [Building a Design System from Scratch](#building-a-design-system-from-scratch)
-- [Replicating an Existing App](#replicating-an-existing-app)
-- [Dev Handoff](#dev-handoff)
+- [File structure](#file-structure)
+- [Building a design system from scratch](#building-a-design-system-from-scratch)
+- [Replicating an existing app](#replicating-an-existing-app)
+- [Dev handoff](#dev-handoff)
 - [Accessibility](#accessibility)
 - [Anti-Patterns](#anti-patterns)
 
-## File Structure
+## File structure
 
 One file per system, organized by pages. Separate files only when the system is multi-brand at enterprise scale.
 
@@ -30,7 +30,7 @@ Keep components and tokens in the same file. Over-splitting into libraries creat
 
 This structure is for a file I'm creating. In an existing file, work inside its structure. Don't add, rename, or reorder pages to match this list unless asked.
 
-## Building a Design System from Scratch
+## Building a design system from scratch
 
 Build in this order. A step is done when the content exists in Figma, not when the page has been created.
 
@@ -52,7 +52,7 @@ Build in this order. A step is done when the content exists in Figma, not when t
 
 **9. Build screens.** Screens use instances of patterns, which use instances of molecules, which use instances of atoms. Nothing is drawn freehand on a screen. Every targeted platform gets the minimum screen set in [gates.md](gates.md), every screen in light and dark. On Apple platforms, system chrome comes from Apple's kit. See [liquid-glass.md](liquid-glass.md).
 
-## Replicating an Existing App
+## Replicating an existing app
 
 For when the product exists in code and the design files are missing, outdated, or never existed. Extract the implicit design system from the live product and formalize it. Never skip the audit.
 
@@ -67,7 +67,7 @@ For when the product exists in code and the design files are missing, outdated, 
 
 **Step 3: Formalize the system.** Map the findings to tokens, named by meaning, not appearance. Where the codebase already names a token, match it exactly. Build primitives, then semantic tokens aliasing them. Populate the 🎨 Tokens page completely before starting components.
 
-**Step 4: Build components against the tokens.** Recreate every component found, correctly this time: Auto Layout, variable bindings, all states, prototype connections. Atoms first. Don't touch screens until atoms are done.
+**Step 4: Build components against the tokens.** Recreate every component found, correctly this time: Auto layout, variable bindings, all states, prototype connections. Atoms first. Don't touch screens until atoms are done.
 
 **Step 5: Rebuild screens.** Same bar as step 9 above. Every hardcoded value found here means a token is missing.
 
@@ -76,7 +76,7 @@ For when the product exists in code and the design files are missing, outdated, 
 - **Native apps.** Screenshots through `upload_assets`, plus the codebase. `figma-swiftui` pushes SwiftUI views into Figma.
 - **Check designs** and the **Design System Auditor** plugin find where finished frames aren't using the system.
 
-## Dev Handoff
+## Dev handoff
 
 **Before handing off: zero hardcoded values.** Run Check designs on each page. It checks one page at a time and it's plan-gated ([platform-status.md](platform-status.md)). Without it, do the same sweep as a `use_figma` read: list every fill, stroke, text property, radius, padding, and gap with no bound variable or style, and every detached instance. The requirement is the result, not the tool. Every component is a library instance. Every text layer references a text style. Every color and spacing value references a variable. Every variable has code syntax for each target platform.
 
@@ -120,9 +120,9 @@ Color can't be the only way information is conveyed. Every status indicator gets
 
 Touch targets: 44pt minimum on iOS, 48dp on Android. If a component looks smaller, pad the tappable area without changing the visual size.
 
-## Anti-Patterns
+## Anti-patterns
 
-**Components without Auto Layout.** They break when content changes. Always.
+**Components without Auto layout.** They break when content changes. Always.
 
 **Hardcoded color values in components.** A hex value in a component is a token that doesn't exist yet. Create it.
 

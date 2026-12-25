@@ -1,16 +1,16 @@
-# Screen Composition
+# Screen composition
 
 Three rules for composing any screen: how much text it carries, what a status label is, and how much room everything gets. They're mine. A model's default output fails all three the same way every time, so they're checked on every screen I didn't hand over finished. The surface mode decides where they bend. The other patterns a model reaches for unasked are in `anti-slop`.
 
 ## Contents
-- [Surface Mode](#surface-mode)
-- [Text Budget](#text-budget)
-- [Status Is an Element, Not an Eyebrow](#status-is-an-element-not-an-eyebrow)
+- [Surface mode](#surface-mode)
+- [Text budget](#text-budget)
+- [Status is an element, not an eyebrow](#status-is-an-element-not-an-eyebrow)
 - [Room](#room)
-- [Generated Defaults](#generated-defaults)
-- [Wrong If](#wrong-if)
+- [Generated defaults](#generated-defaults)
+- [Wrong if](#wrong-if)
 
-## Surface Mode
+## Surface mode
 
 Name the mode before composing. It comes from what the person on this screen came to do, not from the product. One product has all three: the app is Operate, its docs are Read, its landing page is Persuade.
 
@@ -22,7 +22,7 @@ Name the mode before composing. It comes from what the person on this screen cam
 
 A Read screen still reads as its kind: documentation as documentation, an article as an article. A Persuade screen still works as a page: navigation reads as links, the action is plainly clickable, text reads against what's behind it. Expression never costs the mode its job.
 
-## Text Budget
+## Text budget
 
 Informational text stays at a minimum unless I ask for more. The screen is an interface, not a document about itself.
 
@@ -43,7 +43,7 @@ When detail matters it goes one level down: a detail view, a disclosure, a sheet
 
 Copy inside the budget is short and concrete. A row is a name and a value, not a sentence.
 
-## Status Is an Element, Not an Eyebrow
+## Status is an element, not an eyebrow
 
 The eyebrow is the small line of text above a headline: uppercase or monospaced, tinted, often with a dot and a separator-joined phrase. "PAUSED · PRICE LEFT YOUR 2% BAND". It reads as generated because it's information dressed as decoration. Don't make one.
 
@@ -99,11 +99,11 @@ Never shrink type, padding, or gaps to make it fit. A screen that needs 13pt bod
 
 Every screen has one focal point. The largest, highest-contrast thing is the decision or the number the screen exists for. If three things share a size and weight, nothing is the focus.
 
-## Generated Defaults
+## Generated defaults
 
 The structures, surfaces, motion, and copy a model reaches for when a brief leaves room are owned by `anti-slop`. The eyebrow above is one of them. Every screen is checked against that skill's catalog and its pre-ship check before it's done, and nothing on it ships unless I asked for it by name or a style I chose defines it.
 
-## Wrong If
+## Wrong if
 
 - There's a line of small tinted or monospaced text above a headline.
 - A status label has no container.

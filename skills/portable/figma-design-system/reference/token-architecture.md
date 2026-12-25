@@ -1,18 +1,18 @@
-# Token Architecture
+# Token architecture
 
 This file defines token naming for the whole skill library. `color-system`, `web-platform`, `apple-platform`, `android-platform`, `visual-styles`, and `motion-design` all follow it. Values aren't defined here. Each family names the skill that has its values.
 
 ## Contents
-- [Three Tiers](#three-tiers)
-- [Token Families](#token-families)
-- [Conversion Rule](#conversion-rule)
-- [Platform-Supplied Tokens](#platform-supplied-tokens)
-- [Variable Collections in Figma](#variable-collections-in-figma)
-- [Light and Dark Modes](#light-and-dark-modes)
+- [Three tiers](#three-tiers)
+- [Token families](#token-families)
+- [Conversion rule](#conversion-rule)
+- [Platform-supplied tokens](#platform-supplied-tokens)
+- [Variable collections in Figma](#variable-collections-in-figma)
+- [Light and dark modes](#light-and-dark-modes)
 - [Typography](#typography)
-- [Spacing and Radius](#spacing-and-radius)
+- [Spacing and radius](#spacing-and-radius)
 
-## Three Tiers
+## Three tiers
 
 Never apply a primitive directly to a component. Alias through a semantic token.
 
@@ -24,7 +24,7 @@ Never apply a primitive directly to a component. Alias through a semantic token.
 
 Semantic tokens are the endpoint for most projects. Component tokens only pay off with multiple teams and strict governance. Three tiers is the max. Two is often enough.
 
-## Token Families
+## Token families
 
 Figma paths are lowercase, slash-separated, kebab-case inside a segment. Every token in every skill is one of these.
 
@@ -58,7 +58,7 @@ The six groups are fixed. `accent` is decorative brand color that isn't interact
 
 A style in `visual-styles` can declare extra style-local tokens. They follow the same families and the same conversion rule.
 
-## Conversion Rule
+## Conversion rule
 
 One Figma path gives every platform's name mechanically. Nothing is abbreviated, reordered, or dropped.
 
@@ -100,7 +100,7 @@ If a codebase already ships tokens under other names, the code's names win. Rena
 
 **Code syntax carries the name.** Every Figma variable has a per-platform code syntax field (Web, Android, iOS). Dev Mode and the MCP read tools show it. Set it on every variable, for every platform the project targets, to the literal string a developer types: `var(--color-semantic-background-primary)` for Web, with the `var()` wrapper, and `Color.Semantic.Background.primary` for iOS. A variable with the right path and an empty or wrong code syntax fails the token-name gate.
 
-## Platform-Supplied Tokens
+## Platform-supplied tokens
 
 Where the platform already provides the token, don't redefine it in code. The Figma variable keeps its semantic path, because one file serves several platforms. The platform's own name goes in that platform's code syntax field.
 
@@ -116,7 +116,7 @@ Where the platform already provides the token, don't redefine it in code. The Fi
 
 Use the platform token when it covers the case. Project tokens fill the gaps: brand colors, product-specific surfaces, anything the system palette doesn't have. The full platform sets are in `apple-platform` and `android-platform`.
 
-## Variable Collections in Figma
+## Variable collections in Figma
 
 Four collections, kept separate.
 
@@ -134,7 +134,7 @@ On every variable:
 
 **Mode limits change what can be built.** Light and Dark fit every paid plan. Before designing a collection around many modes (brand × theme × density × contrast), check the per-plan limit in [platform-status.md](platform-status.md). Multi-brand theming through extended collections is Enterprise only. On other plans, multi-brand is separate brand collections aliased by the semantic layer.
 
-## Light and Dark Modes
+## Light and dark modes
 
 Both modes live in the Semantic Color collection. Every token has a Light value and a Dark value, and both alias primitives. Never put a raw hex value in a semantic token.
 
@@ -190,9 +190,9 @@ Label Large / Medium / Small    button labels, tags, badges
 
 Text styles reference the typography variables. Ask for that binding explicitly and read it back afterwards. The plugin's library-generation path creates text styles with literal values unless told otherwise, and a style with raw numbers inside looks correct until the typeface changes. The font has to be uploaded to the Figma account. One installed only locally isn't available to an MCP session.
 
-## Spacing and Radius
+## Spacing and radius
 
-8pt grid. All spacing tokens are multiples of 4, preferring multiples of 8. Apply them as number variables to padding and gap in Auto Layout frames. No hardcoded values.
+8pt grid. All spacing tokens are multiples of 4, preferring multiples of 8. Apply them as number variables to padding and gap in Auto layout frames. No hardcoded values.
 
 ```
 spacing/1 → 2     spacing/5 → 16 (base)    spacing/9  → 40

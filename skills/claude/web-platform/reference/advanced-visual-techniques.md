@@ -6,15 +6,15 @@ Two rules cover everything here. Decorative motion sits inside `@media (prefers-
 
 ## Contents
 
-- [Blend Modes](#blend-modes)
+- [Blend modes](#blend-modes)
 - [clip-path and shape()](#clip-path-and-shape)
 - [Filters](#filters)
-- [Masks and Progressive Blur](#masks-and-progressive-blur)
-- [Custom Cursor](#custom-cursor)
+- [Masks and progressive blur](#masks-and-progressive-blur)
+- [Custom cursor](#custom-cursor)
 - [SVG](#svg)
 - [Canvas 2D](#canvas-2d)
 
-## Blend Modes
+## Blend modes
 
 ```css
 .overlay-text   { mix-blend-mode: overlay; }     /* contrast boost over images */
@@ -86,7 +86,7 @@ Grain over a surface (Neo-Minimalism, Texture) is a pseudo-element with an inlin
 - A filter creates a stacking context and a containing block for fixed-position descendants. A `position: fixed` child of a filtered element stops being fixed to the viewport.
 - Blur cost grows with radius and area. A full-viewport animated `backdrop-filter` is the usual cause of dropped frames on phones.
 
-## Masks and Progressive Blur
+## Masks and progressive blur
 
 `mask-image` hides part of an element by an image's alpha. Anything that paints an image works as the mask, gradients included. Opaque parts of the mask show the element, transparent parts hide it. The colors in a mask gradient only carry alpha, so `black` and `transparent` here are mask values, not palette colors.
 
@@ -173,7 +173,7 @@ A progressive blur goes from sharp to heavily blurred across a band, the way a l
 - **Contrast.** Text sitting on the band needs its contrast checked against the worst content that can scroll under it.
 - **Each band overlaps its neighbors** so no seam shows between blur levels. Changing the number of layers means re-spacing every stop.
 
-## Custom Cursor
+## Custom cursor
 
 A signature touch for Futuristic, Neo-Brutalism and Kinetic Typography styles. It's decoration over the real cursor's job. It exists only where there's a fine pointer and motion is welcome, and the native cursor is hidden only after the script has run.
 

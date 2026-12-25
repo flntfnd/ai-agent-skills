@@ -5,11 +5,11 @@ Finding why an app hangs, stutters, grows in memory, launches slowly, or drains 
 ## Contents
 
 - [Rules](#rules)
-- [Pick the Tool by Symptom](#pick-the-tool-by-symptom)
-- [Scheme Diagnostics](#scheme-diagnostics)
+- [Pick the tool by symptom](#pick-the-tool-by-symptom)
+- [Scheme diagnostics](#scheme-diagnostics)
 - [Signposts](#signposts)
-- [Field Data](#field-data)
-- [Review Checklist](#review-checklist)
+- [Field data](#field-data)
+- [Review checklist](#review-checklist)
 
 ## Rules
 
@@ -18,7 +18,7 @@ Finding why an app hangs, stutters, grows in memory, launches slowly, or drains 
 - **One change per measurement.** Change one thing, record the same steps again, compare.
 - **The field decides.** A clean trace on a developer's phone doesn't outrank a hang rate in the Xcode Organizer. Lab traces explain field data, they don't replace it.
 
-## Pick the Tool by Symptom
+## Pick the tool by symptom
 
 | Symptom | Instruments template | What to look for |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ Finding why an app hangs, stutters, grows in memory, launches slowly, or drains 
 
 The Xcode debug navigator's gauges (CPU, memory, energy, disk, network) are a first look while the app runs. They point at which template to record. They don't replace the trace.
 
-## Scheme Diagnostics
+## Scheme diagnostics
 
 Turn these on in the scheme's Run action, Diagnostics tab, while developing. They catch the bug the trace would later explain.
 
@@ -72,7 +72,7 @@ func importLibrary(from folder: URL) async throws -> Int {
 
 The `.pointsOfInterest` category puts the intervals on the Points of Interest track in every template. Use your own category for detail you only want in a custom view. Signposts cost almost nothing when nothing is recording, so they can stay in shipping code. They follow the same privacy rule as logging: no personal data in names or messages.
 
-## Field Data
+## Field data
 
 Crash, hang, launch, memory, disk-write, and energy reports from real devices reach the Xcode Organizer from users who share analytics with developers. That needs no code and sends nothing of the app's own, so it's the default.
 
@@ -120,7 +120,7 @@ final class PerformanceReports {
 
 Metric reports arrive at most once a day. Diagnostic reports arrive when they happen. Hang diagnostics only come from devices where hang detection is on, so a missing hang report isn't proof there was no hang. `MetricManager(enabledStateReportingDomains:)` segments metrics by app states declared with the StateReporting framework. Check the SDK for that API before using it.
 
-## Review Checklist
+## Review checklist
 
 - [ ] No synchronous file, network, or database work on the main actor. Decoding, parsing, and image processing run off it.
 - [ ] Nothing in a view's `body` that allocates heavily, sorts, filters, or formats a large collection. Compute it in the model when the inputs change.

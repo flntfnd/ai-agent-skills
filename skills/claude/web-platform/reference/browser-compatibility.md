@@ -4,15 +4,15 @@ As of November 2026. Baseline status moves every month. If that date is more tha
 
 ## Contents
 
-- [Support Policy](#support-policy)
-- [Widely Available](#widely-available)
-- [Newly Available](#newly-available)
-- [Limited Availability](#limited-availability)
-- [Fallback Patterns](#fallback-patterns)
+- [Support policy](#support-policy)
+- [Widely available](#widely-available)
+- [Newly available](#newly-available)
+- [Limited availability](#limited-availability)
+- [Fallback patterns](#fallback-patterns)
 - [Interop 2026](#interop-2026)
-- [Testing Checklist](#testing-checklist)
+- [Testing checklist](#testing-checklist)
 
-## Support Policy
+## Support policy
 
 Baseline tracks Chrome, Edge, Firefox and Safari on desktop and mobile. A feature is **newly available** the day the last of them ships it. It's **widely available** 30 months later.
 
@@ -24,14 +24,14 @@ Baseline tracks Chrome, Edge, Firefox and Safari on desktop and mobile. A featur
 
 No polyfills for anything above 95% support. The one polyfill I carry is Temporal.
 
-## Widely Available
+## Widely available
 
 - **CSS:** cascade layers, container size queries and `cq*` units, nesting, `:has()`, `oklch()`/`oklab()`, `color-mix()`, subgrid, `dvh`/`svh`/`lvh`, `linear()` easing, individual `translate`/`scale`/`rotate`, `:focus-visible`, `:user-valid`/`:user-invalid`, `:modal`, `clip-path`, unprefixed `mask-image` and the `mask` shorthand, `mix-blend-mode`, scroll snap, `touch-action`, `env()` safe-area insets, `overscroll-behavior: contain`, `@media (hover)` and `(pointer)`, `prefers-reduced-motion`, `prefers-contrast`, `forced-colors`
 - **HTML:** `<dialog>`, `inert`, `loading="lazy"`, `<search>`, import maps, AVIF and WebP
 - **JS:** `structuredClone`, `Array.fromAsync`, `Object.groupBy`, `Promise.withResolvers`, `AbortSignal.timeout` and `.any`
 - **APIs:** Web Animations, ResizeObserver, IntersectionObserver, Pointer Events, WebGL 2, OffscreenCanvas
 
-## Newly Available
+## Newly available
 
 In every current browser. The date is when the last engine shipped. Add 30 months for widely available.
 
@@ -70,7 +70,7 @@ In every current browser. The date is when the last engine shipped. Add 30 month
 
 **Web Vitals APIs.** `LargestContentfulPaint` and Event Timing `interactionId` are in every engine, so LCP and INP are measurable everywhere. `LayoutShift` (CLS) and Long Animation Frames are Chromium only.
 
-## Limited Availability
+## Limited availability
 
 "Missing" lists engines without it in a stable release.
 
@@ -99,7 +99,7 @@ In every current browser. The date is when the last engine shipped. Add 30 month
 | Speculation Rules | Firefox, Safari | Framework prefetching |
 | `Permissions-Policy` header | Firefox, Safari | Send it anyway |
 
-## Fallback Patterns
+## Fallback patterns
 
 Working default outside `@supports`, enhancement inside:
 
@@ -131,7 +131,7 @@ const yieldToMain = () =>
 
 The engines' shared focus list for the year. These are about to get more consistent: anchor positioning, container style queries, dialogs and popovers, scroll-driven animations, view transitions, typed `attr()`, `contrast-color()`, custom highlights, `shape()`, scroll snap, the Navigation API and `zoom`, among others. Live pass rates are at wpt.fyi/interop-2026.
 
-## Testing Checklist
+## Testing checklist
 
 - Chrome, Firefox, Edge: latest and latest-1
 - Safari: latest on macOS and on a real iOS device. Every iOS browser is WebKit, and desktop emulation misses its viewport and touch behavior

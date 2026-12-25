@@ -1,4 +1,4 @@
-# Implementing the Palette
+# Implementing the palette
 
 How to write these primitives and semantic roles as tokens on each platform, and what the current color features do and don't solve. General color technique is in the `web-platform`, `apple-platform`, and `android-platform` skills. This is the part specific to shipping this palette.
 
@@ -10,15 +10,15 @@ WCAG 2.2 is the normative contrast standard. WCAG 3 is a Working Draft whose con
 
 ## Contents
 
-- [Web: CSS Tokens](#web-css-tokens)
-- [Deriving States](#deriving-states)
+- [Web: CSS tokens](#web-css-tokens)
+- [Deriving states](#deriving-states)
 - [contrast-color()](#contrast-color)
-- [Wide Gamut and HDR](#wide-gamut-and-hdr)
+- [Wide gamut and HDR](#wide-gamut-and-hdr)
 - [Apple: SwiftUI](#apple-swiftui)
 - [Android: Compose](#android-compose)
-- [Contrast Standards](#contrast-standards)
+- [Contrast standards](#contrast-standards)
 
-## Web: CSS Tokens
+## Web: CSS tokens
 
 Names follow `figma-design-system/reference/token-architecture.md`: `--color-primitive-<name>` and `--color-semantic-<group>-<role>`. Primitives and semantics live in one `:root` block. Write primitives in OKLCH, with values from [palette.md](palette.md). Semantic tokens reference primitives and switch modes with `light-dark()`, which removes the duplicated dark-mode media query.
 
@@ -78,7 +78,7 @@ Names follow `figma-design-system/reference/token-architecture.md`: `--color-pri
 
 A manual theme toggle sets `color-scheme: light` or `color-scheme: dark` on the root, or on any subtree forced to one mode. Every `light-dark()` token below it follows.
 
-## Deriving States
+## Deriving states
 
 The palette defines hover and pressed states as named primitives. Use those. When a design calls for a state the palette doesn't name (a tint, a translucent overlay, a focus ring), derive it from a primitive and give the result a token. Don't invent a new literal.
 
@@ -112,7 +112,7 @@ A derived color has a new contrast ratio. Compute it. The parent's ratio doesn't
 }
 ```
 
-## Wide Gamut and HDR
+## Wide gamut and HDR
 
 Every primitive in this library is inside sRGB and renders identically on sRGB and Display P3 screens. That's deliberate. The palette digitizes printed ink, which is less saturated than a P3 display can show.
 
@@ -197,7 +197,7 @@ val SwissLightColors = lightColorScheme(
 
 Material derives many roles this library doesn't define: containers, tertiary, surface tones. Don't leave them at the baseline purple defaults. Map each one deliberately, or generate the full scheme from the chosen primary with Material Theme Builder and pin the roles this library does define.
 
-## Contrast Standards
+## Contrast standards
 
 WCAG 2 contrast ratios, the numbers in SKILL.md, are the compliance measure. WCAG 2.2 is what laws and procurement rules reference.
 

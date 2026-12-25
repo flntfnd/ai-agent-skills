@@ -2,15 +2,15 @@ Markup rules, and the native elements that replace JavaScript. Support status is
 
 ## Contents
 
-- [Document Rules](#document-rules)
+- [Document rules](#document-rules)
 - [Images](#images)
 - [Forms](#forms)
 - [Dialog](#dialog)
 - [Popover](#popover)
-- [Invoker Commands](#invoker-commands)
-- [Other Native Widgets](#other-native-widgets)
+- [Invoker commands](#invoker-commands)
+- [Other native widgets](#other-native-widgets)
 
-## Document Rules
+## Document rules
 
 - `<html lang>` is required. The viewport meta is exactly `width=device-width, initial-scale=1`. Never `user-scalable=no` or `maximum-scale=1` (WCAG 1.4.4).
 - If it does something, it's a `<button>`. If it goes somewhere, it's an `<a href>`. A `<div>` with a click handler has no role, no focus and no keyboard behavior.
@@ -112,7 +112,7 @@ Closing on backdrop click is `closedby="any"`. Until it's in every browser, use 
 
 It gives behavior, not semantics. A menu still needs roles and arrow-key handling. A tooltip still needs `aria-describedby`. Tether it to its trigger with anchor positioning (`css.md`).
 
-## Invoker Commands
+## Invoker commands
 
 Declarative button behavior. It replaces one-line click handlers:
 
@@ -124,7 +124,7 @@ Declarative button behavior. It replaces one-line click handlers:
 
 Built-in commands: `show-modal`, `close`, `request-close`, `show-popover`, `hide-popover`, `toggle-popover`. A value starting with `--` is a custom command, delivered as a `command` event on the target. Until it's widely available, a page whose dialogs can't open without it keeps the `showModal()` call as the fallback.
 
-## Other Native Widgets
+## Other native widgets
 
 - **Accordion**: `<details name="faq">`. Details elements sharing a `name` close each other.
 - **`inert`** removes a subtree from focus order and the accessibility tree. Use it on off-screen panels and content behind a custom overlay.

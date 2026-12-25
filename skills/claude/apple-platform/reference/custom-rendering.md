@@ -1,4 +1,4 @@
-# Custom Rendering
+# Custom rendering
 
 What separates native apps that feel hand-crafted from ones assembled from stock components. Use these APIs when standard SwiftUI views can't produce the result.
 
@@ -8,8 +8,8 @@ Samples use literal colors and sizes to stay short. In a project they come from 
 
 - [SwiftUI Canvas](#swiftui-canvas)
 - [Custom Animatable Conformances](#custom-animatable-conformances)
-- [Advanced AttributedString Typography](#advanced-attributedstring-typography)
-- [Shader Effects](#shader-effects)
+- [Advanced AttributedString typography](#advanced-attributedstring-typography)
+- [Shader effects](#shader-effects)
 - [Metal](#metal)
 
 ## SwiftUI Canvas
@@ -79,7 +79,7 @@ WaveShape(amplitude: isActive ? 20 : 0, phase: currentPhase, frequency: 3)
     .animation(Motion.Spring.standard, value: isActive)
 ```
 
-## Advanced AttributedString Typography
+## Advanced AttributedString typography
 
 Rich inline typography without UIKit:
 
@@ -100,7 +100,7 @@ Text(combined)
 
 `TextEditor` edits `AttributedString` directly, with `AttributedTextSelection` for the selection. A custom `TextRenderer` applies to selectable text too (27), so per-glyph effects don't cost text selection.
 
-## Shader Effects
+## Shader effects
 
 The first choice for a custom pixel effect. SwiftUI runs a Metal shader function on a view's rendered output. No view representable, no render loop to own.
 
@@ -123,7 +123,7 @@ The first choice for a custom pixel effect. SwiftUI runs a Metal shader function
 
 ## Metal
 
-Use raw Metal only when shader effects and Canvas aren't enough: particle systems at scale, multi-pass rendering, compute. SwiftUI has no Metal view, so this is the one place a UIKit bridge is the right answer. Keep it to a single representable wrapping `MTKView`:
+Use raw Metal only when shader effects and Canvas aren't enough: particle systems with tens of thousands of particles, multi-pass rendering, compute. SwiftUI has no Metal view, so this is the one place a UIKit bridge is the right answer. Keep it to a single representable wrapping `MTKView`:
 
 ```swift
 import MetalKit

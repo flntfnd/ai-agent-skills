@@ -8,7 +8,7 @@ Every ```` ```kotlin ```` fence under `skills/claude` gets compiled. For real, a
 - **Tokens are real.** `Motion`, `Spacing`, the typography objects, and `AppTheme` are compiled from the fences that define them. A sample that uses a token name its owner doesn't define fails.
 - **Prose APIs exist.** `project/lib/src/main/kotlin/probes/Probes.kt` calls the APIs the skills name only in tables and sentences.
 - **Lint is clean.** Warnings are errors. The suppressions are in `project/lib/lint.xml`, each with its reason.
-- **Versions match.** `check_versions.py` compares `project/gradle/libs.versions.toml` against the Version Snapshot table in `android-platform/SKILL.md` and fails on any difference.
+- **Versions match.** `check_versions.py` compares `project/gradle/libs.versions.toml` against the version snapshot table in `android-platform/SKILL.md` and fails on any difference.
 
 ## What it needs
 
@@ -43,9 +43,9 @@ Don't loosen a wrapper to make a sample pass. Fix the sample.
 
 The two Gradle-script fences in `android-platform/reference/theme-and-color.md` are listed under `SKIP`. They aren't library source. `project/lib/build.gradle.kts` carries the same lines.
 
-## When the Version Snapshot changes
+## When the version snapshot changes
 
-1. Edit the Version Snapshot in `skills/claude/android-platform/SKILL.md`.
+1. Edit the version snapshot in `skills/claude/android-platform/SKILL.md`.
 2. Put the same versions in the first block of `project/gradle/libs.versions.toml`.
 3. If `compileSdk` moved, install that platform with `sdkmanager`.
 4. Run `run.sh`. Whatever breaks is what the skills now teach wrong. Fix the skills.

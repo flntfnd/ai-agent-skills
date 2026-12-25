@@ -24,7 +24,7 @@ Exact versions live in one place, the dated snapshot in [reference/crate-selecti
 
 ### The floor
 
-**No `unwrap()` outside tests and examples.** Propagate with `?`. Where failure is genuinely impossible (a regex literal, a lock nothing panics while holding), use `.expect("...")` with a message that states the invariant. `.expect("should never happen")` is an `unwrap()` with extra typing. The manifest denies `clippy::unwrap_used`, so this is enforced, not remembered.
+**No `unwrap()` outside tests and examples.** Propagate with `?`. Where failure is impossible (a regex literal, a lock nothing panics while holding), use `.expect("...")` with a message that states the invariant. `.expect("should never happen")` is an `unwrap()` with extra typing. The manifest denies `clippy::unwrap_used`, so this is enforced, not remembered.
 
 **`thiserror` for libraries, `anyhow` for applications.** Don't mix them within a boundary.
 
@@ -242,7 +242,7 @@ tracker.wait().await; // returns once every tracked task has finished
 
 - **Channels**: `mpsc` (bounded; choose the size deliberately), `watch` for latest-value state, `broadcast` for fan-out (slow receivers get `Lagged` and lose messages), `oneshot` for request/reply. In sync code `crossbeam-channel`. `flume` when one channel has to bridge sync and async.
 - **`std::sync::Mutex` is correct in async code** when the critical section is short and has no `.await`. Never hold a `std` guard across an await. Take the lock in an inner block that ends before the next `.await`. Clippy's `await_holding_lock` catches it.
-- **`tokio::sync::Mutex`** only when a lock genuinely has to be held across `.await` (serializing use of one connection). It's slower.
+- **`tokio::sync::Mutex`** only when a lock has to be held across `.await` (serializing use of one connection). It's slower.
 - **Poisoning**: `lock()` fails only if a holder panicked. `.expect("state mutex poisoned")` is the honest handling for state that's invalid after a panic.
 - **Atomics** for counters and flags. Default to `SeqCst`. Relax to `Relaxed` for a standalone counter or `Acquire`/`Release` for a flag guarding other data, with the reason in a comment.
 - **Read-mostly config** replaced wholesale: `arc-swap`. **Concurrent map**: `dashmap`.

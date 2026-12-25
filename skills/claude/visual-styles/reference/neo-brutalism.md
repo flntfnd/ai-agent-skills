@@ -6,7 +6,7 @@ Bold, flat, direct. Hard offset shadows, thick black borders, saturated fills, o
 
 **Not to be confused with**: Brutalism (Pure), which has no shadows, no fills, and no color. A hard offset shadow plus a saturated fill is Neo-Brutalism.
 
-## Visual Signature
+## Visual signature
 
 Identifiable at a glance by: hard flat offset shadows on cards and controls (offset 4/4, blur 0, solid black), thick black borders on every container, brand-color fills on large sections, ExtraBold or Black display type. The press-collapse -- shadow shrinks to zero while the element shifts into the space it occupied -- is the defining behavior. Implement it.
 
@@ -22,7 +22,7 @@ Identifiable at a glance by: hard flat offset shadows on cards and controls (off
 
 **Wrong if (default rendition):** it's the generic template: the same saturated yellow, pink, and blue blocks with black boxes and offset shadows that any model produces for "bold." The fills come from the brand, and the loudness lands on this product's actual content: its numbers, its names, its primary action.
 
-## Token Modifications
+## Token modifications
 
 ```
 color/primitive/brand → bold, saturated (placeholder #F59E0B; electric blue, coral, lime also fit)
@@ -46,7 +46,7 @@ typography/family          → grotesque or display sans (Space Grotesk, Syne, C
 motion: press uses the snappy spring token. Nothing slower on a press.
 ```
 
-## Component Rules
+## Component rules
 
 - The translate distance always equals the shadow offset. A 3px move against a 4px shadow leaves a seam.
 - Shadows fall down-right on every element: one light direction for the product.
@@ -62,7 +62,7 @@ motion: press uses the snappy spring token. Nothing slower on a press.
 - Focus is a 3px outline offset far enough to clear border and shadow; on black backgrounds it takes the brand color.
 - Under Reduce Motion drop the hover lift and spring overshoot; the 4px collapse may stay.
 
-## Platform Implementation
+## Platform implementation
 
 Signature technique: none on the GPU, deliberately. The physical press-collapse is the signature.
 

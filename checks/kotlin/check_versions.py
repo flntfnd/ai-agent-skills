@@ -23,9 +23,9 @@ RULES = {
 }
 
 text = open(SKILL, encoding='utf-8').read()
-start = text.find('## Version Snapshot')
+start = text.lower().find('## version snapshot')
 if start < 0:
-    sys.exit('No "## Version Snapshot" section in android-platform/SKILL.md')
+    sys.exit('No "## Version snapshot" section in android-platform/SKILL.md')
 section = text[start:text.find('\n## ', start + 1)]
 rows = {}
 for line in section.split('\n'):

@@ -1,12 +1,12 @@
 ## Contents
 
-- [Security Headers](#security-headers)
-- [Content Security Policy](#content-security-policy)
-- [Input Validation](#input-validation)
+- [Security headers](#security-headers)
+- [Content security policy](#content-security-policy)
+- [Input validation](#input-validation)
 - [Core Web Vitals](#core-web-vitals)
 - [Bundles](#bundles)
 
-## Security Headers
+## Security headers
 
 Send these on every response.
 
@@ -39,7 +39,7 @@ For an Astro site on Vercel, the same list goes in the `headers` array of `verce
 - **`Permissions-Policy`** is enforced by Chromium only. Allow a feature (`geolocation=(self)`) only when the app uses it.
 - **`Cross-Origin-Opener-Policy: same-origin`** breaks OAuth flows where a popup talks back through `window.opener`. Use `same-origin-allow-popups` there.
 
-## Content Security Policy
+## Content security policy
 
 How CSP is deployed depends on how the page is rendered. Roll out with `Content-Security-Policy-Report-Only`, fix what it reports, then enforce.
 
@@ -77,7 +77,7 @@ Reporting is a `Reporting-Endpoints: csp="https://<endpoint>"` header plus the `
 
 Trusted Types (`require-trusted-types-for 'script'`) makes DOM XSS sinks like `innerHTML` reject plain strings. It works in every engine and React supports it. A worthwhile second layer on an app with strict requirements. Start it in report-only mode.
 
-## Input Validation
+## Input validation
 
 Validate everything that crosses the server boundary, on the server: Server Function arguments, `FormData`, route and search params, webhook bodies. TypeScript types are erased at runtime. They prove nothing about what a client sent.
 

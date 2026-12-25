@@ -1,4 +1,4 @@
-# Web: CSS, Web Animations API & View Transitions
+# Web: CSS, Web Animations API & view transitions
 
 CSS comes first for web motion. `transform`, `opacity`, and `filter` can animate on the compositor and stay smooth while the main thread is busy. GSAP ([gsap.md](gsap.md)) is for timeline choreography, pinning, and text splitting. Nothing else.
 
@@ -8,20 +8,20 @@ Every sample uses the tokens from [cross-platform-tokens.md](cross-platform-toke
 
 Support status lives in `web-platform/reference/browser-compatibility.md`. Check it before shipping. What these samples depend on, as of November 2026:
 
-- **Safe everywhere:** `linear()`, individual transform properties, Web Animations API, `@starting-style` entrances, same-document View Transitions.
+- **Safe everywhere:** `linear()`, individual transform properties, Web Animations API, `@starting-style` entrances, same-document view transitions.
 - **New in one engine, keep the fallback:** scroll-driven animations (Baseline since 2026-10; Firefox only just shipped them).
-- **Enhancement only:** animated exits via `display` (no Firefox), `overlay` and `interpolate-size` (Chromium), cross-document View Transitions (no Firefox). The page has to be correct without them, just less animated.
+- **Enhancement only:** animated exits via `display` (no Firefox), `overlay` and `interpolate-size` (Chromium), cross-document view transitions (no Firefox). The page has to be correct without them, just less animated.
 
 ## Contents
 
 - [Transitions](#transitions)
 - [Springs with linear()](#springs-with-linear)
-- [Entry and Exit](#entry-and-exit)
-- [Animating to Intrinsic Size](#animating-to-intrinsic-size)
+- [Entry and exit](#entry-and-exit)
+- [Animating to intrinsic size](#animating-to-intrinsic-size)
 - [Web Animations API](#web-animations-api)
-- [Scroll-Driven Animations](#scroll-driven-animations)
-- [View Transitions](#view-transitions)
-- [Reduce Motion (Web)](#reduce-motion-web)
+- [Scroll-driven animations](#scroll-driven-animations)
+- [View transitions](#view-transitions)
+- [Reduce Motion (web)](#reduce-motion-web)
 
 ## Transitions
 
@@ -61,7 +61,7 @@ Two limits:
 - **It's a spring's shape, not a spring.** The curve assumes a start from rest. An interrupted transition restarts from the current value with zero velocity. For taps, hovers, toggles, and menus you can't tell it from a real spring. For drag release, flings, or anything that inherits gesture velocity, compute the spring in JavaScript per frame.
 - **A curve is only valid at its paired duration.** Stretch `--spring-expressive` over two seconds and you get a slow wobble, not a softer spring. A different feel is a new token with new spring parameters, defined in the tokens file.
 
-## Entry and Exit
+## Entry and exit
 
 `@starting-style` gives an element a "before" state the first time it renders or leaves `display: none`, so entrances need no JavaScript.
 
@@ -102,7 +102,7 @@ Exits need the element to stay rendered until the transition ends. `allow-discre
 
 Where exits aren't supported the element disappears immediately. That's fine. Don't add JavaScript just to animate an exit.
 
-## Animating to Intrinsic Size
+## Animating to intrinsic size
 
 Opening a disclosure to `height: auto` has no transform equivalent.
 
@@ -153,7 +153,7 @@ async function dismiss(card) {
 
 `reverse()`, `playbackRate`, and `currentTime` cover interruption and scrubbing. If the element stays in the DOM, call `commitStyles()` then `cancel()`. Don't leave a `fill: "forwards"` animation holding styles.
 
-## Scroll-Driven Animations
+## Scroll-driven animations
 
 No JavaScript, and `transform`/`opacity` keyframes run on the compositor. Use them for scroll progress, reveal-on-enter, and single-element parallax. Move to GSAP ScrollTrigger when a section has to pin or one scrubbed timeline choreographs many elements.
 
@@ -221,7 +221,7 @@ For the fallback, ship a base state driven by a class from `IntersectionObserver
 }
 ```
 
-## View Transitions
+## View transitions
 
 Same-document transitions start from JavaScript. Cross-document transitions are declared in CSS for multi-page sites. A browser without support just navigates normally.
 
@@ -268,7 +268,7 @@ Cross-document:
 
 Both documents have to opt in. The transition only runs for a same-origin navigation with no cross-origin redirect. Back and forward qualify. A new navigation qualifies only when it starts from the page (link, form, script), not from browser UI like the address bar. Reloads never transition. Names and pseudo-elements work exactly as above.
 
-## Reduce Motion (Web)
+## Reduce Motion (web)
 
 The policy is in [cross-platform-tokens.md](cross-platform-tokens.md#reduced-motion-policy). In CSS, write spatial motion as an opt-in for users who haven't asked for less. The fade stays for everyone.
 

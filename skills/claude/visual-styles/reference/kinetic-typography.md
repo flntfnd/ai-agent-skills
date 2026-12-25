@@ -6,7 +6,7 @@ Type is the primary visual element and it moves. Text animates in response to sc
 
 **Not to be confused with**: Editorial / Structural (type-led but static; reveals there are line-level only), Brutalism (Pure) (oversized static type). A type-led layout that doesn't move is one of those.
 
-## Visual Signature
+## Visual signature
 
 Identifiable at a glance by: oversized display type that animates on entry or scroll, with supporting content revealed progressively. Type is the layout; no cards or image heroes do the work.
 
@@ -14,11 +14,11 @@ Identifiable at a glance by: oversized display type that animates on entry or sc
 - Hero: display text at 72-120px (scaled down with `clamp()` on small screens) that animates in by clipped vertical reveal or a weight/width axis transition. No static hero image as the primary element.
 - Content reveals: scroll-linked character, word, or line stagger, decelerating into place.
 - Layout: type-first, containers minimal or absent, whitespace generous so moving type has room.
-- Resting state: every animation ends in a fully legible static composition that stands as a type-led layout by itself.
+- Resting state: every animation ends in a fully legible static composition that works as a type-led layout by itself.
 
 **Wrong if:** the layout relies on image or card structure with type secondary, text is static at every scroll position when motion is allowed, unrelated animation types compete on one screen, motion loops forever, or the resting state is hard to read.
 
-## Token Modifications
+## Token modifications
 
 ```
 typography/size/display → 72-120sp for hero text
@@ -33,7 +33,7 @@ style-specific tokens, defined beside the motion-design set (motion/kinetic/*):
   one staggered entrance stays under about 1.5s in total
 ```
 
-## Component Rules
+## Component rules
 
 - One reveal pattern per context: character stagger for hero moments, line reveal for body content, weight animation for emphasis.
 - Character stagger is for short strings. Past about 40 characters use word or line stagger.
@@ -48,7 +48,7 @@ style-specific tokens, defined beside the motion-design set (motion/kinetic/*):
 - Content must never depend on being caught mid-flight, and nothing flashes or pulses rapidly.
 - Scroll-linked motion never blocks or hijacks scrolling.
 
-## Platform Implementation
+## Platform implementation
 
 Signature technique: split text plus stagger, and variable-axis animation. Without the motion there's no style.
 

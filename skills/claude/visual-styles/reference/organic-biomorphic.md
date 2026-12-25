@@ -6,7 +6,7 @@ Flowing, irregular shapes. Nature-derived curves, asymmetric balance, gradient w
 
 **Not to be confused with**: Neumorphism and Claymorphism (soft and rounded, but regular geometry and shadow-driven), a friendly rounded UI (large uniform radii are still rectangles), Texture / Tactile (grain on regular geometry; Organic is about silhouette).
 
-## Visual Signature
+## Visual signature
 
 Identifiable at a glance by: blob-shaped backgrounds and containers with irregular silhouettes, soft gradients between nature-derived colors, asymmetric layout that doesn't snap to a visible grid, and a sense of warmth and imperfection.
 
@@ -19,7 +19,7 @@ Identifiable at a glance by: blob-shaped backgrounds and containers with irregul
 
 **Wrong if:** containers are rectangles with uniform radius (however large), layout is symmetric and grid-aligned, the palette is corporate or tech, the background is a flat solid, or motion is snappy.
 
-## Token Modifications
+## Token modifications
 
 ```
 radius: container asymmetric, 30-70% per corner, never uniform; control full pill
@@ -37,7 +37,7 @@ motion: slower than the default set. The ambient ease token for system motion; t
         spring (no bounce) for gestures. Nothing snappy, no overshoot.
 ```
 
-## Component Rules
+## Component rules
 
 - Text lives in a rectangular safe area inset inside the blob. The silhouette is irregular; the text block isn't, and the curve clips nothing.
 - Background shapes sit behind content at low contrast, without hard edges.
@@ -51,7 +51,7 @@ motion: slower than the default set. The ambient ease token for system motion; t
 - Asymmetry is visual only; source order stays linear.
 - Ambient motion and smooth scrolling are off under Reduce Motion.
 
-## Platform Implementation
+## Platform implementation
 
 Signature technique: displacement and noise, so forms look grown and move like liquid. On web that is SVG `feTurbulence` with `feDisplacementMap` on images, and morphing blob clip-paths.
 

@@ -3,11 +3,11 @@ name: design-exploration
 description: "Process for letting the agent originate a visual direction instead of implementing a given one. Derive seven candidates from the audience's world, not the product category; roll real randomness to assign one and deal two challengers from visual-styles; weigh and raise them; show three directions as Figma frames (assigned, strongest alternate, the category standard); lock a six-block direction contract; formalize the winner as Figma tokens and screens; then review the result in a fresh context with ship, fix, rebuild, or recapture. Use when the user explicitly hands over the look: \"experiment with the design,\" \"your call on the look,\" \"come up with your own direction,\" \"explore some directions,\" \"surprise me,\" \"show me three takes.\" Not for implementing a Figma design, applying a named style, or refining an existing look."
 ---
 
-# Design Exploration
+# Design exploration
 
 The one time the agent designs. Normally the design comes from me and the job is fidelity: anything unspecified gets asked, never invented. When I explicitly hand the look over, this process replaces asking. It exists because an agent left to its own taste lands on the same few looks every time, and the process is built to stop that.
 
-## When It Applies
+## When it applies
 
 Only on an explicit handover, in words I said. Silence about the look is not a handover. A missing detail in a design I gave you is still a question, not an exploration.
 
@@ -18,7 +18,7 @@ Scope it to what I handed over:
 
 If an established system exists and I didn't ask to replace it, it's the world. Exploration varies structure inside it.
 
-## The Flow
+## The flow
 
 ```
 1. Derive     seven candidates from the audience's world      reference/derive-and-roll.md
@@ -35,7 +35,7 @@ Steps run in order. No frame before the roll, no build before a locked contract,
 
 Name the surface mode before step 1, per `figma-design-system` (`reference/screen-composition.md`): Operate, Read, or Persuade. The mode decides how far a direction may reach. [reference/mode-reach.md](reference/mode-reach.md) has the limits per mode and per platform.
 
-## Rules That Hold Throughout
+## Rules that hold throughout
 
 - **Platform behavior isn't up for exploration.** On iOS and Android, navigation, controls, gestures, and system materials stay native. A direction expresses itself through the layer the platform leaves open: palette, type, density, motion, content, one signature move. `apple-platform` and `android-platform` define that layer.
 - **Commit fully, then clarify.** The assigned direction is built at full strength, not a safer version of it. Later passes make the committed thing clearer, never weaker.

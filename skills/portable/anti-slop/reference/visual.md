@@ -1,16 +1,16 @@
-# Visual Tells
+# Visual tells
 
 What each tell looks like, the narrow case where a legitimate version exists, and what goes there instead. "Legitimate" never means "allowed by default". The override rule in [SKILL.md](../SKILL.md#the-override-rule) still governs. It means the same shape can do real work when the content calls for it.
 
 ## Contents
 
 - [Color](#color)
-- [Surfaces and Depth](#surfaces-and-depth)
+- [Surfaces and depth](#surfaces-and-depth)
 - [Type](#type)
-- [Layout and Structure](#layout-and-structure)
+- [Layout and structure](#layout-and-structure)
 - [Components](#components)
-- [Unfinished Defaults](#unfinished-defaults)
-- [Native Equivalents](#native-equivalents)
+- [Unfinished defaults](#unfinished-defaults)
+- [Native equivalents](#native-equivalents)
 
 ## Color
 
@@ -25,7 +25,7 @@ What each tell looks like, the narrow case where a legitimate version exists, an
 | Indigo or violet primary buttons (`bg-indigo-500`, `bg-violet-600`) copied from component-kit samples | A brand that owns that hue, set from its own token | The interactive color from the project's palette |
 | Dark as the only scheme, with no light mode at all | A product used only in the dark, and even then the decision is written down | Both schemes, per `AGENTS.md` and the gates in `figma-design-system` |
 
-## Surfaces and Depth
+## Surfaces and depth
 
 | Tell | Legitimate version | Instead |
 | --- | --- | --- |
@@ -49,7 +49,7 @@ What each tell looks like, the narrow case where a legitimate version exists, an
 | Tiny tracked uppercase labels ("LIVE EXAMPLE," "NO BACKEND REQUIRED") | Short labels in a type system that uses them, at legible size | Sentence case, body face, only where a value needs a label |
 | A gradient or glowing price ("$49/mo" in gradient) | None | The price in the type scale's display role, solid color |
 
-## Layout and Structure
+## Layout and structure
 
 | Tell | Legitimate version | Instead |
 | --- | --- | --- |
@@ -89,7 +89,7 @@ What each tell looks like, the narrow case where a legitimate version exists, an
 | A brand mark approximated in text or redrawn as an invented SVG when the official asset exists | None | The official asset, from the brand's own press or design kit |
 | A component kit as installed: shadcn/ui or Tailwind UI with its default theme (zinc neutrals, default radius, default ring), Lucide line icons on every card (sparkles, rocket, shield, zap) | A kit used as primitives and themed entirely from the project's tokens | The kit's structure with the project's tokens. Icons only where they label something, from one chosen set |
 
-## Unfinished Defaults
+## Unfinished defaults
 
 The scaffold showing through. Each one says nobody looked at the finished product. None has a legitimate version on a shipping surface.
 
@@ -102,7 +102,7 @@ The scaffold showing through. Each one says nobody looked at the finished produc
 | The framework's default 404 and error pages | Designed pages in the product's voice, with a way back |
 | Lorem ipsum, a placeholder meta description, or "Your tagline here" | Real copy, or a marked placeholder that can't pass for copy |
 
-## Native Equivalents
+## Native equivalents
 
 The same tells exist in native code. Each is the SwiftUI or Compose version of a row above.
 

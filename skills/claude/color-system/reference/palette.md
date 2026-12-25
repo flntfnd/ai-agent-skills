@@ -1,4 +1,4 @@
-# Palette: Named Primitives
+# Palette: named primitives
 
 All 73 primitives with hex and OKLCH values. Hex is the source of truth. The OKLCH column is the same sRGB color, precise enough to round-trip to the identical 8-bit hex, so the two are interchangeable in CSS. Use OKLCH on web, hex or component values elsewhere.
 
@@ -7,10 +7,10 @@ Every value is inside sRGB. Wide-gamut and per-platform token setup are in [impl
 ## Contents
 
 - [Swiss International Style](#swiss-international-style)
-- [Bauhaus Primary Palette](#bauhaus-primary-palette)
-- [Mid-Century Modernist Palette](#mid-century-modernist-palette)
-- [Contemporary Swiss-Influenced Palette](#contemporary-swiss-influenced-palette)
-- [Source Notes](#source-notes)
+- [Bauhaus primary palette](#bauhaus-primary-palette)
+- [Mid-century modernist palette](#mid-century-modernist-palette)
+- [Contemporary Swiss-influenced palette](#contemporary-swiss-influenced-palette)
+- [Source notes](#source-notes)
 
 ## Swiss International Style
 
@@ -37,7 +37,7 @@ The Swiss style used color functionally: one bold color as an accent against bla
 | `swiss-blue-deep` | `#0F2E6E` | `oklch(32.22% 0.1173 262.44)` | Deep navy-cobalt. Background use in blue-dominant compositions. |
 | `swiss-cyan` | `#0097A7` | `oklch(61.87% 0.1063 207.97)` | Cyan-teal. Appears in later Swiss style work, especially print. |
 
-### Yellows and Golds
+### Yellows and golds
 
 | Token | Hex | OKLCH | Notes |
 | --- | --- | --- | --- |
@@ -63,7 +63,7 @@ The Swiss style used color functionally: one bold color as an accent against bla
 | `swiss-orange` | `#E05C1A` | `oklch(63.61% 0.1795 42.38)` | Warm orange. Appears in consumer/lifestyle poster work. |
 | `swiss-orange-deep` | `#C44810` | `oklch(56.54% 0.1695 40.14)` | Deep burnt orange. Background-weight orange. |
 
-### Neutrals and Achromatics
+### Neutrals and achromatics
 
 The backbone of Swiss design. Most compositions are primarily these, with color used as accent.
 
@@ -79,7 +79,7 @@ The backbone of Swiss design. Most compositions are primarily these, with color 
 | `swiss-off-white` | `#F0EDE8` | `oklch(94.70% 0.0074 80.72)` | Off-white with slight warm tone. Paper-feel backgrounds. |
 | `swiss-pure-white` | `#FFFFFF` | `oklch(100.00% 0 0)` | Pure white. For cases where maximum contrast is required. |
 
-## Bauhaus Primary Palette
+## Bauhaus primary palette
 
 From Johannes Itten's color theory. Itten taught the Bauhaus preliminary course from 1919 to 1923 and published the system in *The Art of Color* (1961). The school itself ran until 1933. These colors are the purest articulation of primary-triad thinking in 20th-century design, and they shaped Swiss Style directly.
 
@@ -101,7 +101,7 @@ Secondaries (Itten's mixed secondaries):
 | `bauhaus-green` | `#2A7A3A` | `oklch(51.49% 0.1247 147.26)` | Yellow + Blue. Forest, not lime. |
 | `bauhaus-violet` | `#5C2080` | `oklch(38.46% 0.1553 309.43)` | Red + Blue. Deep purple-violet. |
 
-## Mid-Century Modernist Palette
+## Mid-century modernist palette
 
 Colors from the wider 1950s-1970s modernist era: Swiss Style, the Bauhaus legacy, and related movements like Dutch Total Design and Italian rational design.
 
@@ -116,11 +116,11 @@ Colors from the wider 1950s-1970s modernist era: Swiss Style, the Bauhaus legacy
 | `modernist-brown` | `#6E3A1C` | `oklch(40.81% 0.0849 48.65)` | Warm functional brown. Appears in earth-toned work. |
 | `modernist-cream` | `#F2EDE0` | `oklch(94.65% 0.0181 89.36)` | Warm cream. Slightly more yellow than warm-200. |
 
-## Contemporary Swiss-Influenced Palette
+## Contemporary Swiss-influenced palette
 
 Colors used by designers working in the Swiss/modernist tradition today: the same principles (primary relationships, functional color, deliberate restraint) with full neutral ramps for interface work.
 
-### Warm Neutrals (Neo-Minimalism adjacent)
+### Warm neutrals (Neo-Minimalism adjacent)
 
 | Token | Hex | OKLCH | Notes |
 | --- | --- | --- | --- |
@@ -135,7 +135,7 @@ Colors used by designers working in the Swiss/modernist tradition today: the sam
 | `warm-900` | `#2A2420` | `oklch(26.56% 0.0117 55.83)` | Near-black warm. |
 | `warm-950` | `#1A1614` | `oklch(20.42% 0.0076 48.33)` | Very near-black warm. |
 
-### Cool Neutrals (Editorial, Futuristic adjacent)
+### Cool neutrals (Editorial, Futuristic adjacent)
 
 | Token | Hex | OKLCH | Notes |
 | --- | --- | --- | --- |
@@ -150,7 +150,7 @@ Colors used by designers working in the Swiss/modernist tradition today: the sam
 | `cool-900` | `#1A1C20` | `oklch(22.60% 0.0083 264.39)` | Near-black cool. |
 | `cool-950` | `#0E1014` | `oklch(17.27% 0.0089 264.31)` | Very near-black cool. |
 
-### Accent Lights (Dark Surfaces)
+### Accent lights (dark surfaces)
 
 The Swiss accents lifted for dark backgrounds. On light surfaces use the `swiss-*` originals. Red has three steps because dark-mode interactive states get lighter: light, lighter, lightest.
 
@@ -165,7 +165,7 @@ The Swiss accents lifted for dark backgrounds. On light surfaces use the `swiss-
 | `accent-orange-light` | `#F07830` | `oklch(70.08% 0.1687 47.71)` | Light orange for dark backgrounds. |
 | `accent-cyan-light` | `#00B8CC` | `oklch(71.61% 0.1233 208.50)` | Light cyan for dark backgrounds. |
 
-## Source Notes
+## Source notes
 
 **Swiss International Style colors** come from the posters: Muller-Brockmann's Musica Viva and road safety series, Hofmann's Basel Theater posters, Ballmer's Norm poster (1928), and related works held by MoMA and the Museum of Design Zurich. Fabian Burghardt's Swiss Style Color Picker (fabianburghardt.de/swisscolors, 2015) systematized these combinations, and the colors here line up with his. The hex values are a digitization of ink on paper. They're a faithful approximation, not a colorimetric match.
 

@@ -1,4 +1,4 @@
-# GSAP & Smooth Scroll
+# GSAP & smooth scroll
 
 GSAP is my standard for complex timelines, pinned and scrubbed scroll experiences, and multi-element choreography CSS can't express. Simple scroll-linked reveals and progress bars don't need it. Those are CSS scroll-driven animations ([web-css-transitions.md](web-css-transitions.md#scroll-driven-animations)).
 
@@ -14,13 +14,13 @@ As of December 2026:
 ## Contents
 
 - [Setup](#setup)
-- [Timeline Choreography](#timeline-choreography)
+- [Timeline choreography](#timeline-choreography)
 - [ScrollTrigger](#scrolltrigger)
 - [SplitText for Kinetic Typography](#splittext-for-kinetic-typography)
-- [FLIP Animations](#flip-animations)
+- [FLIP animations](#flip-animations)
 - [Cleanup](#cleanup)
-- [Reduced Motion](#reduced-motion)
-- [Lenis (Smooth Scrolling)](#lenis-smooth-scrolling)
+- [Reduced motion](#reduced-motion)
+- [Lenis (smooth scrolling)](#lenis-smooth-scrolling)
 
 ## Setup
 
@@ -48,7 +48,7 @@ const DURATION = { micro: 0.083, fast: 0.15, standard: 0.25, slow: 0.35, cinemat
 
 Tween durations come from `DURATION`. Position offsets and staggers inside a timeline are the choreography itself and stay literal. `"none"` is GSAP's linear ease, for scrubbed timelines only.
 
-## Timeline Choreography
+## Timeline choreography
 
 ```javascript
 const tl = gsap.timeline({ defaults: { ease: "expo-out", duration: DURATION.cinematic } });
@@ -151,7 +151,7 @@ That label is plain text. Anything inside the split element that has meaning of 
 - **Check it with a real screen reader.** VoiceOver on macOS and iOS at least. Support for labels on non-interactive elements varies, and a label that reads in one browser can be skipped in another.
 - **The text is readable without JavaScript.** SplitText runs on markup that's already there. Don't ship the text empty and inject it.
 
-## FLIP Animations
+## FLIP animations
 
 FLIP (First, Last, Invert, Play) animates a layout change by measuring before and after and animating a transform between them: reordering, reparenting, and size changes without animating `width`, `height`, or position.
 
@@ -227,7 +227,7 @@ function unmount() {
 }
 ```
 
-## Reduced Motion
+## Reduced motion
 
 GSAP doesn't read `prefers-reduced-motion`. `gsap.matchMedia()` runs setup per media condition and reverts and re-runs it when the condition changes, so it doubles as cleanup.
 
@@ -261,7 +261,7 @@ mm.add(
 
 Pinned, scrubbed sequences have no reduced equivalent. Skip them and lay the content out statically.
 
-## Lenis (Smooth Scrolling)
+## Lenis (smooth scrolling)
 
 Lenis smooths wheel input while keeping the browser's native scroll underneath, so `position: sticky`, anchor links, and assistive technology keep working. Use it only when the design calls for a smoothed scroll feel.
 

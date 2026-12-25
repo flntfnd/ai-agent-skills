@@ -8,7 +8,7 @@ Copy on these sites doesn't live in code. It lives in content collections and ge
 - [Islands](#islands)
 - [Content Collections](#content-collections)
 - [Server Islands](#server-islands)
-- [Page Transitions, Fonts, CSP](#page-transitions-fonts-csp)
+- [Page transitions, fonts, CSP](#page-transitions-fonts-csp)
 
 ## Compiler and Markdown
 
@@ -98,7 +98,7 @@ const { Content } = await render(post);
 
 Server islands need an adapter. Size the fallback to the final content so the swap doesn't shift layout.
 
-## Page Transitions, Fonts, CSP
+## Page transitions, fonts, CSP
 
 - **Page transitions.** Default to native cross-document view transitions: `@view-transition { navigation: auto; }` in CSS. Real page loads, no JavaScript, and browsers without support navigate normally. `<ClientRouter />` from `astro:transitions` turns the site into a client-routed app. Use it only when state has to survive navigation, like a playing audio element. Motion values come from `motion-design`.
 - **Fonts.** The `fonts` option in `astro.config` with `fontProviders.local()` self-hosts fonts, generates fallbacks, and exposes each through `cssVariable`. Name that variable after the typography token.

@@ -6,7 +6,7 @@ Deliberate restraint. Extreme whitespace, almost no color, nothing that asks for
 
 **Not to be confused with**: Neo-Minimalism (still an expressive brand surface with serif display and visible personality; Calm suppresses personality in favor of content), Brutalism (Pure) (also sparse, but confrontational and high-contrast; Calm is soft and quiet).
 
-## Visual Signature
+## Visual signature
 
 Identifiable at a glance by: extreme whitespace (1.5-2x what any other style uses), one muted accent in one or two places, unhurried line height, and a near-total absence of chrome. No badges, counters, or notification-style elements.
 
@@ -21,7 +21,7 @@ Identifiable at a glance by: extreme whitespace (1.5-2x what any other style use
 
 **Wrong if:** anything competes with the content for attention, there's more than one accent, spacing feels normal, navigation has visual weight, anything moves other than a slow fade, or a screen offers several equally weighted actions.
 
-## Token Modifications
+## Token modifications
 
 ```
 color/semantic/background/primary  → soft warm white, or very dark warm gray (never pure)
@@ -38,7 +38,7 @@ motion: the fade ease token on opacity only. No spring tokens, no movement, no s
         no scroll-linked animation.
 ```
 
-## Component Rules
+## Component rules
 
 - One primary action per screen region.
 - No badges on content. State that matters is plain text.
@@ -55,7 +55,7 @@ motion: the fade ease token on opacity only. No spring tokens, no movement, no s
 - Reduce Motion removes even the fades.
 - The dark palette is designed, not derived: long-session reading is where it matters most.
 
-## Platform Implementation
+## Platform implementation
 
 Signature technique: none, deliberately. Opacity fades are the entire motion vocabulary; any effect is a failure of the style.
 

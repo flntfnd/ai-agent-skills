@@ -1,4 +1,4 @@
-# Three.js Core
+# Three.js core
 
 For visuals that need the GPU: 3D product showcases, scroll-driven camera journeys, shader image reveals, particle systems. Renderer choice, scene setup, DOM sync, materials, lighting, and disposal are here. Shaders and post-processing are in [threejs-shaders-particles.md](threejs-shaders-particles.md).
 
@@ -14,17 +14,17 @@ Three.js ships every one to two months and deprecates on a short cycle. Read the
 
 ## Contents
 
-- [Choosing a Renderer](#choosing-a-renderer)
-- [Scene Setup](#scene-setup)
-- [Resolution and Post-Processing](#resolution-and-post-processing)
-- [DOM-Canvas Sync](#dom-canvas-sync)
-- [Scroll-Driven Camera with GSAP](#scroll-driven-camera-with-gsap)
+- [Choosing a renderer](#choosing-a-renderer)
+- [Scene setup](#scene-setup)
+- [Resolution and post-processing](#resolution-and-post-processing)
+- [DOM-Canvas sync](#dom-canvas-sync)
+- [Scroll-driven camera with GSAP](#scroll-driven-camera-with-gsap)
 - [Materials](#materials)
 - [Lighting](#lighting)
-- [Memory Management](#memory-management)
-- [Reduced Motion](#reduced-motion)
+- [Memory management](#memory-management)
+- [Reduced motion](#reduced-motion)
 
-## Choosing a Renderer
+## Choosing a renderer
 
 The two renderers aren't interchangeable at the material and post-processing level. Decide before writing shaders. A project is on one, and porting means rewriting every custom material and the whole post chain.
 
@@ -40,7 +40,7 @@ Use `WebGLRenderer` when the work is GLSL-based (existing or ported shaders, `Ef
 
 Use `WebGPURenderer` for a new project that wants TSL materials, compute shaders, or effects that exist only on the node stack, and can absorb an occasional missing feature. The WebGL 2 fallback means it doesn't drop browsers. It does mean every custom shader is TSL.
 
-## Scene Setup
+## Scene setup
 
 ```javascript
 import * as THREE from "three";
@@ -127,7 +127,7 @@ renderer.setAnimationLoop(render);   // waits for async initialization before th
 
 Stop the loop when the canvas is off screen (`renderer.setAnimationLoop(null)` from an `IntersectionObserver`) and restart it on re-entry. A hero scene that keeps rendering below the fold drains battery for nothing. The full lifecycle (offscreen pausing, context loss, leaks, and how to verify each) is in [performance-and-lifecycle.md](performance-and-lifecycle.md).
 
-## Resolution and Post-Processing
+## Resolution and post-processing
 
 The renderer and `EffectComposer` each keep their own pixel ratio. The composer reads the renderer's ratio once, when it's constructed, and multiplies every size it's given by it.
 
@@ -150,7 +150,7 @@ Two traps. Passing `width * devicePixelRatio` to `composer.setSize()` multiplies
 
 Report the real cost. `renderer.getDrawingBufferSize(new THREE.Vector2())` is the size actually drawn. Check large targets against `renderer.capabilities.maxTextureSize` before allocating them. If a scene has to step its ratio down to hold frame rate, step down and back up with a gap between the two thresholds, so it doesn't flip every few frames, and render at whole steps (2, 1.5, 1) rather than a continuous value.
 
-## DOM-Canvas Sync
+## DOM-Canvas sync
 
 To put meshes exactly over DOM elements, set the camera so one world unit equals one CSS pixel at z = 0. DOM rects then map straight to mesh position and scale.
 
@@ -177,7 +177,7 @@ function syncMeshToElement(mesh, element) {
 
 Call `syncMeshToElement` inside the render loop, not in a scroll handler, so the mesh and the DOM are measured in the frame they're drawn. With smooth scrolling, drive Lenis from the same loop (or both from `gsap.ticker`) so DOM and canvas never disagree by a frame.
 
-## Scroll-Driven Camera with GSAP
+## Scroll-driven camera with GSAP
 
 ```javascript
 const cameraPath = { x: 0, y: 2, z: 8 };
@@ -271,7 +271,7 @@ new HDRLoader().load("/studio.hdr", (texture) => {
 });
 ```
 
-## Memory Management
+## Memory management
 
 Three.js doesn't free GPU resources when an object leaves the scene or is garbage collected. In an SPA, every route change that builds a scene without disposing the last one leaks geometry, textures, and render targets until the tab crashes.
 
@@ -324,6 +324,6 @@ if (isDisposed) {
 
 Kill GSAP tweens that target uniforms or camera values in the same teardown. A tween left running keeps the material reachable after the scene is gone.
 
-## Reduced Motion
+## Reduced motion
 
 A WebGL scene is motion. Under `prefers-reduced-motion: reduce`, render a single still frame instead of running the loop, drop scroll-driven camera moves, and freeze shader time. If the scene carries no information, show a static image and don't load Three.js at all.

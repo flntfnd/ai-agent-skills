@@ -3,15 +3,15 @@ Typography craft on the web: measure, line breaks, optical alignment, fallback m
 ## Contents
 
 - [Measure](#measure)
-- [Line Breaks](#line-breaks)
-- [Vertical Rhythm](#vertical-rhythm)
+- [Line breaks](#line-breaks)
+- [Vertical rhythm](#vertical-rhythm)
 - [Tracking](#tracking)
-- [Optical Alignment in Controls](#optical-alignment-in-controls)
-- [Fallback Metrics](#fallback-metrics)
+- [Optical alignment in controls](#optical-alignment-in-controls)
+- [Fallback metrics](#fallback-metrics)
 - [Numerals](#numerals)
-- [Light Text on Dark](#light-text-on-dark)
-- [Browser Surfaces](#browser-surfaces)
-- [Wrong If](#wrong-if)
+- [Light text on dark](#light-text-on-dark)
+- [Browser surfaces](#browser-surfaces)
+- [Wrong if](#wrong-if)
 
 ## Measure
 
@@ -27,7 +27,7 @@ Wider lines need more leading, narrower lines less. A 75ch column takes `--typog
 
 Measure is a reading rule. Tables, code blocks, and data grids take the width they need.
 
-## Line Breaks
+## Line breaks
 
 ```css
 :is(h1, h2, h3, h4, blockquote, figcaption) { text-wrap: balance; }
@@ -40,7 +40,7 @@ A hard break in a heading goes between phrases only, and gets checked at every w
 
 Long unbroken strings (URLs, IDs, user names) get `overflow-wrap: anywhere` on the container that holds user content, so they wrap instead of pushing the layout sideways.
 
-## Vertical Rhythm
+## Vertical rhythm
 
 A heading belongs to what follows it, so it sits closer to that than to what came before. Space above a heading is larger than space below:
 
@@ -63,7 +63,7 @@ Use `margin-block` or `gap` from the spacing scale. One rhythm across the page. 
 
 Tracking values are `typography/tracking/<name>` tokens from the design file, in `em` so they scale with the size.
 
-## Optical Alignment in Controls
+## Optical alignment in controls
 
 A label's line box includes space above the capitals and below the baseline, so text looks low in a button even when it's mathematically centered. `text-box` trims the line box to the glyphs (**Newer**):
 
@@ -87,7 +87,7 @@ With the trim, `padding-block` is the true space from cap height to edge, so the
 
 Check the rendered control with a real label. Mixed-case text sits mostly in the x-height, below the cap center, so a trimmed lowercase label can still look a hair low. That's a design call, not a bug to fix with magic offsets.
 
-## Fallback Metrics
+## Fallback metrics
 
 When the web font swaps in, any difference in its metrics from the fallback moves the layout. Prevent that by describing the fallback with the web font's metrics:
 
@@ -122,11 +122,11 @@ Numbers that get compared line to line, or that change in place, use tabular fig
 
 Numbers in running prose keep the face's default proportional figures. Monospace is not the fix for alignment. Most text faces have tabular figures built in.
 
-## Light Text on Dark
+## Light text on dark
 
 Light text on a dark ground looks thinner and tighter than the same settings dark on light, most of all at light weights and small sizes. Review every text role in the dark render, not only the light one. If body text looks thin in dark, the fix is a weight or leading change from the design file for the dark scheme, not a contrast bump past the palette.
 
-## Browser Surfaces
+## Browser surfaces
 
 These ship as the browser's defaults unless something themes them, and the defaults rarely match the palette:
 
@@ -150,7 +150,7 @@ a {
 
 `accent-color` themes native checkboxes, radios, range inputs, and progress bars. `scrollbar-color` (**Newer**) only sets colors. Scrollbar width and shape stay native. The selection pair is a text and fill pair like any other, so it needs 4.5:1 checked in both schemes. Focus rings are covered in [accessibility.md](accessibility.md#keyboard-and-focus).
 
-## Wrong If
+## Wrong if
 
 - A paragraph runs past 75 characters, or a reading column has no `max-inline-size`.
 - A heading ends on one stranded word, or a paragraph ends with one word on its last line.

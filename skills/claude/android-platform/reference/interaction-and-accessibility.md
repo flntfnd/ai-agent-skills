@@ -1,14 +1,14 @@
-# Interaction & Accessibility
+# Interaction & accessibility
 
 ## Contents
-- [Ripple and State Layers](#ripple-and-state-layers)
+- [Ripple and state layers](#ripple-and-state-layers)
 - [Haptics](#haptics)
-- [Touch Targets](#touch-targets)
+- [Touch targets](#touch-targets)
 - [Semantics](#semantics)
 - [Contrast](#contrast)
-- [Text Scaling](#text-scaling)
+- [Text scaling](#text-scaling)
 
-## Ripple and State Layers
+## Ripple and state layers
 
 Material shows interaction state as a translucent layer of the content color over the component: 8% hovered, 10% focused, 10% pressed. In Compose the ripple draws it. `clickable`, `selectable`, `toggleable`, and every M3 component get it inside a Material theme with no code. Leave it alone unless the design specifies another indication.
 
@@ -50,7 +50,7 @@ haptic.performHapticFeedback(HapticFeedbackType.Confirm)
 
 Before adding a haptic to a stock M3 component, check on a device whether it already fires one.
 
-## Touch Targets
+## Touch targets
 
 At least 48 × 48dp (about 9mm), whatever the visual size. A 24dp icon carries 12dp of padding on each side. M3 components enforce it. Custom components use `Modifier.minimumInteractiveComponentSize()`, which expands the touch area without changing the visual.
 
@@ -88,6 +88,6 @@ Modifier.semantics { heading() }
 
 M3 role pairs (`onPrimary` on `primary`, `onSurface` on `surface`) meet these in every scheme, dynamic color included. Hardcoded colors and mismatched pairs don't. That's the practical reason for the no-hardcoded-color rule. User-selected contrast levels are in theme-and-color.md.
 
-## Text Scaling
+## Text scaling
 
 Let the user's font size setting work. `heightIn(min = ...)`, not fixed heights, on anything holding text. Wrap, don't truncate, unless the full text is available elsewhere. Test at the largest font and display size on a compact window.

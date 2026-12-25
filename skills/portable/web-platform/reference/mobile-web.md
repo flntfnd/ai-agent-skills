@@ -1,13 +1,13 @@
 ## Contents
 
-- [Mobile-First CSS](#mobile-first-css)
-- [Touch Targets](#touch-targets)
-- [Viewport and Safe Areas](#viewport-and-safe-areas)
-- [Touch and Pointer Input](#touch-and-pointer-input)
-- [Base Font Size](#base-font-size)
-- [Progressive Web Apps](#progressive-web-apps)
+- [Mobile-first CSS](#mobile-first-css)
+- [Touch targets](#touch-targets)
+- [Viewport and safe areas](#viewport-and-safe-areas)
+- [Touch and pointer input](#touch-and-pointer-input)
+- [Base font size](#base-font-size)
+- [Progressive web apps](#progressive-web-apps)
 
-## Mobile-First CSS
+## Mobile-first CSS
 
 Write the smallest layout first and add to it with `@media (width >= ...)`. The base rules are then the ones the slowest devices parse.
 
@@ -16,7 +16,7 @@ Write the smallest layout first and add to it with `@media (width >= ...)`. The 
 - Logical properties (`margin-inline`, `padding-block`, `inset-inline-start`), so layouts hold in right-to-left languages.
 - Google indexes the mobile version. Content hidden or missing on mobile is missing from search.
 
-## Touch Targets
+## Touch targets
 
 44 by 44 CSS px (Apple) or 48 by 48 (Material) for anything tapped with a finger. WCAG 2.2 AA's floor is 24 by 24 (2.5.8). That's a legal minimum, not a comfortable size. Grow the hit area with padding, not the icon. Inline links inside a sentence are exempt. Standalone links and buttons aren't.
 
@@ -29,7 +29,7 @@ Write the smallest layout first and add to it with `@media (width >= ...)`. The 
 }
 ```
 
-## Viewport and Safe Areas
+## Viewport and safe areas
 
 The viewport meta is `width=device-width, initial-scale=1`. Nothing that blocks zoom. For an edge-to-edge design, add `viewport-fit=cover` and pad with the safe-area insets:
 
@@ -42,7 +42,7 @@ The viewport meta is `width=device-width, initial-scale=1`. Nothing that blocks 
 
 iOS Safari zooms the page when a focused input's font size is under 16px. The fix is a 16px or larger input font. Never disable zoom.
 
-## Touch and Pointer Input
+## Touch and pointer input
 
 ```css
 /* Hover styles only where hover exists, so they don't stick after a tap */
@@ -70,7 +70,7 @@ button, [role="button"] {
 - Set `touch-action` on a draggable element (`none`, or `pan-y` for a horizontal carousel). That replaces `preventDefault()` in a non-passive touch listener.
 - Anything done by dragging also has a tap or button alternative (WCAG 2.5.7). Nothing is reachable by hover alone.
 
-## Base Font Size
+## Base font size
 
 Never set a root font size below the default. Never fix it in `px`. Users change the default, and `rem` only respects that if the root is left alone.
 
@@ -83,7 +83,7 @@ html { font-size: 14px; }
 html { font-size: 62.5%; }   /* the "1rem = 10px" hack: shrinks everything for users who raised their default */
 ```
 
-## Progressive Web Apps
+## Progressive web apps
 
 Add a manifest and service worker only when installability or offline use is a requirement in the spec. A service worker is a second cache layer on top of the framework's.
 

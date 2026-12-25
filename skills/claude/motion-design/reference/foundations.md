@@ -1,14 +1,14 @@
-# Motion Foundations
+# Motion foundations
 
 Spring vocabulary, the animation principles that apply to UI, and why reduced motion matters. True on every platform. Token names and values are in [cross-platform-tokens.md](cross-platform-tokens.md). The spring-vs-ease decision is in [SKILL.md](../SKILL.md).
 
 ## Contents
 
-- [The Physics Properties](#the-physics-properties)
-- [Animation Principles Applied to UI](#animation-principles-applied-to-ui)
-- [Why Reduced Motion Matters](#why-reduced-motion-matters)
+- [The physics properties](#the-physics-properties)
+- [Animation principles applied to UI](#animation-principles-applied-to-ui)
+- [Why reduced motion matters](#why-reduced-motion-matters)
 
-## The Physics Properties
+## The physics properties
 
 Two values define every spring.
 
@@ -26,7 +26,7 @@ The conversion is exact: stiffness = (2π / duration)² at mass 1. That's how th
 
 SwiftUI's `duration` is perceptual: how fast the motion feels, not when the spring settles. A bouncy spring is still moving after it. Don't sequence work off that number. Use a completion callback.
 
-## Animation Principles Applied to UI
+## Animation principles applied to UI
 
 Eight of the twelve principles from Thomas and Johnston's *The Illusion of Life* (1981) map straight onto interface motion.
 
@@ -46,7 +46,7 @@ Eight of the twelve principles from Thomas and Johnston's *The Illusion of Life*
 
 **Stagger**: elements that belong together move in sequence. 30-60ms between list items communicates grouping and rhythm.
 
-## Why Reduced Motion Matters
+## Why reduced motion matters
 
 About 35% of US adults aged 40 and over show vestibular dysfunction on balance testing (NHANES 2001-2004). For them, parallax, rapid scaling, spinning, and large translations can cause nausea, vertigo, and disorientation. Flashing and fast motion also affect people with photosensitive epilepsy, migraine, and attention disorders.
 

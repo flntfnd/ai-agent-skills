@@ -1,14 +1,14 @@
 ## Contents
 
-- [WCAG 2.2 Level AA](#wcag-22-level-aa)
+- [WCAG 2.2 level AA](#wcag-22-level-aa)
 - [Contrast](#contrast)
-- [Keyboard and Focus](#keyboard-and-focus)
+- [Keyboard and focus](#keyboard-and-focus)
 - [ARIA](#aria)
-- [Form Errors](#form-errors)
-- [User Preferences](#user-preferences)
+- [Form errors](#form-errors)
+- [User preferences](#user-preferences)
 - [Testing](#testing)
 
-## WCAG 2.2 Level AA
+## WCAG 2.2 level AA
 
 Build to WCAG 2.2 AA. It's the current W3C Recommendation and a superset. Meeting it also meets 2.1 AA and 2.0 AA, which are the versions most laws still name: the European Accessibility Act (through EN 301 549) and the US ADA Title II rule name 2.1 AA, Section 508 names 2.0 AA. WCAG 3 is a working draft. Don't build to it.
 
@@ -37,7 +37,7 @@ WCAG contrast is computed from relative luminance, not oklch lightness. A large 
 
 Color is never the only signal. An error needs text or an icon as well as red. A link inside body text needs an underline or another non-color cue.
 
-## Keyboard and Focus
+## Keyboard and focus
 
 ```css
 :focus-visible {
@@ -66,7 +66,7 @@ Native HTML first. ARIA changes what assistive technology is told and adds no be
 - `aria-hidden="true"` on a focusable element, or an ancestor of one, hides something the keyboard can still reach. Use `inert` to remove a subtree from both.
 - For widgets with no native equivalent (combobox, tabs, tree), follow the ARIA Authoring Practices Guide pattern exactly, keyboard model included. A half-built combobox is worse than a native `<select>`.
 
-## Form Errors
+## Form errors
 
 The markup is in `html.md`. The rules:
 
@@ -77,7 +77,7 @@ The markup is in `html.md`. The rules:
 - Every radio group is a `<fieldset>` with a `<legend>`.
 - Don't disable the submit button to signal invalid input. A disabled button can't explain what's missing.
 
-## User Preferences
+## User preferences
 
 ```css
 @media (prefers-contrast: more) {

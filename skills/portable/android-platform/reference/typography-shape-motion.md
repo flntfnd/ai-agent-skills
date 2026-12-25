@@ -1,16 +1,16 @@
-# Typography, Shape & Motion
+# Typography, shape & motion
 
-Material's own values. Which APIs need `material3` 1.5.0 is in the Version Snapshot in SKILL.md. Motion token names, Compose animation technique, variable-axis animation, and reduce-motion handling belong to the `motion-design` skill (`reference/cross-platform-tokens.md`, `reference/android-compose.md`).
+Material's own values. Which APIs need `material3` 1.5.0 is in the version snapshot in SKILL.md. Motion token names, Compose animation technique, variable-axis animation, and reduce-motion handling belong to the `motion-design` skill (`reference/cross-platform-tokens.md`, `reference/android-compose.md`).
 
 ## Contents
-- [Type Scale](#type-scale)
-- [Typography Setup](#typography-setup)
+- [Type scale](#type-scale)
+- [Typography setup](#typography-setup)
 - [Fonts](#fonts)
-- [Shape Scale](#shape-scale)
-- [Shape Morphing](#shape-morphing)
-- [Motion Scheme](#motion-scheme)
+- [Shape scale](#shape-scale)
+- [Shape morphing](#shape-morphing)
+- [Motion scheme](#motion-scheme)
 
-## Type Scale
+## Type scale
 
 One scale, 30 styles: 15 baseline and 15 emphasized. Emphasized styles keep size and line height and raise the weight. Components don't use them by default. Swap one in for selected items, unread messages, primary-action buttons, badges, and editorial headlines. No product uses all 30. Pick the subset the design needs.
 
@@ -36,7 +36,7 @@ Design files use this table. Code uses `Typography()` as it ships. The library r
 
 When customizing, change typeface, line height, and tracking. Don't change sizes. Components are laid out around them.
 
-## Typography Setup
+## Typography setup
 
 ```kotlin
 // material3 1.5.0: one family across all 30 styles
@@ -80,7 +80,7 @@ val RobotoFlex = robotoFlex(TypeAxis.WeightRest)
 
 Axis values are tokens, not numbers in composables. Animating an axis on interaction is in motion-design's `android-compose.md`.
 
-## Shape Scale
+## Shape scale
 
 A ten-step scale named for roundedness. Components map to a step, so changing a step restyles every component on it.
 
@@ -106,7 +106,7 @@ The Material Shape Library adds 35 named polygons (`MaterialShapes.Cookie9Sided`
 Modifier.clip(MaterialShapes.Cookie9Sided.toShape())
 ```
 
-## Shape Morphing
+## Shape morphing
 
 Shape morphing is a state signal (pressed, selected, loading). It isn't decoration. Material uses it in the standard button group and the loading indicator. It runs on the expressive motion scheme by default.
 
@@ -159,7 +159,7 @@ fun MorphingBadge(selected: Boolean, modifier: Modifier = Modifier) {
 }
 ```
 
-## Motion Scheme
+## Motion scheme
 
 M3E replaced easing-and-duration motion with springs. The old easing, duration, and path tokens are legacy. Ignore them.
 

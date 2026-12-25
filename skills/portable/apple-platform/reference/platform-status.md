@@ -1,4 +1,4 @@
-# Platform Status
+# Platform status
 
 Version numbers, release dates, and beta state live here and nowhere else in this skill. When a point release or a major version lands, update this file first.
 
@@ -6,15 +6,15 @@ Version numbers, release dates, and beta state live here and nowhere else in thi
 
 ## Contents
 
-- [Current Versions](#current-versions)
+- [Current versions](#current-versions)
 - [Baseline](#baseline)
-- [Design Changes from 26 to 27](#design-changes-from-26-to-27)
-- [SwiftUI Changes from 26 to 27](#swiftui-changes-from-26-to-27)
-- [Names That Changed Before Release](#names-that-changed-before-release)
-- [New Hardware](#new-hardware)
-- [Apple Docs](#apple-docs)
+- [Design changes from 26 to 27](#design-changes-from-26-to-27)
+- [SwiftUI changes from 26 to 27](#swiftui-changes-from-26-to-27)
+- [Names that changed before release](#names-that-changed-before-release)
+- [New hardware](#new-hardware)
+- [Apple docs](#apple-docs)
 
-## Current Versions
+## Current versions
 
 | | Stable | In beta |
 | --- | --- | --- |
@@ -37,7 +37,7 @@ Build with the current Xcode 27.x. Deploy to iOS 27 / iPadOS 27 / macOS 27. That
 - A project that still deploys to 26 can use everything in this skill except the APIs marked (27). Gate those with `if #available(iOS 27, macOS 27, *)`.
 - Design files follow 27. An inset floating sidebar or per-app toolbar transparency means it's a 26 file.
 
-## Design Changes from 26 to 27
+## Design changes from 26 to 27
 
 None of this needs code. Standard components pick it up when the app builds with the 27 SDK.
 
@@ -63,7 +63,7 @@ None of this needs code. Standard components pick it up when the app builds with
 
 **HIG pages revised for 27** (June 8, 2026 unless noted): Sidebars (icon colors, adaptable sidebar style), Tab bars (terminology), Search fields (search as a tab), Menus (menu item icons), App icons (also October 28, 2026), Layout (September 9, 2026). The Layout page no longer lists per-device dimensions. Take point sizes and safe areas for iPhone 18 Pro, iPhone 18 Pro Max, and iPhone Duo from the design tool's device preset or the simulator.
 
-## SwiftUI Changes from 26 to 27
+## SwiftUI changes from 26 to 27
 
 Availability is iOS / iPadOS / macOS 27 unless noted. Usage for the navigation items is in `navigation-components.md`.
 
@@ -98,7 +98,7 @@ Availability is iOS / iPadOS / macOS 27 unless noted. Usage for the navigation i
 
 **Unchanged from 26**: the whole Liquid Glass API. `Glass` has exactly `.regular`, `.clear`, `.identity`, `tint(_:)`, and `interactive(_:)`. Nothing was renamed in `glassEffect`, `GlassEffectContainer`, the glass button styles, scroll edge effects, `ConcentricRectangle`, or `tabBarMinimizeBehavior`. There is no `.containerConcentric`. It's `.rect(corners: .concentric)`.
 
-## Names That Changed Before Release
+## Names that changed before release
 
 Code written from the summer betas or the WWDC session has these wrong.
 
@@ -110,11 +110,11 @@ Code written from the summer betas or the WWDC session has these wrong.
 | `URLDocumentConfiguration` is `Sendable` | `@MainActor`, `@Observable`, not `Sendable` |
 | Separate `ReadableDocument` + `WritableDocument` conformance for read-write | `Document` combines them |
 
-## New Hardware
+## New hardware
 
-iPhone Duo is a folding iPhone. Its layout APIs are 27.1. Layout rules are in `navigation-components.md` under Foldable Layout.
+iPhone Duo is a folding iPhone. Its layout APIs are 27.1. Layout rules are in `navigation-components.md` under Foldable layout.
 
-## Apple Docs
+## Apple docs
 
 Open these to update this file.
 

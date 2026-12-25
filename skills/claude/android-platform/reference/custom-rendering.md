@@ -1,16 +1,16 @@
-# Custom Rendering
+# Custom rendering
 
 This is what separates native Android apps that feel hand-crafted from generic Compose output. Use these APIs when standard composables can't get the visual result. Custom drawing still takes colors from the theme and sizes from tokens. The only raw numbers below are shader math.
 
 ## Contents
-- [Choosing the Tool](#choosing-the-tool)
+- [Choosing the tool](#choosing-the-tool)
 - [Compose Canvas](#compose-canvas)
-- [Mesh Gradients and Wide Color](#mesh-gradients-and-wide-color)
-- [AGSL Shaders](#agsl-shaders)
-- [RenderEffect and Blur](#rendereffect-and-blur)
-- [Rich Text](#rich-text)
+- [Mesh gradients and wide color](#mesh-gradients-and-wide-color)
+- [AGSL shaders](#agsl-shaders)
+- [RenderEffect and blur](#rendereffect-and-blur)
+- [Rich text](#rich-text)
 
-## Choosing the Tool
+## Choosing the tool
 
 | Need | Use | Min API |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ fun Waveform(samples: List<Float>, modifier: Modifier = Modifier) {
 
 For a continuously animated shape, keep one `Path` in `remember`, `rewind()` it each frame, and drive it from `rememberInfiniteTransition`. A linear phase is correct for an ambient loop. It isn't a UI transition. Skip ambient loops when animations are turned off.
 
-## Mesh Gradients and Wide Color
+## Mesh gradients and wide color
 
 `MeshGradientPainter` renders a mesh gradient: a grid of vertices, each with a position (0..1 on both axes) and a color, blended smoothly. Use it for an organic multi-color field. Don't stack radial gradients.
 
@@ -80,7 +80,7 @@ A mesh of `rows` × `columns` cells has `(rows + 1)` × `(columns + 1)` vertices
 
 Wide color: Compose preserves non-sRGB color spaces set on a paint or shader on API 29 and up, and falls back to sRGB below. Declare the space on the color: `Color(red, green, blue, colorSpace = ColorSpaces.DisplayP3)`.
 
-## AGSL Shaders
+## AGSL shaders
 
 API 33 and up. A shader attached through `RenderEffect` receives the composable's rendered content as an input shader.
 
@@ -132,7 +132,7 @@ if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
 - Film grain is the same pattern with `resolution`, `time`, and `intensity` uniforms and a hash-noise function added to `content.eval(coord)`.
 - A full-screen shader animating every frame costs battery. Run it only while visible, and never when animations are disabled.
 
-## RenderEffect and Blur
+## RenderEffect and blur
 
 API 31 and up. On older versions `Modifier.blur` does nothing, so the unblurred state has to look intentional.
 
@@ -160,7 +160,7 @@ fun blurAndSaturate(radiusPx: Float, saturation: Float): androidx.compose.ui.gra
 - `createChainEffect(outer, inner)` applies `inner` first. `ColorMatrix` and `ColorMatrixColorFilter` above are the `android.graphics` classes.
 - These blur the layer they're applied to, including everything inside it. They don't blur what's behind it. For a frosted panel, draw the background content in its own blurred layer and the panel's sharp content over it as a sibling. `blur` on the panel itself blurs the panel's text.
 
-## Rich Text
+## Rich text
 
 Start spans from theme styles so mixed text follows the type scale and font scaling.
 

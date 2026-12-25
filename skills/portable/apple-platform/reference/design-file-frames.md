@@ -1,4 +1,4 @@
-# Design File Frames
+# Design file frames
 
 Frame structure for Figma work. The structure is the rule. The numbers belong to one device. For a newer device, take them from the design tool's device preset.
 

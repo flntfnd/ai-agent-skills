@@ -1,19 +1,19 @@
 ## Contents
 
-- [Two Kinds of Error](#two-kinds-of-error)
-- [Route Error Boundaries](#route-error-boundaries)
-- [Component Boundaries](#component-boundaries)
-- [Server Function Results](#server-function-results)
-- [Loading States](#loading-states)
+- [Two kinds of error](#two-kinds-of-error)
+- [Route error boundaries](#route-error-boundaries)
+- [Component boundaries](#component-boundaries)
+- [Server function results](#server-function-results)
+- [Loading states](#loading-states)
 
-## Two Kinds of Error
+## Two kinds of error
 
 - **Expected**: validation failures, "not signed in", a missing row. Return them as values and render them in place.
 - **Unexpected**: bugs and outages. Throw, and let an error boundary show fallback UI.
 
 Throwing for a validation failure blanks a form the user was filling in. Swallowing a real failure into a return value hides a bug.
 
-## Route Error Boundaries
+## Route error boundaries
 
 `error.tsx` wraps its route segment in an error boundary. Put one at the app root so nothing is unhandled. Add more only where a failure should be contained to part of the UI.
 
@@ -44,7 +44,7 @@ export default function DashboardError({ error, retry }: { error: unknown; retry
 - `error.tsx` doesn't catch errors in the `layout.tsx` of its own segment. `app/global-error.tsx` catches the root layout. It replaces that layout, so it renders its own `<html>` and `<body>` and gets none of the app's global styles.
 - `notFound()` from `next/navigation` renders the nearest `not-found.tsx`.
 
-## Component Boundaries
+## Component boundaries
 
 For a boundary that isn't tied to a route segment, use `catchError` from `next/error`. Unlike a hand-written class boundary, it doesn't intercept `notFound()` or `redirect()`, and it gets the same `retry()`.
 
@@ -71,7 +71,7 @@ Boundaries catch errors thrown while rendering. They don't catch errors in event
 
 Outside Next.js (a React island on an Astro site), the class component with `getDerivedStateFromError` is still React's only error boundary.
 
-## Server Function Results
+## Server function results
 
 Model expected failures as a return type and pass the function straight to `useActionState`. Its first parameter is the previous state.
 
@@ -143,6 +143,6 @@ export function CreateItemForm() {
 
 `redirect()` and `notFound()` work by throwing. Never call them inside a `try` block that would swallow them.
 
-## Loading States
+## Loading states
 
 The closer a `<Suspense>` boundary sits to the data, the more of the page renders immediately. `loading.tsx` wraps a whole segment in one boundary. Fine when the entire page depends on one read, wasteful when only one region does. With Cache Components, an uncached read with no `<Suspense>` above it is flagged in the dev overlay. Size skeletons to the final content so the swap doesn't shift layout.

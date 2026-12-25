@@ -24,7 +24,7 @@ Exact versions live in one place, the dated snapshot in [reference/crate-selecti
 
 ### The floor
 
-**No `unwrap()` outside tests and examples.** Propagate with `?`. Where failure is genuinely impossible (a regex literal, a lock nothing panics while holding), use `.expect("...")` with a message that states the invariant. `.expect("should never happen")` is an `unwrap()` with extra typing. The manifest denies `clippy::unwrap_used`, so this is enforced, not remembered.
+**No `unwrap()` outside tests and examples.** Propagate with `?`. Where failure is impossible (a regex literal, a lock nothing panics while holding), use `.expect("...")` with a message that states the invariant. `.expect("should never happen")` is an `unwrap()` with extra typing. The manifest denies `clippy::unwrap_used`, so this is enforced, not remembered.
 
 **`thiserror` for libraries, `anyhow` for applications.** Don't mix them within a boundary.
 
@@ -150,7 +150,7 @@ As of 2026-12-25. This is the only place in the skill with exact versions. It's 
 | Async runtime | `tokio`. `features = ["full"]` for prototypes, narrowed for production. |
 | HTTP server | `axum` |
 | HTTP client | `reqwest` with `default-features = false, features = ["rustls", "http2", "json"]`. The old `rustls-tls` feature name is gone, and `.query()`/`.form()` now need the `query`/`form` features. |
-| SQL | `sqlx` (compile-time checked, async, no ORM). `sea-orm` if you genuinely want an ORM. `diesel` for sync. |
+| SQL | `sqlx` (compile-time checked, async, no ORM). `sea-orm` if the project wants an ORM. `diesel` for sync. |
 | Migrations | `sqlx::migrate!`, or `sqlx-cli` externally |
 | CLI | `clap` with derive |
 | Errors | `thiserror` for libraries, `anyhow` for applications |

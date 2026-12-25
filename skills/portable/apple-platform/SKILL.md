@@ -3,13 +3,13 @@ name: apple-platform
 description: "Apple platform design system reference for SwiftUI on iOS 27, iPadOS 27, and macOS 27 (Xcode 27 SDK). Covers Liquid Glass (glassEffect, GlassEffectContainer, glass button styles, morphing), semantic color and typography tokens, spacing, motion tokens, SF Symbols effects, haptics, navigation (tab bars, sidebars, toolbars, sheets, menus), accessibility (Reduce Transparency, Increase Contrast, Reduce Motion, Dynamic Type, VoiceOver), custom rendering (Canvas, Animatable, shaders, Metal), performance profiling (Instruments by symptom, signposts, MetricKit), hosting web content with SwiftUI WebView and WebPage, and what changed between 26 and 27. Use when building, reviewing, or auditing native Apple UI in SwiftUI, implementing Liquid Glass, checking HIG compliance or whether a design reads as iOS or macOS, choosing a SwiftUI API, migrating from 26 to 27, profiling a hang, stutter, leak, slow launch, or battery drain, or embedding a web build in a native app."
 ---
 
-# Apple Platform Design System
+# Apple platform design system
 
 SwiftUI only. No UIKit unless explicitly required.
 
 Baseline is iOS 27 / iPadOS 27 / macOS 27 Golden Gate, built with the Xcode 27 SDK. Code and design files both follow the 27 design language. There's no compatibility opt-out. Version numbers, dates, and what changed since 26 live only in [reference/platform-status.md](reference/platform-status.md). Read it before quoting a version, before using an API marked (27) in a project that deploys to 26, and for any 26-era code or design file.
 
-## Quick Reference
+## Quick reference
 
 | Topic | Covers | Reference |
 | --- | --- | --- |
@@ -37,7 +37,7 @@ Three layers, in order:
 
 If you're applying glass to content, you're doing it wrong. Cards are content. The API, the values, and the one system exception are in liquid-glass.md.
 
-## Platform Visual Signature
+## Platform visual signature
 
 A correct design is immediately recognizable as Apple-made. If it reads as a web app or as Android, it's wrong. Check this on nearly every task.
 

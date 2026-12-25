@@ -1,4 +1,4 @@
-# Web Content in a Native App
+# Web content in a native app
 
 Hosting a web build inside a SwiftUI app: a Three.js scene, a web-based editor, documentation that ships with the app. SwiftUI's own `WebView` and `WebPage` cover this. No `UIViewRepresentable` or `NSViewRepresentable` wrapper around `WKWebView`.
 
@@ -6,14 +6,14 @@ Check App Review first. An app that's mostly a website in a frame fails the mini
 
 ## Contents
 
-- [Serve the Bundle on a Custom Scheme](#serve-the-bundle-on-a-custom-scheme)
-- [The Page and the View](#the-page-and-the-view)
+- [Serve the bundle on a custom scheme](#serve-the-bundle-on-a-custom-scheme)
+- [The page and the view](#the-page-and-the-view)
 - [Calling JavaScript](#calling-javascript)
 - [Messages from JavaScript](#messages-from-javascript)
-- [Process Termination](#process-termination)
+- [Process termination](#process-termination)
 - [Checklist](#checklist)
 
-## Serve the Bundle on a Custom Scheme
+## Serve the bundle on a custom scheme
 
 Don't load bundled files from `file://`. A page loaded from a file URL has an opaque origin, so ES module imports, `fetch()` of its own JSON, and workers fail with origin errors. Serve the files on a scheme the app owns instead. Every request then has a real origin, and nothing outside the web folder can be read.
 
@@ -49,7 +49,7 @@ struct BundleSchemeHandler: URLSchemeHandler {
 
 The response needs the right MIME type. A module served as `application/octet-stream` won't run. Vendor every library the page uses (Three.js, GSAP) into the web folder. No CDN: the app has to work offline, and a third-party request is a privacy disclosure.
 
-## The Page and the View
+## The page and the view
 
 `WebPage` is the observable model: URL, title, loading state, navigation, JavaScript. `WebView` draws it. One page binds to one view at a time.
 
@@ -139,7 +139,7 @@ Register it before building the page, with `configuration.userContentController.
 
 The controller holds its handlers strongly. If the relay's closure captures the model that owns the page, the model can never be freed: model, page, configuration, controller, relay, model. Capture the owner weakly in the closure (`{ [weak model] body in model?.handle(body) }`), and call `removeScriptMessageHandler(forName:)` when the page goes away. Treat every message body as untrusted input and validate it before acting on it.
 
-## Process Termination
+## Process termination
 
 Web content runs in a separate process, and the system can end it under memory pressure. The view goes blank. Watch for it and reload:
 

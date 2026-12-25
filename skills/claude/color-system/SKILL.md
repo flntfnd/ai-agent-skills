@@ -3,7 +3,7 @@ name: color-system
 description: Curated historical color palette drawn from Swiss International Style poster design (Muller-Brockmann, Hofmann, Ballmer, 1950s-1970s) and the Bauhaus primary triad (Itten), plus a mid-century modernist palette and warm/cool neutral ramps for interfaces. Provides 73 named primitives with hex and OKLCH values (swiss-red, swiss-blue, bauhaus-yellow, warm-500, accent-blue-light), light and dark semantic tokens, pairing rules (red+black, blue+yellow, black+yellow), restraint guidance, and computed WCAG 2 contrast ratios. Use when picking colors for a design system or brand, choosing a primary or accent color, building a Swiss-style, Bauhaus, poster-inspired, or modernist palette, naming color primitives, mapping primitives to semantic tokens, checking whether palette colors pair or pass contrast, or writing these colors as CSS (oklch, light-dark, color-mix), SwiftUI, or Compose tokens. Covers which colors to choose, not general color-space technique. A project's own palette or an active visual style overrides it.
 ---
 
-# Color System
+# Color system
 
 My color library. It comes from the Swiss International Style (1950s-1970s) and the Bauhaus primary palette, the movements that shaped modern graphic design. Their color choices weren't arbitrary. They were deliberate statements about what color does in service of communication.
 
@@ -20,7 +20,7 @@ When several sources apply, this is the order:
 
 On Apple platforms and Android, with no style specified, the default is the platform's own semantic or dynamic color, not this palette. Use this library when a brand or custom palette is actually being chosen.
 
-## Quick Reference
+## Quick reference
 
 | Need | Where |
 | --- | --- |
@@ -28,7 +28,7 @@ On Apple platforms and Android, with no style specified, the default is the plat
 | Writing the palette as tokens: CSS (`oklch()`, `light-dark()`, relative color, `color-mix()`, `contrast-color()`), wide gamut, SwiftUI, Compose, and the state of contrast standards | [reference/implementation.md](reference/implementation.md) |
 | Semantic mappings, pairing rules, restraint, contrast | This file |
 
-## How to Use
+## How to use
 
 Token naming comes from `figma-design-system` (`reference/token-architecture.md`) and is the same in every skill. This skill decides which primitive each name points to.
 
@@ -40,7 +40,7 @@ Semantic    color/semantic/interactive/primary     --color-semantic-interactive-
 
 Components never use a primitive directly. They go through semantic tokens, so a theme or mode change is a remap, not a find-and-replace. If the codebase already names a token differently, the codebase's name wins.
 
-## The Palette at a Glance
+## The palette at a glance
 
 Four families, 73 primitives. Full tables are in [reference/palette.md](reference/palette.md).
 
@@ -68,7 +68,7 @@ Contemporary (interface ramps)
 
 One name per value. `warm-200` is the Swiss paper tone, `warm-100` is the near-white, and Bauhaus white is `swiss-pure-white`.
 
-## Semantic Mappings
+## Semantic mappings
 
 Which primitive each `color/semantic/<group>/<role>` token aliases when no style is active. The groups are fixed. A state is a suffix on its role.
 
@@ -109,7 +109,7 @@ accent/secondary                   swiss-yellow      swiss-yellow
 - `accent/*` is decorative. It's never the only thing carrying meaning and never an interactive state. `accent/secondary` is yellow, so it's a fill or a large shape with `swiss-ink` on top, never text on a light surface.
 - `swiss-yellow` is still the warning fill in light mode when the warning is a banner or badge: yellow background, `swiss-ink` text. `status/warning` is for the mark and the text.
 
-## Color Pairing Logic
+## Color pairing logic
 
 The Swiss Style used color in systematic relationships, not arbitrary combinations. These pairings come from the posters.
 

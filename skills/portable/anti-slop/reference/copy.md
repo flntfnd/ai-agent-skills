@@ -4,14 +4,14 @@ Words that read as generated. They apply to every string a person will read: UI 
 
 ## Contents
 
-- [Sentence Shapes](#sentence-shapes)
+- [Sentence shapes](#sentence-shapes)
 - [Vocabulary](#vocabulary)
-- [Decoration in Text](#decoration-in-text)
+- [Decoration in text](#decoration-in-text)
 - [Leftovers](#leftovers)
-- [Fake Proof](#fake-proof)
-- [Writing It Instead](#writing-it-instead)
+- [Fake proof](#fake-proof)
+- [Writing it instead](#writing-it-instead)
 
-## Sentence Shapes
+## Sentence shapes
 
 These are structures, so swapping the words doesn't fix them. Rewrite the sentence.
 
@@ -31,9 +31,17 @@ These are structures, so swapping the words doesn't fix them. Rewrite the senten
 | Vague attribution | "Experts say," "Industry reports suggest," "Many teams find" | A claim with no one behind it. Name the source, or make the claim yourself and own it |
 | The challenges formula | "Despite its strengths, X faces several challenges..." ending on a vague hopeful note or a "Future outlook" | A template paragraph. Say what the specific limitation is, or skip it |
 | Other reversals | "Y rather than X," "should not be confused with," "does not by itself establish" | The negative parallelism above in newer clothes. Once in a while is fine. As a habit it's a tell |
+| Arguing with no one | "Some might think...", "I'm not saying X, but...", correcting a misconception nobody stated | Invents an objection to have something to answer |
+| Vague connection | "associated with," "in connection with," "linked to" where the real relationship is known | Gestures at a relationship instead of naming it. Say what the link is: caused, owns, wrote, replaced |
+| Coverage as substance | "featured in national media," "profiled by tech outlets," "listed in industry databases as" | Lists who mentioned the thing instead of saying what it is or did |
+| Stacked qualifiers | "could potentially," "may possibly," "generally tends to" | One qualifier holds real uncertainty. Two is hedging by reflex |
+| Writing about the document | "This section covers...", "In this guide, we'll explore...", "Below you'll find...", a first sentence that repeats the heading | Describes the text instead of saying its content |
+| Re-explaining what the reader has | "As you know," "As mentioned above," a recap of the previous section | Spends the reader's attention on what they already read |
+| Synonym cycling | "the workspace... the project... the space" for one thing, so no word repeats | Readers take a new word as a new thing. Use one term per concept |
 | Stock section headings | "Everything you need to...," "Built for...," "Designed for...," "Simple, fast, reliable," "From X to Y in minutes" | Headings any product could use. A heading names what this section actually says |
 | The closing summary | "In summary," "Overall," "In conclusion," a last paragraph restating the section | The reader just read it. End on the last real point |
 | Staccato fragments | Short. Clipped. Sentences. Everywhere. A period wherever a dash used to be | What newer models produce after being trained off em dashes. Banning the dash isn't permission to chop. Vary length the way speech does |
+| Formula headings | "Challenges and legacy," "Awards and recognition," "Future outlook," a page of "X and Y" headings | The outline of a generated article. A heading names what that section actually says |
 
 ## Vocabulary
 
@@ -49,7 +57,7 @@ Cut on sight in product and marketing copy. Each has a plain replacement that sa
 
 A word from this list is fine when it's literally true and the plainest option ("the export is seamless" is never that). The test: could a competitor paste the sentence onto their own page unchanged? Then it's slop.
 
-## Decoration in Text
+## Decoration in text
 
 | Tell | Instead |
 | --- | --- |
@@ -70,11 +78,11 @@ Text from the conversation or the scaffold that made it into the product. Each o
 | Tell | Instead |
 | --- | --- |
 | Chat leftovers: "Certainly!", "I hope this helps," "Let me know if you'd like...," "Here is a revised version," "Would you like me to..." | Delete. Shipped text never addresses the person who asked for it |
-| Unfilled placeholders: `[Insert value proposition]`, `[Company Name]`, `INSERT_URL_HERE`, `2026-XX-XX` | Real content. A placeholder kept on purpose is marked as one, per Fake Proof below, and never ships |
+| Unfilled placeholders: `[Insert value proposition]`, `[Company Name]`, `INSERT_URL_HERE`, `2026-XX-XX` | Real content. A placeholder kept on purpose is marked as one, per Fake proof below, and never ships |
 | `example.com` links, `#` hrefs, and `utm_source=chatgpt.com` (or `openai`, `copilot.com`) on real links | Real destinations, tracking parameters stripped |
 | Hedging disclaimers in product copy: "based on available information," "details may vary," "it's important to note" | State what's known. A real caveat says what it applies to |
 
-## Fake Proof
+## Fake proof
 
 This is the one family that stays banned even when I ask. See [SKILL.md](../SKILL.md#the-override-rule). A page that claims what isn't true misleads the people reading it, and logos and names carry legal weight too.
 
@@ -94,10 +102,12 @@ This is the one family that stays banned even when I ask. See [SKILL.md](../SKIL
 
 Demonstration data inside the product (sample names in a table, a sample chart) isn't proof, and is allowed when labeled synthetic. That's the rule in `design-exploration`.
 
-## Writing It Instead
+## Writing it instead
 
 1. **Say what it does.** The concrete action, the object, the result. "Finds leaks behind drywall and fixes them." A small local business's site usually already gets this right.
 2. **Use the product's own nouns.** The ones on its screens and in its data, not category words.
 3. **One claim per sentence, with its evidence** where evidence exists.
 4. **Cut the opener and the closer.** Most generated paragraphs improve by deleting their first and last sentences.
 5. **Read it aloud.** If it sounds like a keynote, rewrite it as if explaining to a customer on the phone.
+
+That's the short version. The `copywriting` skill is the full method: the writing rules, voice and tone, what keeps text sounding human once the tells are gone, the editing passes, and the patterns for interface copy, documentation, and marketing.

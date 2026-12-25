@@ -2,7 +2,7 @@
 
 Does the right skill load for a request a real person would type? An agent decides from `name`, `description` and `when_to_use` alone, so this is a test of those three fields.
 
-- `cases.json`: 101 requests, each with the skills that should load.
+- `cases.json`: 106 requests, each with the skills that should load.
 - `run.mjs`: runs them through Claude Code and reports what loaded.
 - `RESULTS.md`: the last recorded run, with a diagnosis for every failure.
 
@@ -14,7 +14,7 @@ Each case is one headless Claude Code session:
 claude -p "<prompt>" --output-format stream-json --verbose --tools Skill
 ```
 
-The runner reads the event stream and records every `Skill` tool call the model makes (`tool_use`, `name: "Skill"`, `input.skill`). That call is the real loading mechanism, not a stand-in for it. The session starts in an empty temp directory, with your user settings, plugins, and `~/.claude/CLAUDE.md` in place, so the twelve skills compete with everything else you have installed.
+The runner reads the event stream and records every `Skill` tool call the model makes (`tool_use`, `name: "Skill"`, `input.skill`). That call is the real loading mechanism, not a stand-in for it. The session starts in an empty temp directory, with your user settings, plugins, and `~/.claude/CLAUDE.md` in place, so the thirteen skills compete with everything else you have installed.
 
 A case passes when every skill in `expect` loaded and nothing else from the library loaded, apart from skills listed in `also_ok`. Skills from outside the library (the Figma plugin's, for example) are printed and ignored.
 
@@ -46,9 +46,9 @@ Other options: `--model`, `--concurrency` (default 4), `--max-turns` (default 6)
 
 Exit code: 0 when every case passed, 1 when a case failed, 2 when a run errored.
 
-`--set claude` tests what's installed in `~/.claude/skills`, so the symlinks from the main README have to be there. `--set portable` wraps `skills/portable` in a throwaway plugin, loads it with `--plugin-dir`, and switches the installed twelve off for that run. The skills then show up as `portable:<name>`, which the runner strips.
+`--set claude` tests what's installed in `~/.claude/skills`, so the symlinks from the main README have to be there. `--set portable` wraps `skills/portable` in a throwaway plugin, loads it with `--plugin-dir`, and switches the installed thirteen off for that run. The skills then show up as `portable:<name>`, which the runner strips.
 
-The runner passes `skillOverrides` for the twelve skills on the command line. If your `~/.claude/settings.json` turns any of them off, it says so at the top of the run and tests them anyway. Your settings file isn't touched.
+The runner passes `skillOverrides` for the thirteen skills on the command line. If your `~/.claude/settings.json` turns any of them off, it says so at the top of the run and tests them anyway. Your settings file isn't touched.
 
 ## What it can't tell you
 
@@ -93,7 +93,7 @@ Nothing here drives Codex or a local model. Do it by hand:
 3. Note which skills the agent opened. Read it off the transcript if the agent shows its file reads. If it doesn't, ask afterwards: "Which skill files did you read for that?"
 4. Compare with `expect` and `also_ok`. Same rule: everything in `expect`, nothing outside both lists.
 
-For a model with no skill support, paste the twelve `name` and `description` pairs from `skills/portable/*/SKILL.md` above the prompt and ask which it would load. That's an approximation: it tests the wording, not the agent's loading. To print the pairs:
+For a model with no skill support, paste the thirteen `name` and `description` pairs from `skills/portable/*/SKILL.md` above the prompt and ask which it would load. That's an approximation: it tests the wording, not the agent's loading. To print the pairs:
 
 ```bash
 for f in skills/portable/*/SKILL.md; do sed -n '2,/^---$/p' "$f" | sed '$d'; echo; done

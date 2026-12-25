@@ -1,16 +1,16 @@
-# UX Critique
+# UX critique
 
 The UX category: does a person get the task done, and how hard is it. The other categories check the build against rules. This one checks the experience against heuristics, so it carries more judgment. Every finding still needs a location and a concrete scenario. "Feels cluttered" isn't a finding. "The checkout screen shows nine actions at the payment step" is.
 
 ## Contents
 
-- [How It Runs](#how-it-runs)
+- [How it runs](#how-it-runs)
 - [Heuristics](#heuristics)
-- [Cognitive Load](#cognitive-load)
+- [Cognitive load](#cognitive-load)
 - [Severity](#severity)
 - [Report](#report)
 
-## How It Runs
+## How it runs
 
 1. **Name the task and the mode.** One sentence for what the person came to do, and the surface mode from `figma-design-system` (`reference/screen-composition.md`): Operate, Read, or Persuade. A heuristic weighs differently per mode. Flexibility matters on an Operate tool someone uses daily, and barely at all on a landing page.
 2. **Walk it as them.** Go through the real flow at the sizes it ships at, in both color schemes, from a cold start. Running build or simulator first, design file second, code last. Note where you hesitated, guessed, or backtracked. That's the raw material.
@@ -46,7 +46,7 @@ Nielsen's ten. Score each 0 to 4:
 
 Total out of 40. Report it, but don't lead with it. A 34 with one 0 is worse than a flat 30, because the 0 is a place people get stuck.
 
-## Cognitive Load
+## Cognitive load
 
 Working memory holds about four things. At every decision point, count what the person has to weigh at once: visible options, competing actions, things to keep in mind from earlier.
 

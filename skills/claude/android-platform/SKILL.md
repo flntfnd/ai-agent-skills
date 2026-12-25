@@ -3,7 +3,7 @@ name: android-platform
 description: Android platform design and implementation with Kotlin, Jetpack Compose and Material 3 Expressive (M3E). Covers Compose BOM and material3 version setup, M3 color roles and dynamic color (Material You), type scale and Roboto Flex variable fonts, shape scale and shape morphing, MotionScheme springs, M3E components (LoadingIndicator, ButtonGroup, SplitButtonLayout, FloatingToolbar, FAB menu), edge-to-edge and window insets, adaptive layouts (window size classes, NavigationSuiteScaffold, list-detail), Navigation 3, predictive back, haptics, accessibility, and custom rendering with Canvas, AGSL shaders and RenderEffect. Use when building, reviewing, or designing Android UI in Compose, implementing or auditing Material 3 / M3E theming, checking which M3E APIs are stable or experimental, matching Android's visual signature (edge-to-edge, NavigationBar, FAB, Roboto, dynamic color), supporting tablets and foldables, or setting up spacing/shape/type/motion tokens for an Android app or a Figma file targeting Android.
 ---
 
-# Android Platform (Jetpack Compose / Material 3 Expressive)
+# Android platform (Jetpack Compose / Material 3 Expressive)
 
 Current stable Android. Kotlin. Compose only. Material 3 Expressive (M3E) is an evolution of Material You, not a replacement: spring motion, emphasized type, shape morphing, and a revised component set on the same token system. Motion, type, and shape work together. One without the others looks like M3E but doesn't feel like it. Support dynamic color, with a brand palette as the fallback.
 
@@ -17,7 +17,7 @@ Design values follow m3.material.io. API names follow AndroidX. Load only the re
 | Ripple, state layers, haptics, touch targets, semantics, contrast | [reference/interaction-and-accessibility.md](reference/interaction-and-accessibility.md) |
 | Canvas, mesh gradients, AGSL, `RenderEffect`, blur, rich text | [reference/custom-rendering.md](reference/custom-rendering.md) |
 
-## Version Snapshot
+## Version snapshot
 
 As of 2026-12-25. This is the only place the skill names versions, as release lines. `checks/kotlin` pins the exact patches and fails when a new minor or major lands, which is the cue to read its release notes and update this table. Before pinning anything, check the [BOM mapping](https://developer.android.com/develop/ui/compose/bom/bom-mapping) and the [material3 release notes](https://developer.android.com/jetpack/androidx/releases/compose-material3). If they disagree with this table, they win.
 
@@ -39,7 +39,7 @@ As of 2026-12-25. This is the only place the skill names versions, as release li
 
 By targetSdk: 35 enforces edge-to-edge. 36 removes the opt-out, turns predictive back on (`onBackPressed` and `KEYCODE_BACK` are no longer delivered), and ignores orientation and resizability locks on displays 600dp and wider. 37 removes the opt-out for that last one.
 
-## Platform Visual Signature
+## Platform visual signature
 
 A correct Android / M3E design looks like Google made it. If it reads as iOS or as a website, it's wrong.
 
@@ -90,7 +90,7 @@ System bar heights depend on the device and aren't in the Material spec. Take th
 - A navigation bar and a toolbar are on screen together
 - A phone layout is stretched across a tablet
 
-## Standing Rules
+## Standing rules
 
 Every rule has a reason. If the reason doesn't apply, say so and proceed. Don't drop a rule silently.
 

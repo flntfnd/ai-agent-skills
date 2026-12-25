@@ -1,4 +1,4 @@
-# Originality Check
+# Originality check
 
 Whether work built from a reference has turned into a copy of it. Run it when the work started from a reference (a live site, an app, a screenshot, a Figma community file, a design someone pointed to), and when I ask whether something is too close to its source.
 
@@ -6,20 +6,20 @@ Findings are **originality risks**. They're not legal conclusions. Never call a 
 
 ## Contents
 
-- [What's Exempt](#whats-exempt)
-- [How It Runs](#how-it-runs)
+- [What's exempt](#whats-exempt)
+- [How it runs](#how-it-runs)
 - [Layers](#layers)
 - [Severity](#severity)
 - [Report](#report)
 
-## What's Exempt
+## What's exempt
 
 - **A design I handed over.** If my Figma file draws it, it's the spec, not a reference.
 - **Our own products.** Replicating a live app of ours in Figma, per `figma-design-system` (`reference/workflows-and-handoff.md`), copies on purpose.
 - **Platform conventions.** A tab bar, a sidebar, a standard sheet, Material components. Everyone shares these, and the platform skills require them.
 - **Licensed assets used under their license.** Check that the license covers this use, and that attribution is in place where the license requires it.
 
-## How It Runs
+## How it runs
 
 1. **Collect the references.** Only the ones actually supplied or used: URLs, screenshots, files. Name each one. Don't search for lookalikes nobody used.
 2. **Inventory each reference.** List what makes it recognizable: its layout skeleton, signature moves, type pairing, palette, copy lines, illustrations and photos, icons, motion, and any code it ships.

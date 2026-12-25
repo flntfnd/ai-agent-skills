@@ -1,16 +1,16 @@
-# Motion and Interaction Tells
+# Motion and interaction tells
 
 Motion that performs activity instead of reporting it, and controls that look interactive but do nothing. The rule underneath all of them is in `AGENTS.md`: every animation has a behavioral purpose. These are the ones that never have one. Allowed motion, and how to build it, is `motion-design`.
 
 ## Contents
 
-- [Fake Liveness](#fake-liveness)
-- [Decorative Motion](#decorative-motion)
-- [Fake Interactivity](#fake-interactivity)
-- [Reduced Motion Done Wrong](#reduced-motion-done-wrong)
-- [The Test](#the-test)
+- [Fake liveness](#fake-liveness)
+- [Decorative motion](#decorative-motion)
+- [Fake interactivity](#fake-interactivity)
+- [Reduced motion done wrong](#reduced-motion-done-wrong)
+- [The test](#the-test)
 
-## Fake Liveness
+## Fake liveness
 
 | Tell | Legitimate version | Instead |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ Motion that performs activity instead of reporting it, and controls that look in
 | Typing effects or blinking cursors in a hero, simulating generation | The product's real output, captured | A real example of the output, static, labeled if synthetic |
 | Text "streaming" into a fake response on submit | The real feature, streaming its real response | Remove it |
 
-## Decorative Motion
+## Decorative motion
 
 | Tell | Legitimate version | Instead |
 | --- | --- | --- |
@@ -43,7 +43,7 @@ Motion that performs activity instead of reporting it, and controls that look in
 | A pinned scroll story that holds the reader longer than its content earns | None | Pin only as long as the content changes. If the pinned frame doesn't change for a screen of scrolling, unpin it |
 | Several perpetual animations running at once | One ambient loop the design specifies, paused off screen | At most one, and only when it reports something |
 
-## Fake Interactivity
+## Fake interactivity
 
 | Tell | Legitimate version | Instead |
 | --- | --- | --- |
@@ -57,7 +57,7 @@ Motion that performs activity instead of reporting it, and controls that look in
 | Smooth scrolling added without checking what it breaks: anchors, keyboard scrolling, find in page, scroll restoration on back | A smoothed scroll the design asks for, built on native scroll (Lenis), checked against each of those | Native scrolling. With Lenis, test every one of those before calling it done. One smooth-scroll engine per page, never two |
 | Transitions that block input until they finish | None | Interruptible motion. Input is accepted the moment the user acts |
 
-## Reduced Motion Done Wrong
+## Reduced motion done wrong
 
 | Tell | Instead |
 | --- | --- |
@@ -65,7 +65,7 @@ Motion that performs activity instead of reporting it, and controls that look in
 | Reduce Motion skips the animation and leaves the content at its start state | The end state is the resting state. Skipping an animation lands on where it would have ended |
 | Reduce Motion turns off feedback along with travel | Color, opacity, and state changes stay |
 
-## The Test
+## The test
 
 For each moving or interactive thing, answer: what changed in the world that this motion reports? If the answer is "nothing, it makes the page feel alive," it's on this list. Live data, a user action, a navigation, and real loading are the only valid answers.
 

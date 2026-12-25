@@ -3,11 +3,11 @@ name: visual-styles
 description: "Reference for 16 deliberate visual design languages applied as overrides of native platform defaults on iOS, iPadOS, macOS, Android, and Web: Neo-Minimalism, Neo-Brutalism, Brutalism (Pure), Liquid Glass, Glassmorphism, Neumorphism/Soft UI, Claymorphism, Kinetic Typography, Futuristic/Sci-Fi/HUD, Bento Grid, Editorial/Structural, Organic/Biomorphic, Texture/Tactile, Retro Computing (Y2K, CRT, terminal), Calm/Anti-Distraction, and Skeuomorphism (physical controls, knobs, faders, hardware panels). Each style has one reference file with visual signature, tokens, component rules, a wrong-if checklist, accessibility, and SwiftUI, Compose, and CSS code. Load only the chosen style's file. Use when a UI, screen, component, or design system needs an explicit named style instead of the native look, when choosing between styles, or when checking an implementation reads as its style (\"make this neo-brutalist,\" \"glassmorphism card,\" \"retro CRT look,\" \"skeuomorphic knob\")."
 ---
 
-# Visual Styles
+# Visual styles
 
 Visual design languages for iOS, iPadOS, macOS, Android, and Web. This file routes. The detail is in one reference file per style.
 
-## How to Use This File
+## How to use this file
 
 The styles here are explicit overrides. They're chosen deliberately and applied intentionally. They aren't defaults.
 
@@ -17,11 +17,11 @@ When a style IS specified, a project has exactly one. Pick it before touching to
 
 **Applying a style isn't a token swap.** Changing colors and font weights while keeping the same component structure, layout rhythm, and spacing logic is repainting, not applying a style. Each style requires structural changes: different component patterns (cards vs lists vs raw type), different layout logic (tight grid vs breathing room vs confrontational density), different interaction behavior (press-collapse vs hairline hover vs none). If a Neo-Brutalism and a Neo-Minimalism build share a component structure and differ only in variables, Neo-Brutalism hasn't been applied.
 
-The test: if someone sees a thumbnail and can't immediately name the style, the implementation is wrong. Read the chosen file's Visual Signature first. Fix structure before tokens.
+The test: if someone sees a thumbnail and can't immediately name the style, the implementation is wrong. Read the chosen file's Visual signature first. Fix structure before tokens.
 
 **Four styles double as the default look.** Neo-Minimalism, Editorial / Structural, Futuristic / Sci-Fi, and Neo-Brutalism are also where a model lands on its own when a brief leaves the look open: cream and serif, broadsheet hairlines, neon on near-black, offset-shadow blocks. Chosen on purpose, they're fine. The failure is the generic rendition, the style's look with nothing of the product in it. Those four files each carry a "Wrong if (default rendition)" line. The thumbnail test has a second half: name the style, then name the product.
 
-**Loading pattern.** Identify the style below, then load that one reference file and nothing else from this skill. Every file has the same sections in the same order: Visual Signature (structural requirements, "Wrong if"), Token Modifications, Component Rules, Accessibility, Platform Implementation (signature technique, then one sample each for iOS / SwiftUI, Android / Compose, Web).
+**Loading pattern.** Identify the style below, then load that one reference file and nothing else from this skill. Every file has the same sections in the same order: Visual signature (structural requirements, "Wrong if"), Token modifications, Component rules, Accessibility, Platform implementation (signature technique, then one sample each for iOS / SwiftUI, Android / Compose, Web).
 
 All three platforms are first-class targets for every style except Liquid Glass, which is an Apple system material.
 
@@ -35,7 +35,7 @@ Native: platform APIs only. No web views, no PNGs standing in for an effect. Web
 
 **Color values are placeholders.** Reasonable defaults for the style, not my palette. A project taste file, if present, overrides them. Replacements still have to meet the contrast figures in each file.
 
-## Quick Reference
+## Quick reference
 
 | Style | Visual signature (one line) | Reference |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ Native: platform APIs only. No web views, no PNGs standing in for an effect. Web
 | 15. Calm / Anti-Distraction | Extreme whitespace, three colors, near-invisible navigation, opacity-only motion | [calm-anti-distraction.md](reference/calm-anti-distraction.md) |
 | 16. Skeuomorphism | Controls shaped like their physical objects, lit from one source above: raised caps, recessed wells, knobs, faders | [skeuomorphism.md](reference/skeuomorphism.md) |
 
-## Telling Neighbors Apart
+## Telling neighbors apart
 
 The pairs that get confused, and the deciding trait. Each file's "Not to be confused with" line covers the rest.
 
@@ -69,7 +69,7 @@ The pairs that get confused, and the deciding trait. Each file's "Not to be conf
 - **Skeuomorphism vs Neumorphism**: controls with their own materials and a light from above vs everything in the background color, shaped by paired shadows.
 - **Bento vs a card grid**: unequal tiles where size means importance vs equal tiles.
 
-## Cross-Style Rules
+## Cross-style rules
 
 These hold for every style on every platform. Reference files add only what is style-specific.
 
@@ -93,6 +93,6 @@ These hold for every style on every platform. Reference files add only what is s
 
 **Motion follows `motion-design`.** Springs for motion the user drives, ease tokens for motion the system starts, never linear for UI transitions (scroll-linked timelines excepted). Each style file says which tokens it uses and where it departs: Neo-Brutalism snappy, Organic slow with no bounce, Calm fades only, Brutalism and Retro Computing instant or stepped.
 
-## Related Skills
+## Related skills
 
 This skill doesn't load these; name the ones a task needs up front. `design-exploration` deals two of these styles as challengers when I hand an agent the look, so every style file has to stand on its own as a system, not only as a skin. `anti-slop` bans many patterns some styles are built on (glass, glow, bento tiles, offset shadows). A style I chose lifts the ban for its own signature only. Beyond the token owners above: `apple-platform` owns Liquid Glass, SwiftUI Canvas, and Metal shader modifiers; `android-platform` owns Material 3 theming, Compose Canvas, AGSL, and RenderEffect; `motion-design` also covers GSAP, Three.js, and shaders.

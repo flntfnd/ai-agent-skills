@@ -1,17 +1,17 @@
-# Color, Typography, and Spacing
+# Color, typography, and spacing
 
 How color, type, and spacing are written on Apple platforms. Which colors to use comes from the `color-system` skill (palette, light and dark semantic mappings, contrast). Token names come from the `figma-design-system` skill's `reference/token-architecture.md`: `color/semantic/background/elevated` is `Color.Semantic.Background.elevated`, `spacing/5` is `Spacing.s5`, `radius/2xl` is `Radius.r2xl`.
 
 ## Contents
 
-- [Semantic System Colors](#semantic-system-colors)
-- [Custom Semantic Tokens](#custom-semantic-tokens)
+- [Semantic system colors](#semantic-system-colors)
+- [Custom semantic tokens](#custom-semantic-tokens)
 - [Display P3](#display-p3)
-- [Color on Glass](#color-on-glass)
-- [Typography Scale](#typography-scale)
-- [Spacing and Radius Tokens](#spacing-and-radius-tokens)
+- [Color on glass](#color-on-glass)
+- [Typography scale](#typography-scale)
+- [Spacing and radius tokens](#spacing-and-radius-tokens)
 
-## Semantic System Colors
+## Semantic system colors
 
 When a system color covers the role, use it directly. Don't wrap it in a project token. System colors adapt automatically to light, dark, and increased contrast. The design file's semantic token carries the system name in its code syntax: `color/semantic/background/primary` is `Color(.systemBackground)`, `text/primary` is `Color(.label)`, `text/secondary` is `Color(.secondaryLabel)`, `border/default` is `Color(.separator)`, `interactive/primary` is `Color.accentColor`.
 
@@ -26,7 +26,7 @@ Prefer SwiftUI's own styles. They work on every platform and pick up vibrancy on
 
 The named UIKit colors are the fuller set on iOS and iPadOS: `Color(.systemBackground)`, `Color(.secondarySystemBackground)`, `Color(.systemGroupedBackground)`, `Color(.label)`, `Color(.secondaryLabel)`, `Color(.systemFill)`, `Color(.separator)`, and their tertiary and quaternary levels. They don't exist on macOS. A shared view uses the styles above or a custom token.
 
-## Custom Semantic Tokens
+## Custom semantic tokens
 
 Project tokens fill the gaps: brand colors, status colors, product-specific surfaces, anything the system palette doesn't cover. Never hardcode hex values in views.
 
@@ -67,13 +67,13 @@ Use Display P3 for richer colors on capable devices. Test on sRGB too, since P3 
 Color(.displayP3, red: 1.0, green: 0.27, blue: 0.23)
 ```
 
-## Color on Glass
+## Color on glass
 
 Text on glass gets automatic vibrant treatment. Don't fight it. Use `.foregroundStyle(.primary)` or `.foregroundStyle(.white)` depending on context and let vibrancy handle legibility.
 
 Symbols and text on bars are monochrome by default and flip between dark and light with the content behind them. Glass itself has no color. It takes color from what's under it. Add color sparingly. For emphasis, tint the glass background of the one primary action. Don't color labels. If the content layer is already colorful, leave the bars monochrome.
 
-## Typography Scale
+## Typography scale
 
 All type uses the system font (SF Pro) unless a custom typeface is explicitly designed in. Support Dynamic Type.
 
@@ -113,7 +113,7 @@ enum Typography {
 }
 ```
 
-## Spacing and Radius Tokens
+## Spacing and radius tokens
 
 A finite set. Nothing outside the scale. Names and steps are the design file's (`spacing/1` to `spacing/12`, `radius/none` to `radius/sheet`).
 

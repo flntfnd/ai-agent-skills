@@ -1,4 +1,4 @@
-# Animation, Motion, and Interaction
+# Animation, motion, and interaction
 
 Apple-specific motion: what the platform already animates, glass, symbols, gestures, haptics, Reduce Motion.
 
@@ -6,15 +6,15 @@ Motion tokens aren't defined here. The `motion-design` skill owns them. Its `ref
 
 ## Contents
 
-- [Core Principle](#core-principle)
-- [Platform Rules](#platform-rules)
-- [Liquid Glass Motion](#liquid-glass-motion)
-- [Symbol Effects](#symbol-effects)
+- [Core principle](#core-principle)
+- [Platform rules](#platform-rules)
+- [Liquid Glass motion](#liquid-glass-motion)
+- [Symbol effects](#symbol-effects)
 - [Gestures](#gestures)
 - [Haptics](#haptics)
 - [Reduce Motion](#reduce-motion)
 
-## Core Principle
+## Core principle
 
 Motion communicates. It orients, confirms, and guides. It doesn't decorate.
 
@@ -25,7 +25,7 @@ Every animation answers one of these questions:
 
 If it doesn't answer any of those, cut it.
 
-## Platform Rules
+## Platform rules
 
 User-triggered motion gets a spring. System-triggered motion gets an ease token: enter for arrivals, exit for departures.
 
@@ -37,7 +37,7 @@ Elements materialize. They appear and disappear by modulating the material, not 
 
 Navigation pushes, sheets, the tab bar, toolbars, and menus already move correctly. Don't re-animate them.
 
-## Liquid Glass Motion
+## Liquid Glass motion
 
 Liquid Glass has its own physics. `.glassEffect(.regular.interactive())` adds scale on press, bounce, shimmer, and touch-point illumination, and on macOS a pointer response. Don't layer custom animations on top.
 
@@ -51,7 +51,7 @@ withAnimation(Motion.Spring.expressive) {
 
 Set how a glass element enters and leaves with `glassEffectTransition(_:)` (`.matchedGeometry` or `.materialize`), not a hand-built transition. See `liquid-glass.md`.
 
-## Symbol Effects
+## Symbol effects
 
 SF Symbols animate natively. Use the built-in effects before drawing anything custom.
 

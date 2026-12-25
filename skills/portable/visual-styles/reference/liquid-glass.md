@@ -8,7 +8,7 @@ Apple's system material for the navigation layer: translucent bars and controls 
 
 **Not to be confused with**: Glassmorphism / Frosted, which is static blur plus opacity, applies to content-level cards and panels, and works on every platform. Liquid Glass is a system material with real-time lensing, confined to the navigation layer, on Apple platforms only.
 
-## Visual Signature
+## Visual signature
 
 Identifiable at a glance by: navigation bars, tab bars, toolbars, and floating controls that are translucent and refract what scrolls under them, while content runs edge to edge beneath.
 
@@ -18,11 +18,11 @@ Identifiable at a glance by: navigation bars, tab bars, toolbars, and floating c
 
 **Wrong if:** a navigation bar has a solid opaque fill, content doesn't extend behind the glass, glass is applied to content-level elements (list rows, cards, images), or the effect is imitated with custom blur.
 
-## Token Modifications
+## Token modifications
 
 None. System semantic colors, SF Pro, and system materials; see `apple-platform`.
 
-## Component Rules
+## Component rules
 
 Standard system bars, tab bars, sheets, and toolbars, behaving as Apple defines them. See `apple-platform`.
 
@@ -30,7 +30,7 @@ Standard system bars, tab bars, sheets, and toolbars, behaving as Apple defines 
 
 The system material responds to Reduce Transparency, Increase Contrast, and the user's glass appearance setting on its own. Custom text or controls placed over glass must stay legible across whatever content can scroll beneath.
 
-## Platform Implementation
+## Platform implementation
 
 Signature technique: Apple's own rendering. Use the native API; don't replicate it.
 

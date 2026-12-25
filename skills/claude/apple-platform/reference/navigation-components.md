@@ -1,23 +1,23 @@
-# Navigation and Component Patterns
+# Navigation and component patterns
 
 APIs marked (27) need a 27 deployment target or an availability check. Everything unmarked works back to 26. See `platform-status.md`.
 
 ## Contents
 
-- [iOS Navigation](#ios-navigation)
+- [iOS navigation](#ios-navigation)
 - [Search](#search)
-- [iPadOS Navigation](#ipados-navigation)
-- [macOS Navigation](#macos-navigation)
-- [Inactive Windows](#inactive-windows)
+- [iPadOS navigation](#ipados-navigation)
+- [macOS navigation](#macos-navigation)
+- [Inactive windows](#inactive-windows)
 - [Toolbar](#toolbar)
 - [Menus](#menus)
-- [Floating Action](#floating-action)
+- [Floating action](#floating-action)
 - [Sheet](#sheet)
-- [Sheet Morphing from Toolbar](#sheet-morphing-from-toolbar)
-- [Tabs Inside a View](#tabs-inside-a-view)
-- [Foldable Layout](#foldable-layout)
+- [Sheet morphing from toolbar](#sheet-morphing-from-toolbar)
+- [Tabs inside a view](#tabs-inside-a-view)
+- [Foldable layout](#foldable-layout)
 
-## iOS Navigation
+## iOS navigation
 
 The tab bar is a floating glass capsule at the bottom. It can minimize on scroll and expand on scroll back:
 
@@ -58,7 +58,7 @@ The HIG has two search tab styles. Which one a screen uses is a design decision:
 
 If no tab has the prominent role, the search tab may get the prominent treatment. When the scope is one view and not the app, put search in a toolbar or inline next to the content it filters.
 
-## iPadOS Navigation
+## iPadOS navigation
 
 Start from a tab bar. `.tabViewStyle(.sidebarAdaptable)` is a tab bar or a sidebar depending on width and the user's choice. Use `NavigationSplitView` when the app is sidebar-only or needs a content list between sidebar and detail.
 
@@ -82,7 +82,7 @@ One per screen. It mirrors and blurs the view, and it clips.
 
 Windows resize continuously on iPad. Don't assume full-screen layout. Don't rely on declared interface orientations to prevent resizing. Under the 27 SDK they don't.
 
-## macOS Navigation
+## macOS navigation
 
 The sidebar runs edge-to-edge: top, bottom, and the side it's anchored to. It stays translucent. Don't inset it, round it, or give it a custom background.
 
@@ -92,7 +92,7 @@ The window's corner radius belongs to the system. Keep contained elements concen
 
 The toolbar treatment is uniform across apps. No custom toolbar background, no hand-tuned transparency.
 
-## Inactive Windows
+## Inactive windows
 
 On macOS, and on iPadOS from 27, an inactive window dims its icons and text. System components do it automatically. Custom views match it with `appearsActive`:
 
@@ -179,7 +179,7 @@ CommandMenu("Stickers") {
 
 Within one group of menu items, every item has an icon or none does. A `LabeledContent` inside a `Menu` shows its value as the item's subtitle (27).
 
-## Floating Action
+## Floating action
 
 ```swift
 GlassEffectContainer(spacing: Spacing.s5) {
@@ -246,7 +246,7 @@ A `confirmationDialog` originates from the control that triggered it, not from t
 
 Under the 27 SDK sheets and popovers no longer inherit `controlSize`, button sizing, or button border shape from the presenter. Set them inside the sheet.
 
-## Sheet Morphing from Toolbar
+## Sheet morphing from toolbar
 
 The zoom transition is unavailable on macOS.
 
@@ -262,7 +262,7 @@ Button("Info", systemImage: "info.circle") { showInfo = true }
 }
 ```
 
-## Tabs Inside a View
+## Tabs inside a view
 
 A segmented control that switches views isn't the same thing as one that picks a value. Under 27, say which it is:
 
@@ -276,7 +276,7 @@ Picker("View", selection: $pane) {
 
 VoiceOver announces the options as tabs, and on macOS the control looks different from a value picker.
 
-## Foldable Layout
+## Foldable layout
 
 iPhone Duo folds. Its layout APIs are 27.1, on every platform. With a 27.0 deployment target, gate them with `if #available(iOS 27.1, *)`.
 

@@ -6,7 +6,7 @@ Modular tile layout. Content sits in a grid of variably-sized rounded cells, som
 
 **Not to be confused with**: a card grid (equal tiles), masonry (variable heights, no row alignment), or a page that merely contains cards.
 
-## Visual Signature
+## Visual signature
 
 Identifiable at a glance by: all content in variably-sized rounded tiles, no linear section flow, one or two large tiles dominating, the page background showing between tiles as even gutters. Size communicates hierarchy.
 
@@ -20,7 +20,7 @@ Identifiable at a glance by: all content in variably-sized rounded tiles, no lin
 
 **Wrong if:** tiles are all one size, content flows outside the grid, radius or gap varies between tiles, tile size doesn't track importance, or the outer edge is ragged.
 
-## Token Modifications
+## Token modifications
 
 ```
 radius:  tile 20-24px, featured 28-32px (one family)
@@ -31,7 +31,7 @@ color/semantic/interactive/primary  → featured cell fill (1-2 cells)
 motion: tile press and lift use the snappy spring token; tile-to-detail is a shared-element transition
 ```
 
-## Component Rules
+## Component rules
 
 - Spans: 1x1, 2x1, 1x2, 2x2, 3x1.
 - **Limit visible cells.** 6-9 is comfortable; past 12-15 the organizing benefit is gone. Paginate or cut rather than cram.
@@ -46,7 +46,7 @@ motion: tile press and lift use the snappy spring token; tile-to-detail is a sha
 - Each tile is a semantic unit with a real heading.
 - Text on the featured tile passes 4.5:1 against the brand fill.
 
-## Platform Implementation
+## Platform implementation
 
 Signature technique: grid precision, plus a shared-element transition from tile to detail.
 
@@ -116,4 +116,4 @@ LazyVerticalGrid(
   .bento > .tile { grid-column: 1 / -1; grid-row: auto; }
 }
 ```
-Subgrid aligns label, value, and footnote rows across neighboring tiles. Expand and collapse use same-document View Transitions with a `view-transition-name` per tile.
+Subgrid aligns label, value, and footnote rows across neighboring tiles. Expand and collapse use same-document view transitions with a `view-transition-name` per tile.

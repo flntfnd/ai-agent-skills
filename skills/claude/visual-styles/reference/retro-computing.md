@@ -8,7 +8,7 @@ This is terminals and early window chrome. The glossy chrome and translucent-pla
 
 **Not to be confused with**: Futuristic / Sci-Fi (crisp, forward-looking, multi-accent neon with bloom; this is lo-fi and usually one phosphor color), Brutalism (Pure) (raw but era-less, no screen effects).
 
-## Visual Signature
+## Visual signature
 
 Identifiable at a glance by: one committed period reference plus at least one overtly retro structural element. Someone who lived through the era should feel it immediately.
 
@@ -22,7 +22,7 @@ Identifiable at a glance by: one committed period reference plus at least one ov
 
 **Wrong if:** the era is ambiguous or mixed, the terminal era lacks scanlines or uses proportional type, the chrome era lacks bevels, the palette is contemporary tech (dark grey, blue accent), shadows are soft, or corners are rounded like modern UI.
 
-## Token Modifications
+## Token modifications
 
 ```
 color schemes (pick one), as background/primary, text/primary, text/disabled:
@@ -44,7 +44,7 @@ motion: deviates from the motion-design set. Stepped or instant, never eased, no
 terminal schemes are dark-native.
 ```
 
-## Component Rules
+## Component rules
 
 - Chrome-era buttons: raised bevel at rest, inverted bevel while pressed, label shifted 1px down-right. No transition.
 - Terminal-era buttons: bracketed text such as `[ OK ]`.
@@ -61,7 +61,7 @@ terminal schemes are dark-native.
 - Monospace runs wide: measure near 60-70 characters, line height 1.5 or more.
 - Typed-out text is in the accessibility tree in full immediately, and can be skipped.
 
-## Platform Implementation
+## Platform implementation
 
 Signature technique: CRT post-processing. Minimum: scanline overlay plus monospace. Full: a screen-space shader with barrel distortion, chromatic aberration, scanlines, and phosphor tint, applied to imagery and backgrounds while text stays text (see `motion-design`).
 

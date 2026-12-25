@@ -4,18 +4,18 @@ description: Process for building Figma design systems (iOS/iPadOS/macOS, Androi
 when_to_use: Use when starting, resuming, extending, or auditing a Figma design file, design system, component library, or screen set; creating Figma variables, tokens, components, or screens; naming a design token on any platform; reskinning or replicating a UI in Figma; composing or reviewing a screen's copy, labels, status badges, density, or spacing; preparing a Figma file for handoff; or deciding whether design work is done.
 ---
 
-# Figma Design Systems
+# Figma design systems
 
 How I build design systems in Figma for iOS/iPadOS/macOS, Android, and Web, on top of the official Figma MCP server. Every single value is a variable. Styles are for composites built from variables: text styles, effect styles, gradient paint styles. Solid color styles are legacy.
 
 **MCP tool calls** belong to the plugin skills that ship with the Figma plugin (`figma:figma-use`, `figma:figma-generate-library`, `figma:figma-generate-design`, and siblings). Figma maintains them. Load them alongside this one. On mechanics the plugin skill wins. On process and completeness this one does.
 
-## Quick Reference
+## Quick reference
 
 | Topic | Reference |
 | --- | --- |
 | Token naming for every skill: tiers, families, conversion rule per platform, code syntax; variable collections, modes, typography, spacing, radius | [reference/token-architecture.md](reference/token-architecture.md) |
-| Component and state lists, Auto Layout, properties, Slots, mandatory interactive-state wiring | [reference/component-architecture.md](reference/component-architecture.md) |
+| Component and state lists, Auto layout, properties, Slots, mandatory interactive-state wiring | [reference/component-architecture.md](reference/component-architecture.md) |
 | Building Liquid Glass in Figma: Apple's kit, parameters, glass tokens, API limits | [reference/liquid-glass.md](reference/liquid-glass.md) |
 | Applying a visual style to an existing design (restructure, not a token swap) | [reference/applying-styles.md](reference/applying-styles.md) |
 | Build-from-scratch and replicate-an-app order of operations, file structure, Dev Mode handoff, accessibility, anti-patterns | [reference/workflows-and-handoff.md](reference/workflows-and-handoff.md) |
@@ -52,7 +52,7 @@ figma.currentPage.backgrounds = [{
 
 **Light and dark.** Light and Dark modes on the Semantic Color collection. Review every screen with its top frame set to each.
 
-## Screen Composition
+## Screen composition
 
 Three more rules, checked on every screen I didn't hand over finished. [reference/screen-composition.md](reference/screen-composition.md) has the tables and the wrong-if list.
 
@@ -79,16 +79,16 @@ This skill has Figma process and token names. Values and platform rules come fro
 | Originating a direction when I hand the look over, and the 🧪 Directions page | `design-exploration` |
 | AI tells that never ship, and the pre-ship check | `anti-slop` |
 
-## Session Start
+## Session start
 
 1. Load `figma:figma-use` and the plugin skill for the job: `figma-generate-library` for tokens and components, `figma-generate-design` for screens, `figma-design-to-code` before reading a design for implementation.
 2. Open a session. `create_session` with the file key and a one-line task, before any other file tool, read-only work included. New file: `create_new_file` first, then `create_session`.
 3. Read before writing. An existing file has pages, collections, and conventions. Find them before adding to it.
 4. Check the gates, scaled to the task.
 
-## Design Style
+## Design style
 
-Confirm the visual style with the `visual-styles` skill before building any tokens or components. With no style specified, the platform's own design language is the default. Token tiers, component structure, Auto Layout and state wiring stay the same across styles. Only values and structural specifics change. [reference/applying-styles.md](reference/applying-styles.md) has how a style gets applied in Figma.
+Confirm the visual style with the `visual-styles` skill before building any tokens or components. With no style specified, the platform's own design language is the default. Token tiers, component structure, Auto layout and state wiring stay the same across styles. Only values and structural specifics change. [reference/applying-styles.md](reference/applying-styles.md) has how a style gets applied in Figma.
 
 ## Philosophy
 
@@ -98,7 +98,7 @@ Design everything. Every screen, every state, every edge case. Empty, loading, e
 
 Pixel perfect means exactly that. Bind everything to variables, measure everything. A component that's 17px wide because it "looks about right" isn't pixel perfect.
 
-## Two Modes of Work
+## Two modes of work
 
 **Building from scratch.** Design system first, components second, screens last. Tokens are defined before a single component is touched.
 

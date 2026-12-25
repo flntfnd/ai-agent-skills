@@ -8,19 +8,19 @@ Who owns what:
 
 ## Contents
 
-- [Layers and Tokens](#layers-and-tokens)
+- [Layers and tokens](#layers-and-tokens)
 - [Color](#color)
 - [@scope](#scope)
-- [Container and Style Queries](#container-and-style-queries)
+- [Container and style queries](#container-and-style-queries)
 - [:has()](#has)
-- [Logical Properties](#logical-properties)
-- [Fluid Type and Viewport Units](#fluid-type-and-viewport-units)
-- [Anchor Positioning](#anchor-positioning)
-- [Motion Rules](#motion-rules)
-- [CSS Instead of JavaScript](#css-instead-of-javascript)
+- [Logical properties](#logical-properties)
+- [Fluid type and viewport units](#fluid-type-and-viewport-units)
+- [Anchor positioning](#anchor-positioning)
+- [Motion rules](#motion-rules)
+- [CSS instead of JavaScript](#css-instead-of-javascript)
 - [Performance](#performance)
 
-## Layers and Tokens
+## Layers and tokens
 
 ```css
 @layer reset, base, tokens, components, utilities, overrides;
@@ -94,7 +94,7 @@ Nesting is native. Keep it to two levels. Deeper nesting rebuilds the specificit
 
 `img` matches images in `.card`, but not inside a `.card-slot` within it.
 
-## Container and Style Queries
+## Container and style queries
 
 Media queries are for page layout and user preferences. Component layout uses container queries, because a component doesn't know how wide its slot is.
 
@@ -133,7 +133,7 @@ html:has(dialog:modal) { overflow: hidden; }
 
 Use `:user-invalid`, not `:invalid`. It only matches after the user has interacted, so an empty required field isn't red on load.
 
-## Logical Properties
+## Logical properties
 
 Write layout in flow-relative terms: `inline` runs along a line of text, `block` runs between lines. The same stylesheet then mirrors correctly for RTL with no second set of rules.
 
@@ -163,7 +163,7 @@ Write layout in flow-relative terms: `inline` runs along a line of text, `block`
 
 Physical properties stay where the direction is physical: a shadow's light source, a `translate` in an animation, `left: 50%` with `translate: -50%` for centering. Directional icons (back arrows, chevrons, progress) flip under `:dir(rtl)`. Media, logos, and checkmarks don't.
 
-## Fluid Type and Viewport Units
+## Fluid type and viewport units
 
 ```css
 :root {
@@ -175,7 +175,7 @@ The preferred value always includes a `rem` term. A size in `vw` alone ignores z
 
 `100vh` is the largest viewport on mobile. It overflows whenever browser chrome is visible. Use `100dvh` for full-height sections, `svh` for content that can't be cut off, `lvh` only for decorative backgrounds.
 
-## Anchor Positioning
+## Anchor positioning
 
 **Newer.** The native replacement for JS positioning libraries in tooltips, menus and popovers.
 
@@ -193,7 +193,7 @@ The preferred value always includes a `rem` term. A size in `vw` alone ignores z
 
 `position-area` places the element on a 3x3 grid around the anchor. `position-try-fallbacks` flips it when it would overflow. Name the anchor explicitly, even for a popover and its invoker. Implicit anchoring isn't consistent across engines. Keep a plain positioned fallback outside `@supports (position-area: block-end)`. The pattern is in `browser-compatibility.md`.
 
-## Motion Rules
+## Motion rules
 
 Technique and tokens are in `motion-design/reference/web-css-transitions.md`: entry and exit with `@starting-style`, intrinsic-size animation, scroll-driven animations, view transitions. Don't write a second version here. The web rules on top of it:
 
@@ -205,7 +205,7 @@ Technique and tokens are in `motion-design/reference/web-css-transitions.md`: en
 - Scroll-driven animations scrub with the scroll position. For an animation that plays once when an element enters the viewport, IntersectionObserver plus a class is still the cross-browser tool.
 - Each `view-transition-name` is unique at the moment of the snapshot. In React use `<ViewTransition>` (`nextjs.md`), not `document.startViewTransition`. Cross-document transitions fall back to a normal navigation where unsupported.
 
-## CSS Instead of JavaScript
+## CSS instead of JavaScript
 
 - `text-wrap: balance` on headings, `text-wrap: pretty` on body copy.
 - `field-sizing: content` grows a `<textarea>` with its content. **Newer.**

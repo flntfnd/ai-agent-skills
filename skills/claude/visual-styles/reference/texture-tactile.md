@@ -6,7 +6,7 @@ Grain, noise, paper, fabric. Surfaces that feel like physical material. A reacti
 
 **Not to be confused with**: Neo-Minimalism (warm and clean; grain optional and nearly invisible), Neumorphism and Claymorphism (extruded or inflated geometry, smooth surfaces), Retro Computing (scanlines and heavy noise on a screen, not on paper).
 
-## Visual Signature
+## Visual signature
 
 Identifiable at a glance by: surfaces that read as paper, linen, card stock, or concrete. Not photorealistic, but clearly not flat digital. Grain is on every surface, different surfaces carry different amounts, and color looks printed rather than emitted.
 
@@ -19,7 +19,7 @@ Identifiable at a glance by: surfaces that read as paper, linen, card stock, or 
 
 **Wrong if:** surfaces are flat colors or clean gradients, every surface carries identical grain (one global filter is an accent, not this style), grain hurts text legibility, or it reads as a clean flat design in warm colors.
 
-## Token Modifications
+## Token modifications
 
 ```
 texture/grain/opacity
@@ -36,7 +36,7 @@ radius: 2-8px     shadow: short and soft, like a sheet on a table, or none
 motion: none on the texture
 ```
 
-## Component Rules
+## Component rules
 
 - Texture belongs to surfaces, never to text or icons.
 - One light layer covers the page; surfaces add their own heavier layer. No more than two texture layers over any text.
@@ -51,7 +51,7 @@ motion: none on the texture
 - Increase Contrast removes texture layers over text surfaces.
 - Texture layers are decorative: no pointer events, hidden from assistive tech, never the only signal of a state or boundary.
 
-## Platform Implementation
+## Platform implementation
 
 Signature technique: the grain IS the style. Procedural or tiled noise composited over every surface at differentiated intensities.
 

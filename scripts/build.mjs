@@ -167,7 +167,7 @@ function build() {
     .join('\n');
   out.set(
     `${BUNDLED}/INDEX.md`,
-    `${GENERATED}\n\n# Bundled Skills\n\nFor agents with no skill discovery, or that won't follow a pointer from one skill to another. ` +
+    `${GENERATED}\n\n# Bundled skills\n\nFor agents with no skill discovery, or that won't follow a pointer from one skill to another. ` +
       `Every topic file stands alone: the skill's rules, the topic, and the definitions it needs from other skills. Load one file, not the folder.\n\n` +
       `| Skill | Rules only | Topic files |\n| --- | --- | --- |\n${bundleRows}\n`,
   );
@@ -180,7 +180,7 @@ function build() {
   }
   out.set(
     'AGENTS.md',
-    `${GENERATED.replace('skills/claude', 'CLAUDE.md')}\n\n${agents.trimEnd()}\n\n# Skill Index\n\n` +
+    `${GENERATED.replace('skills/claude', 'CLAUDE.md')}\n\n${agents.trimEnd()}\n\n# Skill index\n\n` +
       `If your agent finds skills by their descriptions, skip this. If it doesn't, this is the routing table. Read the file before you work on what it covers. ` +
       `Paths are relative to the skills directory (\`skills/portable/\` in the source repo). ` +
       `If you can't follow pointers between skills, use \`skills/bundled/\` instead: every file there stands alone.\n\n` +

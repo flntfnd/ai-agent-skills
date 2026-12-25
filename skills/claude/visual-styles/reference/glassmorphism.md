@@ -6,7 +6,7 @@ Translucent surfaces with background blur, a light highlight stroke, and soft de
 
 **Not to be confused with**: Liquid Glass (`liquid-glass.md`), Apple's system material for the navigation layer. On Apple platforms bars and toolbars take Liquid Glass; this style is for content-level glass, and for any glass on Web or Android. Neumorphism is opaque and needs a plain background; this needs a rich one.
 
-## Visual Signature
+## Visual signature
 
 Identifiable at a glance by: panels that show blurred content through them, a thin light stroke brightest on the top edge, and a rich background (gradient, imagery, deep color) visible through every glass surface.
 
@@ -19,7 +19,7 @@ Identifiable at a glance by: panels that show blurred content through them, a th
 
 **Wrong if:** there's nothing rich behind the glass, a glass fill is fully opaque, the blur is missing (a tint alone isn't glass), strokes are hard dark lines, or every surface on the page is glass.
 
-## Token Modifications
+## Token modifications
 
 The recipe is defined here and nowhere else.
 
@@ -35,7 +35,7 @@ glass/highlight: inset 0 1px 0 white at 30%
 glass/scrim:     black at 15-35%, inside the glass, behind text
 ```
 
-## Component Rules
+## Component rules
 
 - Floating elements only: nav bars, cards over imagery, modals, popovers. Never the page background, never tables or long text.
 - **Scrim**: over unpredictable backgrounds (user imagery, video), put a semi-opaque gradient inside the glass behind the text.
@@ -50,7 +50,7 @@ glass/scrim:     black at 15-35%, inside the glass, behind text
 - Focus rings are two-tone (light inner, dark outer) so they survive any backdrop.
 - An animated background stops under Reduce Motion.
 
-## Platform Implementation
+## Platform implementation
 
 Signature technique: the background, not the glass. A static or slowly drifting gradient field is the default; a canvas scene behind the DOM is for heroes only (see `motion-design`).
 

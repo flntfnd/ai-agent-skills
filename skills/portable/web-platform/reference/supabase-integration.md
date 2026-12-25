@@ -3,12 +3,12 @@ Supabase inside Next.js on Vercel. Cookie sessions through `@supabase/ssr`, the 
 ## Contents
 
 - [Keys](#keys)
-- [Client Setup](#client-setup)
-- [Session Refresh](#session-refresh)
-- [Checking the User](#checking-the-user)
-- [Reading Data](#reading-data)
-- [Caching and User Data](#caching-and-user-data)
-- [Lane Rules in Code](#lane-rules-in-code)
+- [Client setup](#client-setup)
+- [Session refresh](#session-refresh)
+- [Checking the user](#checking-the-user)
+- [Reading data](#reading-data)
+- [Caching and user data](#caching-and-user-data)
+- [Lane rules in code](#lane-rules-in-code)
 
 ## Keys
 
@@ -24,7 +24,7 @@ The publishable key grants nothing by itself. A request runs as the `anon` Postg
 
 A long key starting with `eyJ`, or an env var named after a role, means the project is on the legacy JWT keys. Supabase removes those at the end of 2026. The migration steps are in `backend-conventions/reference/supabase-admin-client.md`.
 
-## Client Setup
+## Client setup
 
 ```typescript
 // lib/supabase/client.ts -- browser client (Client Components)
@@ -72,7 +72,7 @@ export async function createClient() {
 
 One server client per request. It needs that request's cookies. Never hold one in a module-level variable.
 
-## Session Refresh
+## Session refresh
 
 Server Components can't write cookies. The proxy refreshes the token on the way in and writes it back on the way out.
 
@@ -150,13 +150,13 @@ What causes random sign-outs:
 
 The second `setAll` argument needs a current `@supabase/ssr`. Upgrade the package. Don't guard for its absence. The redirect is a convenience, not the authorization check (`nextjs.md`, proxy.ts).
 
-## Checking the User
+## Checking the user
 
 - **`getClaims()`** verifies the JWT signature on every call and returns its claims. With asymmetric signing keys, the default for new projects, it verifies locally against the cached JWKS. On a symmetric-secret project it calls the Auth server. This is the default check for pages, data and Server Functions.
 - **`getUser()`** always calls the Auth server and returns the current user record. Use it when the full record is needed, or when an action is sensitive enough that a just-banned or just-signed-out user has to be refused before their access token expires.
 - **`getSession()`** reads the cookie without verifying it. Anyone can forge that cookie. Never authorize with it, or with the user object it returns, on the server.
 
-## Reading Data
+## Reading data
 
 ```tsx
 // app/items/page.tsx
@@ -193,7 +193,7 @@ async function Items() {
 
 Writes follow the Server Function in `nextjs.md`: `getClaims()` first, validate, write, then `updateTag`. Return a message written for the user, not `error.message`. That can expose table, column and policy names. The `with check` clause of the insert policy is what stops a forged `user_id`.
 
-## Caching and User Data
+## Caching and user data
 
 RLS runs when the query runs. A cached result is replayed to whoever asks for the same cache key, with no policy check.
 
@@ -202,7 +202,7 @@ RLS runs when the query runs. A cached result is replayed to whoever asks for th
 - Shared `"use cache"` is for data that's the same for everyone and readable with no session, like a public catalog.
 - A response carrying a refreshed session can't be cached by a CDN. Applying the headers passed to `setAll` handles this.
 
-## Lane Rules in Code
+## Lane rules in code
 
 **The secret key never reaches Vercel.** It bypasses RLS. If a query needs it, the query goes through a Railway endpoint, not a Server Function. That endpoint's client setup and how it verifies the caller's JWT are in `backend-conventions/reference/supabase-admin-client.md`.
 

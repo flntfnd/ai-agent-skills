@@ -4,13 +4,13 @@ description: Apple platform design system reference for SwiftUI on iOS 27, iPadO
 when_to_use: Use when building, reviewing, or auditing native Apple UI in SwiftUI, implementing Liquid Glass, checking whether a design or Figma frame reads as authentically iOS, iPadOS, or macOS, choosing or verifying a SwiftUI API, checking HIG compliance, or migrating an iOS 26 / macOS Tahoe app or design file to 27, profiling a hang, stutter, memory leak, slow launch, or battery drain, or embedding a web build or Three.js scene in a native app.
 ---
 
-# Apple Platform Design System
+# Apple platform design system
 
 SwiftUI only. No UIKit unless explicitly required.
 
 Baseline is iOS 27 / iPadOS 27 / macOS 27 Golden Gate, built with the Xcode 27 SDK. Code and design files both follow the 27 design language. There's no compatibility opt-out. Version numbers, dates, and what changed since 26 live only in [reference/platform-status.md](reference/platform-status.md). Read it before quoting a version, before using an API marked (27) in a project that deploys to 26, and for any 26-era code or design file.
 
-## Quick Reference
+## Quick reference
 
 | Topic | Covers | Reference |
 | --- | --- | --- |
@@ -38,7 +38,7 @@ Three layers, in order:
 
 If you're applying glass to content, you're doing it wrong. Cards are content. The API, the values, and the one system exception are in liquid-glass.md.
 
-## Platform Visual Signature
+## Platform visual signature
 
 A correct design is immediately recognizable as Apple-made. If it reads as a web app or as Android, it's wrong. Check this on nearly every task.
 

@@ -6,7 +6,7 @@ The grid as a foreground element. Typography leads. Print craft on screen: newsp
 
 **Not to be confused with**: Neo-Minimalism (sparse, single-flow, almost no rules), Brutalism (Pure) (blunt mono or grotesque with a two-size scale; this is refined, serif, with many graded sizes), Kinetic Typography (the type moves; here it's essentially static).
 
-## Visual Signature
+## Visual signature
 
 Identifiable at a glance by: an explicit column grid that's visible and respected, serif headlines over dense body text, hairline rules as structure, and the density of a newspaper spread. Many type sizes coexist without chaos because the hierarchy is rigorous.
 
@@ -22,7 +22,7 @@ Identifiable at a glance by: an explicit column grid that's visible and respecte
 
 **Wrong if (default rendition):** it's the broadsheet template models reach for: Playfair or Newsreader with an italic display line, hairlines everywhere, and small tracked monospace labels. The serif list above is a starting set, not a pick. The face is chosen for this publication, labels follow the small-caps rule above, and the grid serves this content's real hierarchy rather than a newspaper costume.
 
-## Token Modifications
+## Token modifications
 
 ```
 color/semantic/text/primary       → ink, near-black (#1A1A1A)
@@ -40,7 +40,7 @@ radius: 0, or 2-4px at most
 motion: minimal. Line-level reveals and wipes with the enter ease token.
 ```
 
-## Component Rules
+## Component rules
 
 - Nothing is purely decorative. A rule, label, drop cap, or pull quote each organizes or carries content.
 - Numbers get tabular figures so they align.
@@ -55,7 +55,7 @@ motion: minimal. Line-level reveals and wipes with the enter ease token.
 - Form fields and buttons take ink or a 3:1 color for their boundary, never the rule color.
 - Links in dense text are underlined.
 
-## Platform Implementation
+## Platform implementation
 
 Signature technique: restraint, no GPU effects. On web, `clip-path` wipes and line-level reveals tied to scroll, with the revealed state as the default.
 

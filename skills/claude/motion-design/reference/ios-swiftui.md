@@ -1,4 +1,4 @@
-# iOS / SwiftUI Motion
+# iOS / SwiftUI motion
 
 SwiftUI animation for iOS, iPadOS, and macOS. `Motion.*` is the token enum from [cross-platform-tokens.md](cross-platform-tokens.md#definitions-per-platform). Use it. No literal springs or durations in views. HIG motion rules, Liquid Glass morphing, and haptics are in the `apple-platform` skill.
 
@@ -9,15 +9,15 @@ The OS baseline, SDK status, and what changed between releases live in `apple-pl
 ## Contents
 
 - [Spring API](#spring-api)
-- [Which Token Where](#which-token-where)
-- [Implicit vs Explicit Animations](#implicit-vs-explicit-animations)
-- [Gestures and Velocity](#gestures-and-velocity)
-- [Keyframe Animations](#keyframe-animations)
+- [Which token where](#which-token-where)
+- [Implicit vs explicit animations](#implicit-vs-explicit-animations)
+- [Gestures and velocity](#gestures-and-velocity)
+- [Keyframe animations](#keyframe-animations)
 - [PhaseAnimator](#phaseanimator)
-- [Shared Element and Navigation Transitions](#shared-element-and-navigation-transitions)
-- [Symbol Effects and Content Transitions](#symbol-effects-and-content-transitions)
+- [Shared element and navigation transitions](#shared-element-and-navigation-transitions)
+- [Symbol effects and content transitions](#symbol-effects-and-content-transitions)
 - [Reordering](#reordering)
-- [@Animatable Macro](#animatable-macro)
+- [@Animatable macro](#animatable-macro)
 - [Performance](#performance)
 - [Reduce Motion](#reduce-motion)
 
@@ -50,7 +50,7 @@ withAnimation(Motion.Spring.standard) {
 }
 ```
 
-## Which Token Where
+## Which token where
 
 | Situation | Token |
 | --- | --- |
@@ -61,7 +61,7 @@ withAnimation(Motion.Spring.standard) {
 | Loading and ambient loops | `Motion.Ease.ambient` |
 | System-triggered appear and disappear | `Motion.Ease.enter`, `Motion.Ease.exit` |
 
-## Implicit vs Explicit Animations
+## Implicit vs explicit animations
 
 ```swift
 // Implicit: attached to a view, runs when the watched value changes.
@@ -81,7 +81,7 @@ Button("Expand") {
 
 Always pass `value:` to `.animation`. The form without it animates every change to the view, including ones you didn't intend, and is deprecated.
 
-## Gestures and Velocity
+## Gestures and velocity
 
 Springs carry velocity across interruption. Retarget a property that's mid-spring and it continues from its current speed. Gesture callbacks also track velocity automatically, so a spring started in `onEnded` begins at the speed the finger was moving.
 
@@ -105,7 +105,7 @@ card
 
 `DragGesture.Value.velocity` is there when the release behavior itself depends on speed, like dismissing on a fast flick.
 
-## Keyframe Animations
+## Keyframe animations
 
 For multi-step choreography a single spring can't describe. Each track animates one property on its own timeline. The segment durations are the choreography and stay literal.
 
@@ -159,7 +159,7 @@ Image(systemName: "checkmark.circle.fill")
     }
 ```
 
-## Shared Element and Navigation Transitions
+## Shared element and navigation transitions
 
 `matchedGeometryEffect` morphs between two views in the same hierarchy that share an ID. Only one of them can be in the hierarchy at a time. Rendering both breaks the animation.
 
@@ -202,7 +202,7 @@ For a sheet that should appear in place instead of sliding up, use the cross-fad
 }
 ```
 
-## Symbol Effects and Content Transitions
+## Symbol effects and content transitions
 
 SF Symbols animate through `symbolEffect`. Don't hand-build scale and rotation for what a symbol effect already does.
 
@@ -253,7 +253,7 @@ VStack {
 
 Containers holding several collections use `reorderable(collectionID:)` and `reorderContainer(for:in:isEnabled:move:)`.
 
-## @Animatable Macro
+## @Animatable macro
 
 Synthesizes `animatableData` from a type's stored properties, replacing hand-written `AnimatablePair` nesting:
 

@@ -1,11 +1,11 @@
-# Code Tells
+# Code tells
 
 Generated code has a voice too, and it shows up in review before anyone runs the program. `AGENTS.md` already says comments are for complex code only. These are the specific forms that break that rule loudest.
 
 ## Contents
 
 - [Comments](#comments)
-- [Logs, Messages, and Names](#logs-messages-and-names)
+- [Logs, messages, and names](#logs-messages-and-names)
 - [Structure](#structure)
 
 ## Comments
@@ -23,7 +23,7 @@ Generated code has a voice too, and it shows up in review before anyone runs the
 
 A good comment explains why: a constraint, an invariant, a workaround with its issue link, a buffer-size assumption. Those stay. Everything above is what, or nothing.
 
-## Logs, Messages, and Names
+## Logs, messages, and names
 
 | Tell | Instead |
 | --- | --- |

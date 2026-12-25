@@ -4,19 +4,19 @@ Next.js ships version-matched docs inside the package (`node_modules/next/dist/d
 
 ## Contents
 
-- [Components and Routing](#components-and-routing)
+- [Components and routing](#components-and-routing)
 - [Cache Components](#cache-components)
-- [Projects Without Cache Components](#projects-without-cache-components)
+- [Projects without Cache Components](#projects-without-cache-components)
 - [proxy.ts](#proxyts)
-- [Async Request APIs](#async-request-apis)
+- [Async request APIs](#async-request-apis)
 - [Server Functions](#server-functions)
 - [Revalidation](#revalidation)
 - [Navigation and Prefetching](#navigation-and-prefetching)
-- [React Features](#react-features)
-- [Images and Fonts](#images-and-fonts)
+- [React features](#react-features)
+- [Images and fonts](#images-and-fonts)
 - [Tooling](#tooling)
 
-## Components and Routing
+## Components and routing
 
 - Server Components are the default and ship no JavaScript. Add `"use client"` only for state, effects, event handlers or browser APIs, and keep those components at the leaves. A Client Component can't import a Server Component. It can receive one as `children`.
 - `proxy.ts` sits at the project root (or in `src/`), beside `app/`.
@@ -93,7 +93,7 @@ The rules that follow from it:
 
 Never put per-user, RLS-protected data in a shared `"use cache"` scope. See `supabase-integration.md`.
 
-## Projects Without Cache Components
+## Projects without Cache Components
 
 An existing project may not have the flag on. There, `fetch()` is uncached unless asked (`cache: "force-cache"` or `next: { revalidate: 60 }`), and route segment config (`export const dynamic`, `revalidate`, `fetchCache`) controls rendering. Turning Cache Components on replaces those configs with `"use cache"` and `cacheLife`, and raises an error for every uncached read outside `<Suspense>`. That's a migration, with its own guide in the bundled docs. Don't turn it on as a side effect of another task.
 
@@ -120,7 +120,7 @@ Without a `matcher` it runs on every request, static assets included. Matcher va
 
 Proxy is for redirects, rewrites, headers and refreshing the Supabase session cookie. It's not the authorization layer. Server Functions are POST requests to the route that uses them, so a matcher that skips a path skips its Server Functions too. A refactor can silently remove coverage. Check auth again where data is read or written.
 
-## Async Request APIs
+## Async request APIs
 
 `cookies()`, `headers()`, `draftMode()`, `params` and `searchParams` are promises. There's no synchronous access.
 
@@ -208,7 +208,7 @@ With Partial Prefetching the router prefetches each route's shell (static conten
 - Give every dynamic region a real loading state through `<Suspense>`. The Instant Insights panel in the dev overlay lists navigations that would block.
 - When `<Link prefetch>` would pull heavy data for links nobody opens, defer that part. `await navigation()` from `next/cache` inside the component keeps its content out of prefetches until the user navigates.
 
-## React Features
+## React features
 
 - **`<ViewTransition>`** from `react` animates enter, exit, update and shared-element changes inside a transition, a `<Suspense>` reveal or a navigation. No Next.js flag. Motion values and CSS come from `motion-design`.
 - **`use(browser())`** from `react-dom` suspends on the server and resolves on the client. It replaces `typeof window` checks and "mounted" state.
@@ -216,7 +216,7 @@ With Partial Prefetching the router prefetches each route's shell (static conten
 - **`<Activity mode="hidden">`** keeps state for UI that's temporarily hidden, like tabs.
 - **React Compiler**: `reactCompiler: true` plus the `babel-plugin-react-compiler` dev dependency. Off by default. With it on, don't hand-write `useMemo`/`useCallback` for render performance.
 
-## Images and Fonts
+## Images and fonts
 
 ```tsx
 import Image from "next/image";

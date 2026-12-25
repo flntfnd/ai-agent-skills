@@ -157,7 +157,7 @@ One exception: skills only discover each other by what's already in context. Whe
 - Suggest /compact at logical task boundaries: after research is done and before implementation starts, after a milestone completes, after a debugging session ends. Never mid-implementation -- compacting while code is half-written loses variable names, file paths, and partial state that can't be easily reconstructed.
 - MCP servers consume context. Each MCP tool description burns tokens from the context window. Keep active MCPs under 10 per session. If context feels compressed, check which MCPs are loaded and disable unused ones via disabledMcpServers in the project settings.
 
-# Skill Index
+# Skill index
 
 If your agent finds skills by their descriptions, skip this. If it doesn't, this is the routing table. Read the file before you work on what it covers. Paths are relative to the skills directory (`skills/portable/` in the source repo). If you can't follow pointers between skills, use `skills/bundled/` instead: every file there stands alone.
 
@@ -169,6 +169,7 @@ If your agent finds skills by their descriptions, skip this. If it doesn't, this
 | `backend-conventions` | Railway backend conventions for standalone compute outside the Next.js request cycle -- API servers, background workers, cron jobs, queue consumers. | `backend-conventions/SKILL.md` |
 | `code-audit` | Report-only audit against the house rules in AGENTS.md: code quality, UI and design-system coherence, a heuristic UX critique, real-time audio thread safety, auth/API/data-layer security (Supabase keys, RLS, JWT verification, PII in logs, retired config), Figma handoff readiness, and the Rust toolchain gates, plus an originality check of work built from a reference and the verification loop for calling work done (acceptance gates, an independent fresh-context judge, anchored scoring, screenshot evidence). | `code-audit/SKILL.md` |
 | `color-system` | Curated historical color palette drawn from Swiss International Style poster design (Muller-Brockmann, Hofmann, Ballmer, 1950s-1970s) and the Bauhaus primary triad (Itten), plus a mid-century modernist palette and warm/cool neutral ramps for interfaces. | `color-system/SKILL.md` |
+| `copywriting` | How to write text a person reads so it sounds like a person wrote it: interface copy (buttons, labels, errors, empty states, confirmations, notifications, onboarding, permission prompts), documentation, READMEs, skill files, release notes, commit bodies, and marketing pages. | `copywriting/SKILL.md` |
 | `design-exploration` | Process for letting the agent originate a visual direction instead of implementing a given one. | `design-exploration/SKILL.md` |
 | `figma-design-system` | Process for building Figma design systems (iOS/iPadOS/macOS, Android, Web) on the official Figma MCP server, and the single definition of design token naming for the whole skill library. | `figma-design-system/SKILL.md` |
 | `motion-design` | Cross-platform animation reference for web, SwiftUI, and Jetpack Compose, and the canonical definition of the motion tokens (spring, duration, easing). | `motion-design/SKILL.md` |

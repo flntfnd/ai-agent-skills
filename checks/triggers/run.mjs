@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(HERE, '..', '..');
 const SKILLS = [
-  'android-platform', 'anti-slop', 'apple-platform', 'backend-conventions', 'code-audit', 'color-system',
+  'android-platform', 'anti-slop', 'apple-platform', 'backend-conventions', 'code-audit', 'color-system', 'copywriting',
   'design-exploration', 'figma-design-system', 'motion-design', 'rust-conventions', 'visual-styles', 'web-platform',
 ];
 const DEFAULT_SAMPLE = 12;
