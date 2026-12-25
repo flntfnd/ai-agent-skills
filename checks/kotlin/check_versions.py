@@ -33,6 +33,11 @@ for line in section.split('\n'):
     if line.startswith('|') and len(cells) == 2:
         rows[cells[0]] = cells[1]
 
+# The snapshot names the release line (major.minor, or the exact prerelease); the catalog
+# pins the exact version. A patch bump passes, a minor or major bump fails until the docs follow.
+def line(v):
+    return v if '-' in v else '.'.join(v.split('.')[:2])
+
 catalog = dict(re.findall(r'^(\w+) = "([^"]+)"', open(CATALOG, encoding='utf-8').read(), flags=re.M))
 
 errors = []
@@ -43,8 +48,8 @@ for key, (label, pattern) in RULES.items():
     m = re.search(pattern, rows[label])
     if not m:
         errors.append(f'no version found in the "{label}" row for {key}')
-    elif catalog.get(key) != m.group(1):
+    elif line(catalog.get(key, '')) != line(m.group(1)):
         errors.append(f'{key}: catalog has {catalog.get(key)}, Version Snapshot has {m.group(1)}')
 if errors:
-    sys.exit('Versions out of step. Fix libs.versions.toml or the Version Snapshot:\n  ' + '\n  '.join(errors))
+    sys.exit('Versions out of step. A new minor or major: read its release notes, then update the Version Snapshot:\n  ' + '\n  '.join(errors))
 print('versions match the Version Snapshot')

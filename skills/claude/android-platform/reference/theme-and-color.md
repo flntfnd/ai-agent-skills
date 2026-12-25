@@ -31,15 +31,17 @@ dependencies {
 }
 ```
 
-M3E needs `material3` 1.5.0, and the BOM doesn't map to it yet. An explicit version overrides the BOM for that artifact only.
+The BOM in the Version Snapshot maps `material3` to 1.5.0, which has M3E. Don't pin `material3` separately. An explicit version overrides the BOM for that artifact only, and the two drift.
+
+Compose 1.13, in that BOM, requires compiling against API 37.1 or later. AGP 9 sets the minor level in the `compileSdk` block:
 
 ```kotlin
-// Only while the BOM still maps material3 to 1.4.x
-implementation("androidx.compose.material3:material3:<1.5.0 version from Version Snapshot>")
-implementation("androidx.compose.material3:material3-adaptive-navigation-suite:<same version>")
+android {
+    compileSdk {
+        version = release(37) { minorApiLevel = 2 }
+    }
+}
 ```
-
-Shipping a release candidate is a decision, not a default. If the project has to stay on stable artifacts, there's no M3E, and the app builds on baseline M3 until 1.5.0 is stable. Raise it before starting.
 
 ## Theme Setup
 

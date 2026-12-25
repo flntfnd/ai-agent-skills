@@ -277,6 +277,7 @@ tokio.workspace = true
 ```
 
 - `[lints] workspace = true` is per member and easy to forget. A member without it gets no workspace lints at all.
+- A member declares a workspace crate as `serde = { workspace = true }`, never with its own version. Since Rust 1.101 Cargo's `unused_dependencies` lint warns on a dependency nothing uses and on a `[workspace.dependencies]` entry no member inherits, and `build.warnings = "deny"` turns that into a failure.
 - Features in `[workspace.dependencies]` are a floor every member inherits. A member can add to them (`tokio = { workspace = true, features = ["test-util"] }`).
 - `cargo publish --workspace` publishes interdependent members in order. It isn't atomic. A failure halfway leaves some crates published.
 

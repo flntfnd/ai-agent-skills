@@ -19,20 +19,20 @@ Design values follow m3.material.io. API names follow AndroidX. Load only the re
 
 ## Version Snapshot
 
-As of 2026-11-10. This is the only place the skill pins versions. Before pinning anything, check the [BOM mapping](https://developer.android.com/develop/ui/compose/bom/bom-mapping) and the [material3 release notes](https://developer.android.com/jetpack/androidx/releases/compose-material3). If they disagree with this table, they win.
+As of 2026-12-25. This is the only place the skill names versions, as release lines. `checks/kotlin` pins the exact patches and fails when a new minor or major lands, which is the cue to read its release notes and update this table. Before pinning anything, check the [BOM mapping](https://developer.android.com/develop/ui/compose/bom/bom-mapping) and the [material3 release notes](https://developer.android.com/jetpack/androidx/releases/compose-material3). If they disagree with this table, they win.
 
 | Thing | Current |
 | --- | --- |
-| Platform | Android 17, API 37. Google Play requires targetSdk 36+ |
-| Kotlin | 2.4.21 |
-| Compose BOM | 2026.09.00: Compose 1.12.1, `material3` 1.4.0, `material3-adaptive-navigation-suite` 1.4.0, adaptive 1.3.0 |
-| `material3` with M3E | 1.5.0-rc01, in no BOM yet, built against Compose 1.12 |
-| Navigation 3 | 1.2.1 (`navigation-compose` 2.10.2 still maintained) |
-| Other | `navigationevent` 1.2.0, `activity` 1.13.0, `window` 1.5.1, `graphics-shapes` 1.1.0 |
+| Platform | Android 17, API 37. Compile against 37.2 (Compose 1.13 needs 37.1+). Google Play requires targetSdk 36+ |
+| Kotlin | 2.5 |
+| Compose BOM | 2026.12.00: Compose 1.13.1, `material3` 1.5.0, `material3-adaptive-navigation-suite` 1.5.0, adaptive 1.3.0 |
+| `material3` with M3E | 1.5, stable, in the BOM since 2026.12.00 |
+| Navigation 3 | 1.2 (`navigation-compose` 2.10.2 still maintained) |
+| Other | `navigationevent` 1.2, `activity` 1.13, `window` 1.5, `graphics-shapes` 1.1 |
 
-**M3E needs `material3` 1.5.0. That's a release candidate, and it isn't in the stable BOM.** `material3` 1.4.0 has no M3E API at all, not even behind an opt-in. Getting M3E means pinning 1.5.0 on top of the BOM (see theme-and-color.md). That's a decision. Raise it before building anything.
+**M3E needs `material3` 1.5.0, which is stable and in the BOM since 2026.12.00.** `material3` 1.4.0 has no M3E API at all, not even behind an opt-in. A project on an older BOM gets M3E by moving to 2026.12.00 or later (see theme-and-color.md), not by pinning `material3` alone.
 
-- **In 1.4.0 (plain BOM):** baseline M3 components, `ShortNavigationBar`, `WideNavigationRail`, `NavigationSuiteScaffold`, surface container and fixed color roles, `ripple()`.
+- **In 1.4.0 (older BOMs):** baseline M3 components, `ShortNavigationBar`, `WideNavigationRail`, `NavigationSuiteScaffold`, surface container and fixed color roles, `ripple()`.
 - **1.5.0, stable:** `MaterialExpressiveTheme`, `expressiveLightColorScheme()`, `MotionScheme` / `MaterialTheme.motionScheme`, emphasized type styles (`titleLargeEmphasized`...), `Typography(fontFamily)`, shape tokens `largeIncreased` / `extraLargeIncreased` / `extraExtraLarge`, `ButtonShapes` and the `shapes` parameter on buttons, `ToggleButton`, `ButtonGroup`, `SplitButtonLayout`, `HorizontalFloatingToolbar` / `VerticalFloatingToolbar`, `FloatingActionButtonMenu`, `Modifier.animateFloatingActionButton`, `LinearWavyProgressIndicator` / `CircularWavyProgressIndicator`, `MediumFlexibleTopAppBar` / `LargeFlexibleTopAppBar`.
 - **1.5.0, `@OptIn(ExperimentalMaterial3ExpressiveApi::class)`:** `LoadingIndicator`, `ContainedLoadingIndicator`, `MaterialShapes`, `RoundedPolygon.toShape()`.
 - **Don't exist:** `expressiveDarkColorScheme()`, a composable named `SplitButton`, a plain `FloatingToolbar`.

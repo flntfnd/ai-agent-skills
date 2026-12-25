@@ -9,7 +9,7 @@
 - [Monorepo / multiple services in one repo](#monorepo--multiple-services-in-one-repo)
 - [If you find the old setup](#if-you-find-the-old-setup)
 
-As of 2026-11-10: the `railway` npm package is at 3.16.0. Supported Node LTS lines are 26, 24, and 22, with 22 the next to go.
+As of 2026-12-25: the `railway` npm package is at 3.26. Supported Node LTS lines are 26, 24, and 22, with 22 the next to go.
 
 ## Infrastructure as Code
 

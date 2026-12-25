@@ -10,7 +10,7 @@
 
 This file owns three topics: the secret key, migrating a project off the old API keys, and verifying Supabase JWTs on a backend. `web-platform` covers the publishable-key and SSR side and points here for these.
 
-As of 2026-11-10: `@supabase/supabase-js` 2.119 (requires Node 22 or later; a v3 is in prerelease, don't build against it), `jose` 6.2, `pg` 8.23.
+As of 2026-12-25: `@supabase/supabase-js` 2.121 (requires Node 22 or later; a v3 is in prerelease, don't build against it), `jose` 6.3, `pg` 8.23.
 
 ## Why the RLS bypass is safe here
 

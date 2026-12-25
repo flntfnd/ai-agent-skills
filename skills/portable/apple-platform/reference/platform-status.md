@@ -2,7 +2,7 @@
 
 Version numbers, release dates, and beta state live here and nowhere else in this skill. When a point release or a major version lands, update this file first.
 
-**As of November 10, 2026.**
+**As of December 25, 2026.**
 
 ## Contents
 
@@ -18,10 +18,10 @@ Version numbers, release dates, and beta state live here and nowhere else in thi
 
 | | Stable | In beta |
 | --- | --- | --- |
-| iOS / iPadOS | 27.2.1 (November 9, 2026). 27.0 shipped September 14, 2026. | 27.3 beta (November 3, 2026) |
-| macOS | macOS 27 Golden Gate, 27.2.1 (November 9, 2026) | 27.3 beta |
-| Xcode | 27.2 (October 29, 2026). Xcode 27 shipped September 14, 2026. Requires macOS Tahoe 26.6 or later. | 27.3 beta |
-| Swift | 6.4 (6.4.2 in Xcode 27.2) | |
+| iOS / iPadOS | 27.3.1 (December 21, 2026). 27.3 shipped December 14, 2026; 27.0 shipped September 14, 2026. | 27.4 beta 1 (December 15, 2026) |
+| macOS | macOS 27 Golden Gate, 27.3.1 (December 21, 2026) | 27.4 beta 1 |
+| Xcode | 27.3 (December 14, 2026). Xcode 27 shipped September 14, 2026. Requires macOS Tahoe 26.6 or later. | No 27.4 beta yet |
+| Swift | 6.4 (6.4.4 in Xcode 27.3) | |
 
 Xcode 27.1 carries the iOS 27.1 SDK, which is where the fold-aware layout APIs start.
 
@@ -121,8 +121,10 @@ Open these to update this file.
 - Release index: https://developer.apple.com/news/releases/
 - Xcode 27 release notes: https://developer.apple.com/documentation/xcode-release-notes/xcode-27-release-notes
 - Xcode 27.2 release notes: https://developer.apple.com/documentation/xcode-release-notes/xcode-27_2-release-notes
+- Xcode 27.3 release notes: https://developer.apple.com/documentation/xcode-release-notes/xcode-27_3-release-notes
 - iOS and iPadOS 27 release notes: https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27-release-notes
 - iOS and iPadOS 27.2 release notes: https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27_2-release-notes
+- iOS and iPadOS 27.3 release notes: https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27_3-release-notes
 - macOS 27 Golden Gate release notes: https://developer.apple.com/documentation/macos-release-notes/macos-27-release-notes
 - SwiftUI updates: https://developer.apple.com/documentation/updates/swiftui
 - WWDC26 session 269, What's new in SwiftUI: https://developer.apple.com/videos/play/wwdc2026/269

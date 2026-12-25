@@ -2,20 +2,21 @@
 # check_versions.py fails the run if the two drift apart. Bump both together.
 [versions]
 compileSdk = "37"
-kotlin = "2.4.21"
-composeBom = "2026.09.00"
-material3 = "1.5.0-rc01"
-navigation3 = "1.2.1"
+kotlin = "2.5.0"
+composeBom = "2026.12.00"
+material3 = "1.5.0"
+navigation3 = "1.2.2"
 navigationevent = "1.2.0"
-activity = "1.13.0"
+activity = "1.13.1"
 window = "1.5.1"
 graphicsShapes = "1.1.0"
 
 # Build tooling and helpers the snapshot doesn't name.
-agp = "9.5.1"
+agp = "9.5.3"
+compileSdkMinor = "2"   # Compose 1.13 requires compiling against 37.1 or later
 minSdk = "26"
-serialization = "1.12.0"
-lifecycleNavigation3 = "2.11.0"
+serialization = "1.13.0"
+lifecycleNavigation3 = "2.11.1"
 
 [libraries]
 compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }

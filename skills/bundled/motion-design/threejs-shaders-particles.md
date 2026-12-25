@@ -78,7 +78,7 @@ GLSL for scroll-driven image reveals, the post-processing pipeline, style-specif
 
 ### Status
 
-As of November 2026 (three.js r187):
+As of December 2026 (three.js r188):
 
 Every GLSL example here targets `WebGLRenderer`, `ShaderMaterial`, and `EffectComposer`. None of it runs on `WebGPURenderer`. Its equivalents are TSL node materials and `RenderPipeline` ([below](#post-processing-on-webgpurenderer)). Addon signatures change between releases: `FilmPass` lost its scanline parameters, `FXAAPass` is new. When a constructor doesn't behave as shown, read the addon's source for the pinned version.
 

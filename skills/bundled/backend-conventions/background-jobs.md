@@ -99,7 +99,7 @@ Set the window with `drainingSeconds` in the deploy config. Detail in [reference
 - [Retry and backoff](#retry-and-backoff)
 - [Idempotency](#idempotency)
 
-As of 2026-11-10: bullmq 6.7, ioredis 6.0, pg 8.23, pg-boss 12, graphile-worker 0.18.
+As of 2026-12-25: bullmq 6.9, ioredis 6.2, pg 8.23, pg-boss 12, graphile-worker 0.18.
 
 ### Cron vs worker vs queue
 

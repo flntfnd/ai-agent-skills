@@ -184,18 +184,21 @@ async function run(skillsRoot, repoRoot, outDir) {
     // Pinned versions are the ones the Status blocks name.
     const motionDir = join(skillsRoot, "motion-design", "reference");
     const statusPins = [
-        ["gsap.md", /`gsap` (\d+\.\d+\.\d+)/, "gsap"],
-        ["gsap.md", /`@gsap\/react` (\d+\.\d+\.\d+)/, "@gsap/react"],
-        ["gsap.md", /`lenis` (?:is )?(\d+\.\d+\.\d+)/, "lenis"],
-        ["threejs-core.md", /`three` (\d+\.\d+\.\d+)/, "three"]
+        ["gsap.md", /`gsap` (\d+\.\d+(?:\.\d+)?)/, "gsap"],
+        ["gsap.md", /`@gsap\/react` (\d+\.\d+(?:\.\d+)?)/, "@gsap/react"],
+        ["gsap.md", /`lenis` (?:is )?(\d+\.\d+(?:\.\d+)?)/, "lenis"],
+        ["threejs-core.md", /`three` (\d+\.\d+(?:\.\d+)?)/, "three"]
     ];
+    // Docs name the release line (major.minor); package.json pins the exact version, so a
+    // patch bump needs no doc edit and a minor or major bump fails here until the docs follow.
+    const line = (v) => (v.includes("-") ? v : v.split(".").slice(0, 2).join("."));
     for (const [file, pattern, name] of statusPins) {
         const path = join(motionDir, file);
         if (!existsSync(path)) continue;
         const match = pattern.exec(readFileSync(path, "utf8"));
         count("version pins");
         if (!match) fail(`${rel(path)}: Status block no longer names a version for ${name}`);
-        else if (match[1] !== pins.dependencies[name]) fail(`${rel(path)} says ${name} ${match[1]}, package.json pins ${pins.dependencies[name]}`);
+        else if (line(match[1]) !== line(pins.dependencies[name])) fail(`${rel(path)} says ${name} ${match[1]}, package.json pins ${pins.dependencies[name]}. A new minor or major: read its release notes, then update the docs`);
     }
 
     // 3. Motion tokens: the definitions, then every CSS sample that uses them.

@@ -254,6 +254,12 @@ pub fn layer() -> axum::Router {{
         return member.replace('"my-db"', f'"{name}"').split('[dependencies]')[0] + '[dependencies]\n'
 
     deps = pick(webcfg, '[dependencies]', 'default dependency block').replace('[dependencies]\n', '')
+    # Members inherit what the workspace declares, as the skill says. Cargo warns on an
+    # unused [workspace.dependencies] entry (unused_dependencies, on by default since 1.101).
+    ws_deps = pick(cfg, '[workspace.dependencies]', 'workspace dependency table')
+    for dep in re.findall(r'^([a-z][a-z0-9_-]*) = \{ version = ', ws_deps, re.M):
+        deps = re.sub(rf'^{dep} = \{{ version = "[^"]*"', f'{dep} = {{ workspace = true', deps, flags=re.M)
+        deps = re.sub(rf'^{dep} = "[^"]*"$', f'{dep}.workspace = true', deps, flags=re.M)
     jwt_dep = pick(webcfg, 'jsonwebtoken = {', 'jsonwebtoken dependency')
     write('crates/samples/Cargo.toml', manifest('samples') + deps + jwt_dep + '''reqwest = { version = "0.13", default-features = false, features = ["rustls", "http2", "json"] }
 scopeguard = "1"
@@ -269,7 +275,7 @@ opentelemetry-otlp = "0.33"
 tracing-opentelemetry = "0.34"
 ''')
 
-    write('crates/my-api/Cargo.toml', manifest('my-api') + deps)
+    api_deps = deps  # trimmed to the crates main.rs names once it's written
     write('crates/my-api/src/main.rs', f'''{CONCESSIONS['dead_code']['change']}
 {server}
 #[derive(serde::Serialize)]
@@ -294,14 +300,21 @@ mod tracing_init {{
 use tracing_init::init_tracing;
 ''')
 
+    # Cargo's unused_dependencies lint (default since 1.101) fails a dependency the crate never names.
+    api_src = open(f'{WS}/crates/my-api/src/main.rs').read()
+    api_deps = ''.join(l for l in api_deps.splitlines(True)
+                       if not re.match(r'^[a-z]', l)
+                       or re.split(r'[ .=]', l, maxsplit=1)[0].replace('-', '_') in api_src)
+    write('crates/my-api/Cargo.toml', manifest('my-api') + api_deps)
+
     write('crates/my-core/Cargo.toml', manifest('my-core'))
     write('crates/my-core/src/lib.rs', scaffold('my_core.rs'))
     write('crates/my-db/Cargo.toml', member + '''sqlx = { workspace = true, features = ["uuid", "macros", "migrate"] }
 uuid = { version = "1", features = ["v4"] }
-anyhow = "1"
 
 [dev-dependencies]
 tokio = { workspace = true, features = ["test-util"] }
+anyhow = "1"
 ''')
     write('crates/my-db/src/lib.rs', scaffold('my_db.rs'))
     write('crates/my-db/migrations/20260416120000_initial.sql', open(f'{HERE}/schema.sql').read())

@@ -69,7 +69,7 @@ SPEC={
  'android_platform__typography_shape_motion__1':{'mode':'top'},
  'android_platform__typography_shape_motion__2':{},
  'android_platform__typography_shape_motion__3':{'params':f'onSave: {F0}'},
- 'android_platform__typography_shape_motion__4':{'mode':'top','imports':['androidx.graphics.shapes.*']},
+ 'android_platform__typography_shape_motion__4':{'mode':'top','imports':['androidx.graphics.shapes.CornerRounding','androidx.graphics.shapes.Morph','androidx.graphics.shapes.RoundedPolygon','androidx.graphics.shapes.circle','androidx.graphics.shapes.star','androidx.graphics.shapes.toPath']},
  'android_platform__typography_shape_motion__5':{'params':'expanded: Boolean','tokens':['tokens.spacing']},
  # ---- motion-design
  'motion_design__cross_platform_tokens__0':{'mode':'top'},

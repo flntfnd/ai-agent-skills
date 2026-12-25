@@ -18,7 +18,7 @@ Every ```` ```kotlin ```` fence under `skills/claude` gets compiled. For real, a
 ```sh
 brew install --cask android-commandlinetools
 sdkmanager --licenses
-sdkmanager "platforms;android-37.0"
+sdkmanager "platforms;android-37.2"
 ```
 
 - Python 3. No packages.

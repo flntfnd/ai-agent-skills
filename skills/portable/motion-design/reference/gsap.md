@@ -4,12 +4,12 @@ GSAP is my standard for complex timelines, pinned and scrubbed scroll experience
 
 ## Status
 
-As of November 2026:
+As of December 2026:
 
-- `gsap` 3.15.1 is `latest`. Everything here targets v3. A 4.0 beta exists on the `beta` dist-tag only. Not for production.
+- `gsap` 3.15 is `latest`. Everything here targets v3. A 4.0 beta exists on the `beta` dist-tag only. Not for production.
 - Every plugin (ScrollTrigger, SplitText, Flip, MorphSVG, ScrollSmoother, and the rest) ships in the public `gsap` package since 3.13. No license key, Club membership, or private registry. Delete any old `.npmrc` token or `gsap-trial` dependency.
 - Free for commercial use. One restriction: GSAP can't be used inside a no-code visual animation builder that competes with Webflow, which owns it.
-- `@gsap/react` 2.1.2 provides `useGSAP()`. `lenis` is 1.3.27. The `@studio-freight/*` packages are deprecated.
+- `@gsap/react` 2.1 provides `useGSAP()`. `lenis` is 1.3. The `@studio-freight/*` packages are deprecated.
 
 ## Contents
 

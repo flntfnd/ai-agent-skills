@@ -123,7 +123,7 @@ Button(
 
 `IconButton` and `FilledIconButton` take `IconButtonDefaults.shapes()`. `ToggleButton` takes `ToggleButtonShapes`, which adds a checked shape.
 
-**Custom morphs** use `Morph` from `androidx.graphics:graphics-shapes`. Build the polygons at the drawn size inside `drawWithCache` and drive progress from a spatial spec.
+**Custom morphs** use `Morph` from `androidx.graphics:graphics-shapes`. Build the polygons at the drawn size inside `drawWithCache` and drive progress from a spatial spec. Import its names one by one, `toPath` included: Compose foundation 1.13 adds `PolygonShape` with a `CornerRounding` of its own in `androidx.compose.foundation.shape`, and material3 has an experimental `toPath`, so star imports resolve to the wrong ones.
 
 ```kotlin
 @Composable

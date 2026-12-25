@@ -119,7 +119,7 @@ As of 2026-12-25. This is the only place in the skill with exact versions. It's 
 
 | Item | Current | Notes |
 | --- | --- | --- |
-| Rust stable | 1.99.1 | Don't pin 1.98.0 or 1.99.0. Both had point releases for miscompilations. |
+| Rust stable | 1.101.0 | Never pin 1.98.0 or 1.99.0: both had point releases for miscompilations. |
 | Not stable | | Return type notation, `async fn` in `dyn Trait`, `gen` blocks, `try` blocks. |
 | Edition | 2024 | The latest. Needs 1.85 or later. |
 | `tokio` | 1.55.0 | MSRV 1.85. LTS lines: 1.51.x (to March 2027), 1.53.x (to September 2027). Skip 1.54.0. |
@@ -129,19 +129,19 @@ As of 2026-12-25. This is the only place in the skill with exact versions. It's 
 | `sqlx` | 0.9.1 | MSRV 1.94. |
 | `reqwest` | 0.13.5 | |
 | `rustls` | 0.23.49 | The lockfile has to be at or past 0.23.46. Several advisories were fixed in autumn 2026. |
-| `serde` / `serde_json` | 1.0.230 / 1.0.157 | serde_json has to be at or past 1.0.157: RUSTSEC-2026-0649 (`RawValue` deserialized from a `Map` skipped JSON validation) and RUSTSEC-2026-0659 (non-UTF-8 error message from a `bool` map key). |
+| `serde` / `serde_json` | 1.0.230 / 1.0.157 | serde_json has to be at or past 1.0.157: RUSTSEC-2026-0650 (parsing a `Value` from untrusted input can overflow the stack), RUSTSEC-2026-0649 (`RawValue` deserialized from a `Map` skipped JSON validation), and RUSTSEC-2026-0659 (non-UTF-8 error message from a `bool` map key). |
 | `thiserror` / `anyhow` | 2.0.24 / 1.0.105 | |
 | `tracing` / `tracing-subscriber` | 0.1.45 / 0.3.24 | |
 | `opentelemetry`, `opentelemetry_sdk`, `opentelemetry-otlp` | 0.33.1 | Released in lockstep. Keep on one minor. |
 | `tracing-opentelemetry` | 0.34.0 | Pairs with opentelemetry 0.33. |
 | `jsonwebtoken` | 12.0.0 | MSRV 1.88. Use 12: it fixes type confusion in `sub`, `iss`, and `aud` and rejects unknown critical header extensions, with no RustSec entry for 11. Key constructors return `Result` (empty HMAC keys are refused). |
 | `jiff` / `jiff-sqlx` | 0.2.46 / 0.2.2 | jiff-sqlx targets sqlx 0.9. |
-| `clap` / `uuid` / `rand` | 4.6.7 / 1.30.0 / 0.10.3 | |
+| `clap` / `uuid` / `rand` | 4.6.10 / 1.30.0 / 0.10.5 | |
 | `parking_lot` | 0.13.0 | MSRV 1.95. |
-| `rtrb` / `ringbuf` / `cpal` | 0.4.1 / 0.6.0 / 0.18.2 | |
+| `rtrb` / `ringbuf` / `cpal` | 0.4.1 / 0.6.1 / 0.18.2 | |
 | `url` | 2.5.9 | At or past 2.5.9: RUSTSEC-2026-0592 (stack overflow in `Url::origin()` on nested `blob:` URLs). Usually transitive, through `reqwest`. |
-| `cargo-nextest` / `cargo-audit` / `cargo-deny` | 0.9.154 / 0.23.0 / 0.20.2 | |
-| `wasm-bindgen` / `wasm-pack` | 0.2.130 / 0.15.1 | |
+| `cargo-nextest` / `cargo-audit` / `cargo-deny` | 0.9.154 / 0.23.0 / 0.22.3 | |
+| `wasm-bindgen` / `wasm-pack` | 0.2.131 / 0.15.2 | |
 
 ### Core stack
 

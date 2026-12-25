@@ -38,4 +38,5 @@ if [[ "$mode" == "--self-test" ]]; then
     exit 0
 fi
 
+node versions.mjs
 check

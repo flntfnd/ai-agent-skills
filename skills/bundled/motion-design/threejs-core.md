@@ -78,11 +78,11 @@ For visuals that need the GPU: 3D product showcases, scroll-driven camera journe
 
 ### Status
 
-As of November 2026, three.js is r187 (`three` 0.187.0):
+As of December 2026, three.js is r188 (`three` 0.188):
 
 - `WebGLRenderer` is maintained, and the three.js manual calls it "the recommended choice for pure WebGL 2 applications". No larger new features are planned for it.
 - `WebGPURenderer` is where new work lands, and the manual still calls it "in an experimental state". It falls back to WebGL 2 when WebGPU is unavailable.
-- Deprecated: `THREE.Clock` (r183, use `Timer`), `RGBELoader` (r180, use `HDRLoader`), the `PostProcessing` class (r183, renamed `RenderPipeline`).
+- Deprecated: `THREE.Clock` (r183, use `Timer`), `RGBELoader` (r180, use `HDRLoader`), the `PostProcessing` class (r183, renamed `RenderPipeline`), `LightProbe` (r188, no longer lights anything: use `Scene.environment` or `LightProbeGrid`). r188 also lets `AmbientLight` and `HemisphereLight` add specular to standard and physical materials, so a fill light used alongside an environment map needs its intensity lowered.
 
 Three.js ships every one to two months and deprecates on a short cycle. Read the [migration guide](https://github.com/mrdoob/three.js/wiki/Migration-Guide) for every release between the pinned version and the one you're moving to.
 
