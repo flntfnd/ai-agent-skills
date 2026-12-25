@@ -115,12 +115,12 @@ Identifiable at a glance by: one committed period reference plus at least one ov
 **Structural requirements:**
 - Commit to one era per product. Mixing them reads as costume.
   - **Terminal**: near-black background, one phosphor color (green or amber), monospace everywhere, scanlines at 5-8%, prompt (`>`) and block cursor. Scanlines are mandatory.
-  - **Desktop chrome** (Windows 3.1 / 95 era): grey surfaces, two-tone bevels (light top-left, dark bottom-right), solid blue title bars, pixel-style UI type. The bevel is mandatory; scanlines optional.
+  - **Desktop chrome** (Windows 3.1 / 95 era): gray surfaces, two-tone bevels (light top-left, dark bottom-right), solid blue title bars, pixel-style UI type. The bevel is mandatory; scanlines optional.
   - **Early web**: default-looking serif body, link blue and visited purple, visible table borders, tiled backgrounds. Monospace only for code-like content.
 - Structural element, at least one: bevelled chrome, blinking block cursor, terminal prompt, dithered imagery, a text boot sequence.
 - Geometry: square corners, whole-pixel borders, no soft shadows, no gradient smoother than a dither.
 
-**Wrong if:** the era is ambiguous or mixed, the terminal era lacks scanlines or uses proportional type, the chrome era lacks bevels, the palette is contemporary tech (dark grey, blue accent), shadows are soft, or corners are rounded like modern UI.
+**Wrong if:** the era is ambiguous or mixed, the terminal era lacks scanlines or uses proportional type, the chrome era lacks bevels, the palette is contemporary tech (dark gray, blue accent), shadows are soft, or corners are rounded like modern UI.
 
 ### Token modifications
 

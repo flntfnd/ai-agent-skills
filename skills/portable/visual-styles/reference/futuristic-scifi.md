@@ -4,21 +4,21 @@ Dark surfaces, neon accents that glow, grids as foreground elements, data-visual
 
 **When to use**: Developer tools, security and monitoring dashboards, high-end fintech, assistant and agent products, gaming-adjacent apps; anywhere technical sophistication is on-brand.
 
-**Not to be confused with**: Retro Computing (nostalgic, lo-fi, scanlines, one phosphor color; this is crisp, forward-looking, multi-accent), Glassmorphism (blurred translucent panels; here panels are opaque with luminous edges), a generic dark theme (neutral grey, no glow, no grid, no mono data).
+**Not to be confused with**: Retro Computing (nostalgic, lo-fi, scanlines, one phosphor color; this is crisp, forward-looking, multi-accent), Glassmorphism (blurred translucent panels; here panels are opaque with luminous edges), a generic dark theme (neutral gray, no glow, no grid, no mono data).
 
 ## Visual signature
 
 Identifiable at a glance by: a near-black, slightly blue background, neon accents that emit glow, visible grid lines at low opacity, monospace data readouts, angular minimal chrome. It should feel like a command center.
 
 **Structural requirements:**
-- Background: deep near-black with a hue, not neutral dark grey.
+- Background: deep near-black with a hue, not neutral dark gray.
 - Glow: borders, active states, and key data emit light, layered as a tight bright core plus a wide faint halo.
 - Cards: 1px accent border at 15-20% opacity, fill one step lighter than the page, radius 0-4px. Hover and focus brighten the border to full accent and add glow.
 - Data: monospace with tabular figures for numbers, IDs, timestamps, status. Labels small, uppercase, tracked.
 - Grid: a line grid or dot matrix at 5-8% opacity as a background layer.
 - Accent budget: one primary neon and one secondary. Glow marks what is live or important.
 
-**Wrong if:** the background is neutral dark grey, nothing glows, type is all proportional sans with no mono data treatment, cards are standard rounded cards with no edge treatment, corners exceed 4px, or glow is so widespread it signals nothing.
+**Wrong if:** the background is neutral dark gray, nothing glows, type is all proportional sans with no mono data treatment, cards are standard rounded cards with no edge treatment, corners exceed 4px, or glow is so widespread it signals nothing.
 
 **Wrong if (default rendition):** it's the dark-tech template: purple-to-cyan gradients, a cyan or violet neon with no reason, glow on every card. The accents come from this product's palette and its data. Glow marks what is live or needs attention, so a screen at rest is mostly unlit.
 
@@ -58,7 +58,7 @@ dark-native: the app stays dark regardless of system appearance.
 - Status is never color alone: pair warning and error with a glyph or label.
 - Saturated cyan on saturated purple vibrates. Never set one as text on the other.
 - Pulses and animated grids stop under Reduce Motion.
-- If a light variant is required, design it as a separate palette (pale cool grey, accent lines without glow). Don't invert.
+- If a light variant is required, design it as a separate palette (pale cool gray, accent lines without glow). Don't invert.
 
 ## Platform implementation
 

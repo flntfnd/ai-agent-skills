@@ -32,6 +32,7 @@ Write for one reader, about one thing they need, in words they already use. Most
 11. **Say what you think, at the strength you think it.** A recommendation is a recommendation: "Use `sqlx`." Real uncertainty is stated once, next to the claim it applies to ("This may change in 28"). Don't stack qualifiers ("could potentially perhaps") and don't hedge a claim you're sure of.
 12. **Sentence case.** Headings, titles, buttons, menu items, and tabs capitalize the first word and proper nouns only. No period at the end of a heading or a button.
 13. **Write like you'd say it.** Contractions (you'll, it's, don't) unless the sentence is a warning that must not be misread, where "do not" carries more weight. Read the text aloud. If you wouldn't say it to the reader across a desk, rewrite it.
+14. **American English spelling.** Color, behavior, gray, center, organize, analyze, canceled, labeled, license (noun and verb), catalog, toward. One spelling across the whole product, so a page doesn't switch between "color" and "colour." The exceptions keep their own spelling: quotations, titles and proper names (an artist called Grey, an album called "There Goes the Neighbourhood"), code identifiers and APIs (`aria-labelledby`, tokio's `cancelled()`), and file paths.
 
 ## Voice and tone
 
@@ -67,7 +68,13 @@ Draft fast, then edit in this order. Each pass has one job.
 
 1. **Purpose.** Does every sentence help this reader do or understand the thing they came for? Delete the ones that don't, including the opening that warms up and the closing that sums up.
 2. **Cut.** Remove words that don't change the meaning: "in order to" is "to," "please note that" is nothing, "you can" in an instruction is usually nothing ("You can export the file" is "Export the file").
-3. **Plain.** Swap long words for short, passive for active, nouns-made-from-verbs back into verbs. Check for the tells in `anti-slop`'s `reference/copy.md`.
+3. **Plain.** Swap long words for short, passive for active, nouns-made-from-verbs back into verbs. Check for the tells in `anti-slop`'s `reference/copy.md`. Check spelling with:
+
+   ```bash
+   rg -n -i '\b(colou?r(s|ed|ing)?|behaviou?rs?|honou?r(ed|ing)?|favou?r|flavou?r|neighbou?r|cent(re|er)s?|licen[cs]e|catalogue|programme|grey|organis|recognis|analys(e|ed|ing)|optimis|customis|travell|cancell(ed|ing)|labell(ed|ing)|modell(ed|ing)|whilst|amongst|towards)\w*' -g '!*.png'
+   ```
+
+   It matches both spellings of some words so one search shows the mix. Fix the British ones that are prose, not the exceptions above.
 4. **Clear.** Read it as the reader, cold. Is every term defined or familiar? Is the action obvious? Would it still make sense on a phone, in a screen reader, or translated into German?
 5. **Compare against the original.** When editing someone else's text, check that the edit didn't change what it says:
    - Quotations, names, numbers, units, dates, and links are exactly as they were.

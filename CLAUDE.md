@@ -149,6 +149,7 @@ One exception: skills only discover each other by what's already in context. Whe
 - Comments are for complex code only. Don't narrate the obvious.
 - All CSS is custom. No Tailwind, no frameworks.
 - No em dashes.
+- American English spelling in all copy, docs, and comments: color, behavior, gray, canceled, organize. Quoted text, proper names, and code identifiers keep their own spelling.
 - One question at a time when something is ambiguous. Exception: design tool work (Figma) may require confirming up to three blocking questions before starting -- which platforms to target, whether an existing codebase exists, and which visual style to use. Ask all three upfront rather than discovering blockers mid-session.
 - For tasks with independent parallel workstreams, propose a multi-agent breakdown before starting rather than executing sequentially.
 - When discussing UI layouts, component structure, or visual hierarchy, illustrate it in the terminal using ASCII or Unicode drawing characters. Don't describe what something looks like when you can show it.

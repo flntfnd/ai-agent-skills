@@ -131,7 +131,7 @@ texture/blend: multiply on light surfaces, overlay or soft-light on mid and dark
 
 color/semantic/background/primary → paper (#F4EFE6)
 color/semantic/text/primary       → ink (#2B2622)
-palette pulled 10-15% toward warm grey ("printed")
+palette pulled 10-15% toward warm gray ("printed")
 radius: 2-8px     shadow: short and soft, like a sheet on a table, or none
 motion: none on the texture
 ```

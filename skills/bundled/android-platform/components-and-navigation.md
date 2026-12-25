@@ -423,7 +423,7 @@ PredictiveBackHandler(enabled = panelOpen) { progress: Flow<BackEventCompat> ->
         progress.collect { event -> panelScale = 1f - event.progress * PanelTokens.maxShrink }
         closePanel()                 // committed
     } catch (e: CancellationException) {
-        panelScale = 1f              // cancelled
+        panelScale = 1f              // canceled
         throw e
     }
 }

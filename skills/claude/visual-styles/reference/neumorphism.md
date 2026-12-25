@@ -24,7 +24,7 @@ Identifiable at a glance by: one base color on every surface -- page, cards, but
 color/semantic/background/primary = background/secondary = background/elevated → one base
   light #E4EBF5 (or a warm equivalent)     dark #1E1E2E
 color/semantic/text/primary, text/secondary → 4.5:1 on the base
-  (on the light base #2A2622 is 12.5:1 and #4A5568 is 6.3:1; mid greys near #6B7280 fail)
+  (on the light base #2A2622 is 12.5:1 and #4A5568 is 6.3:1; mid grays near #6B7280 fail)
 color/semantic/interactive/primary → one saturated accent, for selected state and focus
 color/semantic/border/default      → none; text/secondary at 1px under increased contrast
 

@@ -147,7 +147,7 @@ function mountHero(root) {
 
 The checklist, for each view:
 
-- [ ] `requestAnimationFrame` handles cancelled, `setAnimationLoop(null)` called.
+- [ ] `requestAnimationFrame` handles canceled, `setAnimationLoop(null)` called.
 - [ ] `setTimeout` and `setInterval` cleared.
 - [ ] Every `IntersectionObserver`, `ResizeObserver`, and `MutationObserver` disconnected.
 - [ ] Every listener removed: an aborted signal, or `removeEventListener` with the same function and the same capture flag it was added with.

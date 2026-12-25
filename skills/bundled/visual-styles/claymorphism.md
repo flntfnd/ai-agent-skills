@@ -114,12 +114,12 @@ Identifiable at a glance by: puffy pastel elements with large radii on a pale ba
 - Fill: every clay element has its own pastel fill, different from the background.
 - Inner highlight: an inset light shadow on the top-left edge. X 3, Y 3, blur 6, white at 60%.
 - Inner shade: an inset darker shadow on the bottom-right edge. X -4, Y -4, blur 8, the fill darkened 15%.
-- Outer shadow: soft, offset downward, tinted with the element's own fill. Y 12, blur 24, fill at 40%. Never grey, never black.
+- Outer shadow: soft, offset downward, tinted with the element's own fill. Y 12, blur 24, fill at 40%. Never gray, never black.
 - Radius: 24-40px on cards and tiles, full pill on buttons.
 - Background: one pale neutral or tint. It stays flat so the clay reads as volume.
 - One light direction across the product: upper-left.
 
-**Wrong if:** elements share the background color (that's Neumorphism), a fill is flat with no inner highlight and shade, the outer shadow is grey, black, or hard-edged, any radius is under 20px, fills are saturated, neon, or dark, borders define the shapes, or the whole screen is clay with no flat surface to rest on.
+**Wrong if:** elements share the background color (that's Neumorphism), a fill is flat with no inner highlight and shade, the outer shadow is gray, black, or hard-edged, any radius is under 20px, fills are saturated, neon, or dark, borders define the shapes, or the whole screen is clay with no flat surface to rest on.
 
 ### Token modifications
 

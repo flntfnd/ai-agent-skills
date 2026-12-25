@@ -18,7 +18,7 @@ Identifiable at a glance by: hard flat offset shadows on cards and controls (off
 - Sections alternate white and brand color; the CTA section is all brand color.
 - Section dividers: 2px solid black.
 
-**Wrong if:** items are divider-separated rows instead of boxed cards, any shadow has blur above 0, the shadow is grey or translucent, hover and press are subtle tints, or any corner has a radius above 4px.
+**Wrong if:** items are divider-separated rows instead of boxed cards, any shadow has blur above 0, the shadow is gray or translucent, hover and press are subtle tints, or any corner has a radius above 4px.
 
 **Wrong if (default rendition):** it's the generic template: the same saturated yellow, pink, and blue blocks with black boxes and offset shadows that any model produces for "bold." The fills come from the brand, and the loudness lands on this product's actual content: its numbers, its names, its primary action.
 
@@ -58,7 +58,7 @@ motion: press uses the snappy spring token. Nothing slower on a press.
 ## Accessibility
 
 - Text on a brand fill must pass 4.5:1 against that fill. Yellow, amber, and lime take black text.
-- Disabled is a pattern or lighter border weight, not low-contrast grey text.
+- Disabled is a pattern or lighter border weight, not low-contrast gray text.
 - Focus is a 3px outline offset far enough to clear border and shadow; on black backgrounds it takes the brand color.
 - Under Reduce Motion drop the hover lift and spring overshoot; the 4px collapse may stay.
 

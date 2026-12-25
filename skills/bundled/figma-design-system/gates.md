@@ -118,7 +118,7 @@ The canvas is dark before any content exists. Frame, component, token specimen, 
 
 My products are dark-first. A design built on a white canvas reads wrong the moment it lands in one, and re-backgrounding afterwards means re-checking every color and shadow that assumed white.
 
-Do it first, on every page. The canvas around all content is dark grey (`#1E1E1E`), never white. If it's white, stop and fix it.
+Do it first, on every page. The canvas around all content is dark gray (`#1E1E1E`), never white. If it's white, stop and fix it.
 
 ### 2. No empty pages or frames, and the minimum screen set
 

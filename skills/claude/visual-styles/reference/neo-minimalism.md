@@ -18,7 +18,7 @@ Identifiable at a glance by: large areas of warm off-white, serif display type a
 - CTAs: text links or hairline-outlined buttons. One filled button per screen at most.
 - Color: a warm neutral ramp plus one accent.
 
-**Wrong if:** any container has a visible border or box, shadows appear anywhere, spacing feels tight, typography is all sans-serif, the background is pure white or cool grey, or grain is noticed before the type.
+**Wrong if:** any container has a visible border or box, shadows appear anywhere, spacing feels tight, typography is all sans-serif, the background is pure white or cool gray, or grain is noticed before the type.
 
 **Wrong if (default rendition):** it's the cream page, light serif with an italic accent, and terracotta button any model produces when asked for "tasteful." The warm neutral, the serif, and the one accent come from this product's palette and a face picked for it. Cover the logo: if the screen could belong to any wellness or productivity brand, it's the default, not the style.
 

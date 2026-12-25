@@ -14,11 +14,11 @@ Identifiable at a glance by: extreme type-scale contrast (display at 6-8rem besi
 - Navigation: plain text links in document flow. No background, no padding box.
 - Hero: display type at `clamp(3rem, 10vw, 8rem)`, regular weight, full column, no background, a rule below.
 - Content lists: a real table, or items separated by a rule. No cards, no row backgrounds.
-- Sections: separated only by a rule (1-2px, solid ink, never grey) and generous margin.
+- Sections: separated only by a rule (1-2px, solid ink, never gray) and generous margin.
 - Links and CTAs: underlined text, or a bordered rectangle with no fill at rest. Hover, press, and focus invert ink and paper.
 - Type scale: display and body do the work, with one intermediate heading size at most.
 
-**Wrong if:** anything has a shadow or a radius, colors beyond ink/paper/one accent appear, rules are grey hairlines, the type scale steps evenly instead of jumping, any container has a resting fill, or anything animates beyond the inversion.
+**Wrong if:** anything has a shadow or a radius, colors beyond ink/paper/one accent appear, rules are gray hairlines, the type scale steps evenly instead of jumping, any container has a resting fill, or anything animates beyond the inversion.
 
 ## Token modifications
 

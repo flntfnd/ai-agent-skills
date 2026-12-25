@@ -47,7 +47,7 @@ where
 
 ## Cancellation safety
 
-Every `.await` is a cancellation point. If the future is dropped (a timeout, `select!` picking another branch, the caller being cancelled), execution stops there and nothing after it runs. `Drop` does run. So cleanup goes in a guard, never at the end of the function:
+Every `.await` is a cancellation point. If the future is dropped (a timeout, `select!` picking another branch, the caller being canceled), execution stops there and nothing after it runs. `Drop` does run. So cleanup goes in a guard, never at the end of the function:
 
 ```rust
 async fn process(file: &File) -> Result<Output> {
@@ -82,7 +82,7 @@ Sync work longer than a few tens of microseconds stalls every task queued on tha
 
 - Blocking I/O and synchronous libraries: `tokio::task::spawn_blocking`.
 - Sustained CPU work: a bounded pool (`rayon`, or `spawn_blocking` behind a `Semaphore`), result returned over a `oneshot`. The blocking pool grows to hundreds of threads on demand. It's not a compute scheduler.
-- A `spawn_blocking` closure can't be cancelled once it starts.
+- A `spawn_blocking` closure can't be canceled once it starts.
 
 ## Structured concurrency
 
