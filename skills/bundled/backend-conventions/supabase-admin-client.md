@@ -503,7 +503,7 @@ Per the lane rules, a Railway service verifies the user's Supabase access token 
 Supabase publishes the signing keys as a JWKS at `https://<project-ref>.supabase.co/auth/v1/.well-known/jwks.json`. The platform side (key types, rotation, revocation, what to do when the JWKS is empty) is in `backend-conventions`' `reference/supabase-admin-client.md`. This is the Rust code.
 
 ```toml
-jsonwebtoken = { version = "11", features = ["aws_lc_rs"] }   # a crypto backend feature is required
+jsonwebtoken = { version = "12", features = ["aws_lc_rs"] }   # a crypto backend feature is required
 ```
 
 ```rust

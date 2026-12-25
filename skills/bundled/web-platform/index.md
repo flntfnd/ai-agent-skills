@@ -38,7 +38,7 @@ As of November 2026. Version numbers live in this table and nowhere else. Suppor
 | --- | --- | --- |
 | Next.js | 16.4 (16.x is Active LTS) | Cache Components is the recommended model and becomes the default in 17 |
 | React | 19.3 | `<ViewTransition>` is stable |
-| Astro | 7.4 | Rust compiler, Vite 8, Node 22+ |
+| Astro | 7.4 | Rust compiler, Vite 8, Node 22+. As of 2026-12-25 its `svgo` 4.1 still pins `css-select` 6, which pulls in advisories against `css-what` and `domutils` (DoS on deeply nested documents, CSS injection through selectors). Until svgo releases a fix, add `"overrides": { "css-select": "^7.0.0", "css-what": "^8.1.0", "domutils": "^4.1.2" }` to `package.json`, then confirm `npm audit` is clean |
 | TypeScript | 7.0 | Native compiler. `strict` is on by default |
 | `@supabase/ssr` | 0.12 | `setAll` receives cache headers as a second argument |
 | `@supabase/supabase-js` | 2.x | Publishable and secret keys. Supabase removes the legacy JWT API keys at the end of 2026 |

@@ -24,7 +24,7 @@ fn mint(exp: u64, iss: &'static str, aud: &'static str) -> String {
     encode(
         &Header::new(Algorithm::HS256),
         &claims,
-        &EncodingKey::from_secret(b"k"),
+        &EncodingKey::from_secret(b"k").unwrap(),
     )
     .unwrap()
 }
@@ -33,7 +33,7 @@ fn check(token: &str) -> Result<Claims, jsonwebtoken::errors::Error> {
     let mut validation = Validation::new(Algorithm::HS256);
     validation.set_issuer(&["iss-ok"]);
     validation.set_audience(&["authenticated"]);
-    decode::<Claims>(token, &DecodingKey::from_secret(b"k"), &validation).map(|d| d.claims)
+    decode::<Claims>(token, &DecodingKey::from_secret(b"k")?, &validation).map(|d| d.claims)
 }
 
 #[test]

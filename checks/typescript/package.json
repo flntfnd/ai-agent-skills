@@ -4,6 +4,11 @@
     "type": "module",
     "description": "Type-checks every TypeScript and TSX sample in the skills. Versions match the skills' snapshots.",
     "engines": { "node": ">=22.12" },
+    "overrides": {
+        "css-select": "^7.0.0",
+        "css-what": "^8.1.0",
+        "domutils": "^4.1.2"
+    },
     "devDependencies": {
         "@opentelemetry/api": "1.10.0",
         "@supabase/ssr": "0.12.7",
