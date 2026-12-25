@@ -16,6 +16,7 @@ Write for one reader, about one thing they need, in words they already use. Most
 - [Voice and tone](#voice-and-tone)
 - [Keep it human](#keep-it-human)
 - [Editing](#editing)
+- [Reviewing copy](#reviewing-copy)
 - [Reference files](#reference-files)
 
 ### The rules
@@ -37,7 +38,15 @@ Write for one reader, about one thing they need, in words they already use. Most
 
 ### Voice and tone
 
-**Voice** is who the product or the writer is, and it stays the same everywhere. Write it down as three or four traits, each with a sentence that says what it means and a do and don't pair. "Plainspoken: we say what happened and what to do. Do: 'Your card was declined.' Don't: 'Oops! Looks like something went sideways.'" A voice nobody wrote down drifts into the category's default.
+**Voice** is who the product or the writer is, and it stays the same everywhere. A voice nobody wrote down drifts into the category's default, so write a voice chart before the first string:
+
+| Trait | What it means here | Do | Don't |
+| --- | --- | --- | --- |
+| Plainspoken | We say what happened and what to do | "Your card was declined. Try another card." | "Oops! Looks like something went sideways." |
+| Exact | Numbers, names, and times instead of adjectives | "Your bus arrives at Bay St. in 5 minutes." | "Your bus is arriving soon!" |
+| Calm | Problems get facts, not alarm | "We couldn't reach GitHub. We'll retry in a minute." | "Connection error!!" |
+
+Three to five traits. Each one gets a sentence on what it means for this product and a do and don't pair, written in the product's real strings. Traits are the product's, not the category's: "friendly" and "innovative" describe every product and constrain nothing.
 
 **Tone** changes with the reader's state. Same voice, different register.
 
@@ -85,6 +94,23 @@ Draft fast, then edit in this order. Each pass has one job.
 
    If a pass changed a fact, put the fact back. If the text had nothing to fix, return it unchanged.
 
+### Reviewing copy
+
+When asked to review text, or before calling copy done, check it against four questions, in this order. Each one has a failure that the next can't fix.
+
+1. **Purposeful.** Does every line help this reader do or understand what they came for? Is the most important thing first?
+2. **Concise.** Is every word doing work? Could a line be cut with nothing lost?
+3. **Human.** Does it sound like a person said it to this reader? Is the tone right for their state and the stakes? Any tells from `anti-slop`?
+4. **Clear.** Plain words, one term per concept, a specific verb on every action, nothing that only makes sense if you can see the screen or read English natively?
+
+Report findings by location, quoting the current text and giving the rewrite, not a description of what's wrong with it. Don't score copy on a numeric scale unless asked. A number invites rounding up, and the rewrite is what's useful.
+
+Ways to test it beyond reading:
+- **Read it aloud**, or have a screen reader read it. Clumsy rhythm and unlabeled controls both show up immediately.
+- **Run a readability check** (Hemingway or any Flesch-Kincaid tool) on docs and long-form text. Aim for about grade 8 for a general audience. Treat the score as a pointer to long sentences, not a target to game.
+- **Try it with real content**: the longest name, a zero count, a translated string, the largest text size. Copy that works at the placeholder length often doesn't work at the real one.
+- **Watch someone use it.** The fastest way to find a label nobody understands.
+
 ### Reference files
 
 | Need | File |
@@ -93,7 +119,7 @@ Draft fast, then edit in this order. Each pass has one job.
 | Docs, READMEs, skill and reference files, changelogs and release notes, commit and PR bodies | [reference/documentation.md](documentation.md) |
 | Landing pages, product pages, launch posts, email | [reference/marketing.md](marketing.md) |
 
-Sources these rules were checked against: the GOV.UK writing standards (plain English, sentence length, front-loading, the words-to-avoid list), the Microsoft Writing Style Guide (voice, contractions, sentence case), the Mailchimp Content Style Guide (voice versus tone, writing for accessibility), Nielsen Norman Group's error-message guidelines, and Wikipedia's "Signs of AI writing" (the newer tells, and what human writing does that generated text doesn't).
+Sources these rules were checked against: the GOV.UK writing standards (plain English, sentence length, front-loading, the words-to-avoid list), the Microsoft Writing Style Guide (voice, contractions, sentence case), the Mailchimp Content Style Guide (voice versus tone, writing for accessibility), Nielsen Norman Group's error-message guidelines, Christopher Greer's ux-writing-skill (MIT; the error and empty-state types, tone by stakes, the voice chart, the four review questions), and Wikipedia's "Signs of AI writing" (the newer tells, and what human writing does that generated text doesn't).
 
 ## Topic
 
@@ -112,6 +138,7 @@ The words on controls, in messages, and in the gaps between screens. Everything 
 - [Loading and progress](#loading-and-progress)
 - [Accessible strings](#accessible-strings)
 - [Strings that get translated](#strings-that-get-translated)
+- [Before and after](#before-and-after)
 
 ### Buttons and links
 
@@ -127,7 +154,12 @@ The words on controls, in messages, and in the gaps between screens. Everything 
 - **Labels are short noun phrases, always visible.** "Email address," "Billing ZIP code." A placeholder is never the label: it disappears on the first keystroke and fails contrast.
 - **Say why when it isn't obvious.** "Phone number (for delivery updates only)." People abandon a form over a field they don't understand the reason for.
 - **Instructions go before the field, not after the error.** "Use 8 or more characters" under the password label, visible from the start.
-- **Mark the exception.** If most fields are required, mark the optional ones "(optional)." Don't use color or an asterisk alone.
+- **Mark the exception.** If most fields are required, mark the optional ones "(optional)." If most are optional, mark the required ones "(required)." Never color or an asterisk alone.
+- **Validate at the right moment.**
+  - A field checks itself when the person leaves it, not while they type.
+  - Live checking is only for format rules the person is working toward, like password requirements turning green as they're met.
+  - On submit, list what's missing at the top, move focus to the first problem field, and keep every error until it's fixed.
+- **Positive framing in hints.** "Use 8 or more characters," not "Password can't be shorter than 8 characters." "Remember to save," not "Don't forget to save." 
 - **Toggles and checkboxes describe the on state.** "Email me when someone comments," not "Don't email me" or "Email notifications off."
 
 ### Errors
@@ -143,6 +175,19 @@ An error message answers three questions, in order: what happened, why (if it's 
 - **Keep what they entered.** An error that clears the form makes the person do everything again.
 - **No exclamation marks, no jokes, no "Oops."** The reader is already annoyed. Cuteness reads as not taking the problem seriously, and it's worse the tenth time they see it.
 - **High stakes get reassurance first.** Money, security, data loss: say what didn't happen before what did. "Your card wasn't charged."
+
+Errors come in four kinds, and each has its own shape:
+
+| Kind | Where it appears | Pattern | Example |
+| --- | --- | --- | --- |
+| Field | Under the field, once the person leaves it | What the input needs | "Enter a date after today" |
+| System | Banner or dialog, after an action fails | What failed. Why, if known. What to do | "Upload failed. The file is over 10 MB. Choose a smaller file." |
+| Blocking | Full screen, nothing works until it's resolved | What's blocked. Why. The one action that unblocks it | "Update required. This version no longer connects. Update to keep going." |
+| Permission | Where the missing permission stops a feature | What they'd get. What to allow | "Get alerts when a deploy fails. Turn on notifications." |
+
+Match the tone to the stakes, not just the mood:
+- **High:** payment, security, data loss, anything legal or medical. Serious, specific, reassuring. No softening words that blur what happened.
+- **Low:** a preview that didn't load, a draft that didn't autosave once. Short and plain: "Couldn't load the preview. Try again." Still no jokes.
 
 ### Empty states
 
@@ -179,6 +224,7 @@ A notification interrupts someone, so it has to be worth it and readable without
 
 - **The title is the event; the body is the detail they need to act.** "Your order shipped" / "Arriving Thursday. Tap to track."
 - **Front-load the name or number that makes it theirs:** "Ana commented on Q3 report," not "New comment on a document you follow."
+- **Two kinds, two weights.** Notifications that need action ("Approve the invoice from Harbor Co.") get the action as a button and can interrupt. Ones that are only information ("Route 15 is running 5 minutes late") are quieter: grouped, no sound, and never worded as if they need action.
 - **No marketing in a transactional notification.** One that tells them their package shipped doesn't also sell them something.
 
 ### Onboarding and permission prompts
@@ -207,7 +253,22 @@ A notification interrupts someone, so it has to be worth it and readable without
 - **Leave room.** German and Finnish text often runs 30 to 40 percent longer than English, and short strings grow the most. A label that fits exactly in English won't fit translated.
 - **Whole sentences only.** Never build a string from fragments ("You have " + n + " new " + noun). Word order changes between languages. Use the platform's pluralization and formatting APIs for counts, dates, numbers, and currency.
 - **No idioms or wordplay** in anything that ships in more than one language. "Ballpark figure" and "touch base" don't survive translation.
+- **Gender-neutral by default.** "They" for a person whose gender you don't know, and role words without gender: firefighter, flight attendant, chair. Don't build "he/she" or "(s)he" into a string.
 - **One string per meaning.** "Open" the verb and "Open" the status are two strings with two keys, even in English.
+
+### Before and after
+
+| Before | After | What changed |
+| --- | --- | --- |
+| "An error has occurred. Please try again later." | "We couldn't save your changes. Check your connection and try again." | Says what failed and what to do |
+| "Invalid input" | "Enter a phone number with the area code" | Says what the field needs, without blame |
+| "Are you sure you want to delete this item? This action cannot be undone." / OK, Cancel | "Delete "Q3 report"?" / "It'll be deleted for everyone. This can't be undone." / Delete, Cancel | The question is the action, the button repeats the verb |
+| "No data available" | "No invoices yet. Create one to bill a client." / Create invoice | Temporary, with the one action that fills it |
+| "Success!" | "Invoice sent to Ana." | Says what happened, to what |
+| "Loading..." | "Importing 240 contacts" | Says what's happening, with a number |
+| "'Hexwatch' Would Like to Send You Notifications" with no context first | "Get an alert when a deploy fails." / Turn on notifications, Not now, then the system prompt | Benefit first, in the app's words, with an exit |
+| "Click here to learn more about our pricing." | "View pricing" | The link names its destination |
+| "You have successfully unsubscribed from all marketing emails and will no longer receive them." | "You're unsubscribed. You can sign up again in Settings." | Half the words, plus the way back |
 
 ## Shared definitions
 

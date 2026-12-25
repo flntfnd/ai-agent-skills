@@ -16,6 +16,7 @@ Write for one reader, about one thing they need, in words they already use. Most
 - [Voice and tone](#voice-and-tone)
 - [Keep it human](#keep-it-human)
 - [Editing](#editing)
+- [Reviewing copy](#reviewing-copy)
 - [Reference files](#reference-files)
 
 ## The rules
@@ -37,7 +38,15 @@ Write for one reader, about one thing they need, in words they already use. Most
 
 ## Voice and tone
 
-**Voice** is who the product or the writer is, and it stays the same everywhere. Write it down as three or four traits, each with a sentence that says what it means and a do and don't pair. "Plainspoken: we say what happened and what to do. Do: 'Your card was declined.' Don't: 'Oops! Looks like something went sideways.'" A voice nobody wrote down drifts into the category's default.
+**Voice** is who the product or the writer is, and it stays the same everywhere. A voice nobody wrote down drifts into the category's default, so write a voice chart before the first string:
+
+| Trait | What it means here | Do | Don't |
+| --- | --- | --- | --- |
+| Plainspoken | We say what happened and what to do | "Your card was declined. Try another card." | "Oops! Looks like something went sideways." |
+| Exact | Numbers, names, and times instead of adjectives | "Your bus arrives at Bay St. in 5 minutes." | "Your bus is arriving soon!" |
+| Calm | Problems get facts, not alarm | "We couldn't reach GitHub. We'll retry in a minute." | "Connection error!!" |
+
+Three to five traits. Each one gets a sentence on what it means for this product and a do and don't pair, written in the product's real strings. Traits are the product's, not the category's: "friendly" and "innovative" describe every product and constrain nothing.
 
 **Tone** changes with the reader's state. Same voice, different register.
 
@@ -85,6 +94,23 @@ Draft fast, then edit in this order. Each pass has one job.
 
    If a pass changed a fact, put the fact back. If the text had nothing to fix, return it unchanged.
 
+## Reviewing copy
+
+When asked to review text, or before calling copy done, check it against four questions, in this order. Each one has a failure that the next can't fix.
+
+1. **Purposeful.** Does every line help this reader do or understand what they came for? Is the most important thing first?
+2. **Concise.** Is every word doing work? Could a line be cut with nothing lost?
+3. **Human.** Does it sound like a person said it to this reader? Is the tone right for their state and the stakes? Any tells from `anti-slop`?
+4. **Clear.** Plain words, one term per concept, a specific verb on every action, nothing that only makes sense if you can see the screen or read English natively?
+
+Report findings by location, quoting the current text and giving the rewrite, not a description of what's wrong with it. Don't score copy on a numeric scale unless asked. A number invites rounding up, and the rewrite is what's useful.
+
+Ways to test it beyond reading:
+- **Read it aloud**, or have a screen reader read it. Clumsy rhythm and unlabeled controls both show up immediately.
+- **Run a readability check** (Hemingway or any Flesch-Kincaid tool) on docs and long-form text. Aim for about grade 8 for a general audience. Treat the score as a pointer to long sentences, not a target to game.
+- **Try it with real content**: the longest name, a zero count, a translated string, the largest text size. Copy that works at the placeholder length often doesn't work at the real one.
+- **Watch someone use it.** The fastest way to find a label nobody understands.
+
 ## Reference files
 
 | Need | File |
@@ -93,4 +119,4 @@ Draft fast, then edit in this order. Each pass has one job.
 | Docs, READMEs, skill and reference files, changelogs and release notes, commit and PR bodies | [reference/documentation.md](reference/documentation.md) |
 | Landing pages, product pages, launch posts, email | [reference/marketing.md](reference/marketing.md) |
 
-Sources these rules were checked against: the GOV.UK writing standards (plain English, sentence length, front-loading, the words-to-avoid list), the Microsoft Writing Style Guide (voice, contractions, sentence case), the Mailchimp Content Style Guide (voice versus tone, writing for accessibility), Nielsen Norman Group's error-message guidelines, and Wikipedia's "Signs of AI writing" (the newer tells, and what human writing does that generated text doesn't).
+Sources these rules were checked against: the GOV.UK writing standards (plain English, sentence length, front-loading, the words-to-avoid list), the Microsoft Writing Style Guide (voice, contractions, sentence case), the Mailchimp Content Style Guide (voice versus tone, writing for accessibility), Nielsen Norman Group's error-message guidelines, Christopher Greer's ux-writing-skill (MIT; the error and empty-state types, tone by stakes, the voice chart, the four review questions), and Wikipedia's "Signs of AI writing" (the newer tells, and what human writing does that generated text doesn't).

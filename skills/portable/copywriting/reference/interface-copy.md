@@ -15,6 +15,7 @@ The words on controls, in messages, and in the gaps between screens. Everything 
 - [Loading and progress](#loading-and-progress)
 - [Accessible strings](#accessible-strings)
 - [Strings that get translated](#strings-that-get-translated)
+- [Before and after](#before-and-after)
 
 ## Buttons and links
 
@@ -30,7 +31,12 @@ The words on controls, in messages, and in the gaps between screens. Everything 
 - **Labels are short noun phrases, always visible.** "Email address," "Billing ZIP code." A placeholder is never the label: it disappears on the first keystroke and fails contrast.
 - **Say why when it isn't obvious.** "Phone number (for delivery updates only)." People abandon a form over a field they don't understand the reason for.
 - **Instructions go before the field, not after the error.** "Use 8 or more characters" under the password label, visible from the start.
-- **Mark the exception.** If most fields are required, mark the optional ones "(optional)." Don't use color or an asterisk alone.
+- **Mark the exception.** If most fields are required, mark the optional ones "(optional)." If most are optional, mark the required ones "(required)." Never color or an asterisk alone.
+- **Validate at the right moment.**
+  - A field checks itself when the person leaves it, not while they type.
+  - Live checking is only for format rules the person is working toward, like password requirements turning green as they're met.
+  - On submit, list what's missing at the top, move focus to the first problem field, and keep every error until it's fixed.
+- **Positive framing in hints.** "Use 8 or more characters," not "Password can't be shorter than 8 characters." "Remember to save," not "Don't forget to save." 
 - **Toggles and checkboxes describe the on state.** "Email me when someone comments," not "Don't email me" or "Email notifications off."
 
 ## Errors
@@ -46,6 +52,19 @@ An error message answers three questions, in order: what happened, why (if it's 
 - **Keep what they entered.** An error that clears the form makes the person do everything again.
 - **No exclamation marks, no jokes, no "Oops."** The reader is already annoyed. Cuteness reads as not taking the problem seriously, and it's worse the tenth time they see it.
 - **High stakes get reassurance first.** Money, security, data loss: say what didn't happen before what did. "Your card wasn't charged."
+
+Errors come in four kinds, and each has its own shape:
+
+| Kind | Where it appears | Pattern | Example |
+| --- | --- | --- | --- |
+| Field | Under the field, once the person leaves it | What the input needs | "Enter a date after today" |
+| System | Banner or dialog, after an action fails | What failed. Why, if known. What to do | "Upload failed. The file is over 10 MB. Choose a smaller file." |
+| Blocking | Full screen, nothing works until it's resolved | What's blocked. Why. The one action that unblocks it | "Update required. This version no longer connects. Update to keep going." |
+| Permission | Where the missing permission stops a feature | What they'd get. What to allow | "Get alerts when a deploy fails. Turn on notifications." |
+
+Match the tone to the stakes, not just the mood:
+- **High:** payment, security, data loss, anything legal or medical. Serious, specific, reassuring. No softening words that blur what happened.
+- **Low:** a preview that didn't load, a draft that didn't autosave once. Short and plain: "Couldn't load the preview. Try again." Still no jokes.
 
 ## Empty states
 
@@ -82,6 +101,7 @@ A notification interrupts someone, so it has to be worth it and readable without
 
 - **The title is the event; the body is the detail they need to act.** "Your order shipped" / "Arriving Thursday. Tap to track."
 - **Front-load the name or number that makes it theirs:** "Ana commented on Q3 report," not "New comment on a document you follow."
+- **Two kinds, two weights.** Notifications that need action ("Approve the invoice from Harbor Co.") get the action as a button and can interrupt. Ones that are only information ("Route 15 is running 5 minutes late") are quieter: grouped, no sound, and never worded as if they need action.
 - **No marketing in a transactional notification.** One that tells them their package shipped doesn't also sell them something.
 
 ## Onboarding and permission prompts
@@ -110,4 +130,19 @@ A notification interrupts someone, so it has to be worth it and readable without
 - **Leave room.** German and Finnish text often runs 30 to 40 percent longer than English, and short strings grow the most. A label that fits exactly in English won't fit translated.
 - **Whole sentences only.** Never build a string from fragments ("You have " + n + " new " + noun). Word order changes between languages. Use the platform's pluralization and formatting APIs for counts, dates, numbers, and currency.
 - **No idioms or wordplay** in anything that ships in more than one language. "Ballpark figure" and "touch base" don't survive translation.
+- **Gender-neutral by default.** "They" for a person whose gender you don't know, and role words without gender: firefighter, flight attendant, chair. Don't build "he/she" or "(s)he" into a string.
 - **One string per meaning.** "Open" the verb and "Open" the status are two strings with two keys, even in English.
+
+## Before and after
+
+| Before | After | What changed |
+| --- | --- | --- |
+| "An error has occurred. Please try again later." | "We couldn't save your changes. Check your connection and try again." | Says what failed and what to do |
+| "Invalid input" | "Enter a phone number with the area code" | Says what the field needs, without blame |
+| "Are you sure you want to delete this item? This action cannot be undone." / OK, Cancel | "Delete "Q3 report"?" / "It'll be deleted for everyone. This can't be undone." / Delete, Cancel | The question is the action, the button repeats the verb |
+| "No data available" | "No invoices yet. Create one to bill a client." / Create invoice | Temporary, with the one action that fills it |
+| "Success!" | "Invoice sent to Ana." | Says what happened, to what |
+| "Loading..." | "Importing 240 contacts" | Says what's happening, with a number |
+| "'Hexwatch' Would Like to Send You Notifications" with no context first | "Get an alert when a deploy fails." / Turn on notifications, Not now, then the system prompt | Benefit first, in the app's words, with an exit |
+| "Click here to learn more about our pricing." | "View pricing" | The link names its destination |
+| "You have successfully unsubscribed from all marketing emails and will no longer receive them." | "You're unsubscribed. You can sign up again in Settings." | Half the words, plus the way back |
