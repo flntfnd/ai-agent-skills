@@ -1,0 +1,111 @@
+name: refresh (rust)
+
+# Dependabot can't see the Rust check's manifests (gen.py writes them from the skill text), so
+# this job does its work: re-resolve checks/rust/Cargo.lock and the toolchain, refresh the
+# Version snapshot in crate-selection.md, run every gate, and open one pull request.
+#
+# Runs daily, but only proposes a routine refresh on Mondays. Any other day it acts only when
+# cargo audit finds an advisory against the committed lockfile.
+#
+# A pull request opened with GITHUB_TOKEN doesn't start other workflows, so every gate runs
+# here before the pull request is opened.
+
+on:
+  schedule:
+    - cron: '0 8 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: refresh-rust
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+      BRANCH: refresh/rust
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+      - uses: taiki-e/install-action@22bcfa50df7492e061fabef284e558f934ac863e # v2.91.9
+        with:
+          tool: cargo-nextest,cargo-audit,cargo-deny
+
+      - name: Decide whether to refresh
+        id: gate
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" || "$(date -u +%u)" == "1" ]]; then
+            echo "why=weekly refresh" >> "$GITHUB_OUTPUT"
+          elif ! cargo audit --file checks/rust/Cargo.lock --deny warnings > "$RUNNER_TEMP/audit.txt" 2>&1; then
+            echo "why=cargo audit reports an advisory against the committed lockfile" >> "$GITHUB_OUTPUT"
+          else
+            echo "No advisory and not Monday. Nothing to do."
+          fi
+
+      - name: Re-resolve the toolchain, lockfile, and snapshot
+        if: steps.gate.outputs.why
+        run: |
+          python3 checks/rust/sync_snapshot.py --online | tee "$RUNNER_TEMP/sync.txt"
+          checks/rust/run.sh --update-lock
+          python3 checks/rust/sync_snapshot.py | tee -a "$RUNNER_TEMP/sync.txt"
+          node scripts/build.mjs
+          node scripts/package.mjs
+          node scripts/check.mjs
+
+      - name: Run every gate
+        if: steps.gate.outputs.why
+        run: |
+          checks/rust/run.sh
+          checks/rust/run.sh --self-test
+
+      - name: Open or update the pull request
+        if: steps.gate.outputs.why
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WHY: ${{ steps.gate.outputs.why }}
+        run: |
+          if git diff --quiet; then
+            echo "Already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$BRANCH"
+          git commit -qam "chore: refresh the Rust check lockfile and snapshot"
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$BRANCH"
+          {
+            echo "Opened because: $WHY."
+            echo
+            echo "Every gate in checks/rust/run.sh passed on this branch (fmt, clippy, nextest, doc tests, cargo audit, cargo deny)."
+            echo
+            echo '```'
+            cat "$RUNNER_TEMP/sync.txt"
+            echo '```'
+            echo
+            echo "Lines starting with review are new minors or majors outside the lockfile. Read their release notes and update those rows by hand."
+          } > "$RUNNER_TEMP/body.md"
+          state=$(gh pr view "$BRANCH" --json state --jq .state 2>/dev/null || true)
+          if [[ "$state" == "OPEN" ]]; then
+            gh pr edit "$BRANCH" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --head "$BRANCH" --title "chore: refresh the Rust check lockfile and snapshot" --body-file "$RUNNER_TEMP/body.md"
+          fi

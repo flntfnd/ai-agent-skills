@@ -173,7 +173,7 @@ Wording that has to differ for other agents goes in `scripts/portable.json`, not
 Every code sample in the skills goes through a real compiler. The checks read the samples straight out of the markdown each run, so there's no second copy to drift.
 
 ```
-checks/swift/        every Swift sample, iOS and macOS SDKs          needs Xcode 27.2
+checks/swift/        every Swift sample, iOS and macOS SDKs          needs Xcode 27.3
 checks/kotlin/       every Compose sample as an Android library      needs a JDK and the Android SDK
 checks/rust/         every Rust sample through the skill's CI gates  needs rustup, Postgres, three cargo tools
 checks/typescript/   every TS and TSX sample under strict tsc        needs Node
@@ -187,6 +187,16 @@ Each one is `checks/<name>/run.sh`, and `run.sh --self-test` proves it fails on 
 CI runs them on every push that touches a skill. The Rust check also runs weekly, because `cargo audit` and `cargo deny` read the live advisory database and can go red without anyone touching the repo.
 
 When a check fails, fix the skill, not the check.
+
+### Keeping versions current
+
+The checks pin exact versions, with lockfiles. A floating range would pull in a vulnerable or hijacked release the day it's published. Nobody updates the pins by hand, though:
+
+- **Dependabot** (`.github/dependabot.yml`) proposes npm, Gradle and GitHub Actions bumps weekly, grouped into one patch PR and one minor-and-major PR per ecosystem. A release has to be seven days old before it's proposed. Security updates skip that wait.
+- **`refresh (rust)`** does the same for Rust, which Dependabot can't see because `gen.py` writes the manifests. It re-resolves `checks/rust/Cargo.lock` and the toolchain, rewrites the version table in `crate-selection.md` (`checks/rust/sync_snapshot.py`), runs every gate, and opens a PR on Mondays. On any other day it opens one only when `cargo audit` flags the committed lockfile.
+- **Actions are pinned to commit SHAs**, with the tag in a comment. Dependabot moves both.
+
+The skills name release lines (`16.5`, `1.13`), not patches. Each check has a version-sync step that fails when a pin moves to a new minor or major while the doc row still names the old line. A patch PR merges on green CI with no doc edit. A minor or major PR stays red until someone reads the release notes and updates the row, which is the part that can't be automated: material3 1.5 going stable, or Compose 1.13 requiring compileSdk 37.1, changed what the skill tells you to do.
 
 ---
 

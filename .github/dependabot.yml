@@ -1,0 +1,47 @@
+# Keeps the exact pins in checks/ current. The skills name release lines (major.minor), so a
+# patch bump merges on green CI with no doc edit. A minor or major bump fails the version-sync
+# step of its check until the doc row is updated, after reading the release notes.
+#
+# Rust isn't here: its manifests are generated from the skill text, so Dependabot can't see them.
+# .github/workflows/refresh-rust.yml re-resolves checks/rust/Cargo.lock and the toolchain instead.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories: ["/checks/javascript", "/checks/typescript"]
+    schedule:
+      interval: weekly
+      day: monday
+    # A release has to be a week old before it's proposed: most hijacked npm releases are
+    # caught and pulled within days. Security updates skip the wait.
+    cooldown:
+      default-days: 7
+    groups:
+      patch:
+        update-types: [patch]
+      minor-and-major:
+        update-types: [minor, major]
+    open-pull-requests-limit: 10
+
+  - package-ecosystem: gradle
+    directory: "/checks/kotlin/project"
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      patch:
+        update-types: [patch]
+      minor-and-major:
+        update-types: [minor, major]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
