@@ -16,6 +16,7 @@ Three.js ships every one to two months and deprecates on a short cycle. Read the
 
 - [Choosing a Renderer](#choosing-a-renderer)
 - [Scene Setup](#scene-setup)
+- [Resolution and Post-Processing](#resolution-and-post-processing)
 - [DOM-Canvas Sync](#dom-canvas-sync)
 - [Scroll-Driven Camera with GSAP](#scroll-driven-camera-with-gsap)
 - [Materials](#materials)
@@ -44,33 +45,71 @@ Use `WebGPURenderer` for a new project that wants TSL materials, compute shaders
 ```javascript
 import * as THREE from "three";
 
-// Fixed canvas behind DOM content: canvas.scene { position: fixed; inset: 0; }
+// The canvas fills its container: canvas.scene { display: block; inline-size: 100%; block-size: 100%; }
+const canvas = document.querySelector("canvas.scene");
 const renderer = new THREE.WebGLRenderer({
-    canvas: document.querySelector("canvas.scene"),
+    canvas,
     antialias: true,
     alpha: true   // transparent clear so the page shows through
 });
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));   // above 2 costs fill rate for no visible gain
 
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
+const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
+
+const MAX_PIXEL_RATIO = 2;   // above 2 costs fill rate for no visible gain
+const MAX_FRAME_DELTA = 1 / 30;   // seconds: one long frame never becomes a jump
 
 const timer = new THREE.Timer();
 timer.connect(document);   // pauses time while the tab is hidden: no huge first delta
 
 function render(timestamp) {
     timer.update(timestamp);
-    // update uniforms, camera, synced meshes here; timer.getElapsed() is seconds
+    const delta = Math.min(timer.getDelta(), MAX_FRAME_DELTA);
+    // step physics and springs with delta; timer.getElapsed() is seconds for shader time
     renderer.render(scene, camera);
 }
 
 renderer.setAnimationLoop(render);   // start once assets are loaded
+```
 
-window.addEventListener("resize", () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
+Size from the canvas's own box, not from the window. The canvas can change size without the window changing (a sidebar opens, a container query fires, the page zooms), and the window can resize while the canvas doesn't.
+
+```javascript
+function resize(width, height) {
+    if (width === 0 || height === 0) return;   // hidden or collapsed: a zero-size target throws in some passes
+    const pixelRatio = Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO);
+    renderer.setPixelRatio(pixelRatio);
+    renderer.setSize(width, height, false);   // false: CSS owns the canvas size, three.js sets only the drawing buffer
+    camera.aspect = width / height;
     camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
+}
+
+new ResizeObserver(([entry]) => {
+    const { inlineSize, blockSize } = entry.contentBoxSize[0];
+    resize(inlineSize, blockSize);
+}).observe(canvas);
+
+// devicePixelRatio changes on zoom and when the window moves to another display.
+// ResizeObserver doesn't fire for that, so watch the current ratio and re-arm on each change.
+function watchPixelRatio() {
+    const query = matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
+    query.addEventListener("change", () => {
+        resize(canvas.clientWidth, canvas.clientHeight);
+        watchPixelRatio();
+    }, { once: true });
+}
+watchPixelRatio();
+```
+
+Pointer coordinates come from the canvas rect, not the window, or picking drifts as soon as the canvas isn't full-screen:
+
+```javascript
+const pointer = new THREE.Vector2();
+
+canvas.addEventListener("pointermove", (event) => {
+    const rect = canvas.getBoundingClientRect();
+    pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+    pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
 });
 ```
 
@@ -86,7 +125,30 @@ renderer.setAnimationLoop(render);   // waits for async initialization before th
 // To test the fallback path:  new THREE.WebGPURenderer({ forceWebGL: true });
 ```
 
-Stop the loop when the canvas is off screen (`renderer.setAnimationLoop(null)` from an `IntersectionObserver`) and restart it on re-entry. A hero scene that keeps rendering below the fold drains battery for nothing.
+Stop the loop when the canvas is off screen (`renderer.setAnimationLoop(null)` from an `IntersectionObserver`) and restart it on re-entry. A hero scene that keeps rendering below the fold drains battery for nothing. The full lifecycle (offscreen pausing, context loss, leaks, and how to verify each) is in [performance-and-lifecycle.md](performance-and-lifecycle.md).
+
+## Resolution and Post-Processing
+
+The renderer and `EffectComposer` each keep their own pixel ratio. The composer reads the renderer's ratio once, when it's constructed, and multiplies every size it's given by it.
+
+```javascript
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+
+const composer = new EffectComposer(renderer);   // construct after the renderer's ratio is set
+
+function resizeWithComposer(width, height) {
+    if (width === 0 || height === 0) return;
+    const pixelRatio = Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO);
+    renderer.setPixelRatio(pixelRatio);
+    renderer.setSize(width, height, false);
+    composer.setPixelRatio(pixelRatio);   // the composer's copy doesn't follow the renderer's
+    composer.setSize(width, height);      // CSS pixels: the composer applies the ratio itself
+}
+```
+
+Two traps. Passing `width * devicePixelRatio` to `composer.setSize()` multiplies the ratio in twice, so at a ratio of 2 every render target holds four times the pixels the screen shows and fill rate collapses on exactly the high-density screens it was meant for. And changing the renderer's ratio without `composer.setPixelRatio()` leaves the post chain at the old resolution: blurry after moving to a Retina display, oversized after moving off one.
+
+Report the real cost. `renderer.getDrawingBufferSize(new THREE.Vector2())` is the size actually drawn. Check large targets against `renderer.capabilities.maxTextureSize` before allocating them. If a scene has to step its ratio down to hold frame rate, step down and back up with a gap between the two thresholds, so it doesn't flip every few frames, and render at whole steps (2, 1.5, 1) rather than a continuous value.
 
 ## DOM-Canvas Sync
 
@@ -241,6 +303,26 @@ function teardown() {
 ```
 
 `renderer.info.memory` reports live geometry and texture counts. They should be back at zero after teardown.
+
+A loader that resolves after teardown puts a texture into a scene nobody will dispose. Guard every async callback:
+
+```javascript
+import { TextureLoader } from "three";
+
+let isDisposed = false;
+
+const texture = await new TextureLoader().loadAsync("/hero.webp");
+if (isDisposed) {
+    texture.dispose();   // the view went away while this was loading
+} else {
+    heroMaterial.map = texture;
+    heroMaterial.needsUpdate = true;
+}
+
+// in teardown(), before anything else: isDisposed = true;
+```
+
+Kill GSAP tweens that target uniforms or camera values in the same teardown. A tween left running keeps the material reachable after the scene is gone.
 
 ## Reduced Motion
 

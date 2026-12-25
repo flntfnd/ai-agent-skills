@@ -7,6 +7,9 @@ How to find tells mechanically, and the tests that catch what a pattern can't. A
 - [The Grep Pass](#the-grep-pass)
 - [The Makeover Test](#the-makeover-test)
 - [The Cover Test](#the-cover-test)
+- [Clusters](#clusters)
+- [The Removal Test](#the-removal-test)
+- [Naming the Fix](#naming-the-fix)
 - [Reporting](#reporting)
 
 ## The Grep Pass
@@ -105,6 +108,15 @@ rg -n -i 'setTimeout\(.*(loading|spinner|skeleton)'                             
 rg -n -i '@keyframes\s+[\w-]*(meteor|aurora|spotlight|shooting)'
 ```
 
+**Layout and production defects**, the few a pattern can find. The rest need the rendered check in [layout-and-production.md](layout-and-production.md#rendered-truth):
+
+```bash
+rg -n -i '^\s*opacity:\s*0\s*;' -g '*.css'                          # hidden at rest: does it stay visible if no script runs?
+rg -n -i 'text-align:\s*justify'                                      # justified text on screen
+rg -n -i 'white-space:\s*nowrap' -g '*.css'                           # check it isn't hiding a wrap or an overflow
+rg -n -A6 'prefers-reduced-motion:\s*reduce'                          # read each block: final state, or just shorter?
+```
+
 **Code:**
 
 ```bash
@@ -158,12 +170,53 @@ Cover the product name and logo, then ask:
 - Can you point at one thing only this product would show? A real screen, a real number, a real customer, a real object.
 - Do two or more tells share one screen? That fails on its own (the two-tell rule).
 
+## Clusters
+
+Tells travel together because one bad decision produces several. When hits cluster, report the decision, list its symptoms under it, and fix it once. Ten findings from one root cause is one finding.
+
+| Cluster | Symptoms | The decision behind it |
+| --- | --- | --- |
+| **Generic AI SaaS** | Eyebrow pill, a sentence-long headline filling the viewport, purple gradient, ambient orbs, glass cards, icon squircles, bento, vague copy | No direction was chosen, so the model's default direction shipped |
+| **Card pileup** | A section card holding feature cards, pills on each, a border and a shadow on every one, extreme radii | Containers used to make hierarchy that space and type should make |
+| **Motion theater** | Content hidden at rest, the same reveal on every section, a marquee, pulsing status, scale on hover, smooth scroll, no reduced-motion path | Motion added to make a static page feel expensive, not to report anything |
+| **Fake sophistication** | Mono micro-labels, a grid ground, a mock dashboard, invented metrics, fake window chrome, technical-sounding copy with no product behind it | Credibility borrowed from the look of engineering instead of shown with the product |
+| **Imported section** | One section with its own font, radii, accents, imagery, motion, or density | A block pasted from a kit or a reference and never adapted |
+| **Polish before truth** | Effects over unclear copy, weak actions, missing states, broken layouts at some widths, unchecked proof | The surface was decorated before the product's job on it was solved |
+
+The fix for a cluster is the decision, not the symptoms. Generic AI SaaS gets a direction (`design-exploration`, or the native default). Card pileup gets a layout rebuilt with space. Motion theater gets every motion put through [the test in motion-and-interaction.md](motion-and-interaction.md#the-test). Polish before truth stops the polish until the flow and its states work.
+
+## The Removal Test
+
+How to fix a tell. Subtract first. A replacement has to earn its place.
+
+1. **Name it.** Use the problem's real name: nested cards, zero-offset glow, hover lift, selected state, clipping context, layout shift. A vague name gets a vague fix.
+2. **State its job.** One sentence: what does this element do for the person using it? Hierarchy, state, action, grouping, brand, or nothing.
+3. **Remove it in your head.** What is lost? If nothing, delete it and stop. Most tells end here.
+4. **If something real is lost, make the smallest change that keeps it.** A nested card that was grouping things becomes space and a divider. A glow that marked the live item becomes the selected-state token. Keep the direction. A cleanup that resets the whole look has thrown out the parts that were right.
+5. **Check the neighbors.** Removing a border can expose surface tokens that were too close. Fix the token, not the instance.
+
+## Naming the Fix
+
+Precise names keep revisions surgical. "Make it better" gets a restyle. These get one change each:
+
+- "Replace the outlined selected state with the nav's own active-state token."
+- "Remove the eyebrow. The heading already carries the hierarchy."
+- "Remove the ambient orbs. Keep the product screenshot as the one focal image."
+- "Flatten the nested cards. Group with space and one divider."
+- "Adapt the pricing section to the page's type, radii, palette, and density."
+- "Keep the overlap, and reserve a clear text area at tablet and mobile widths."
+- "Replace the icon squircles with the real screens, or icons inline beside the headings."
+- "Make the status static unless it's bound to live data."
+- "Keep the direction. Remove the effects that repeat each other's job."
+
+When reporting, write the fix line in this form.
+
 ## Reporting
 
-In a review, findings use the `code-audit` format under the category they belong to (UI for visual and motion, Code for comments and logs, Security for any fake certification badge). Severity:
+In a review, findings use the `code-audit` format under the category they belong to (UI for visual and motion, Code for comments and logs, Security for any fake certification badge). Report a cluster as one finding with its locations listed under it. Severity:
 
 - **critical**: fake proof on a shipping surface. It's a false claim to the people reading it.
-- **warning**: any other tell on a shipping surface, or two tells sharing a screen.
+- **warning**: any other tell or defect on a shipping surface, or two tells sharing a screen. A defect from [layout-and-production.md](layout-and-production.md) that blocks an action or hides content (a clipped menu, a covered control, content stuck invisible) is a warning, and critical when it stops the surface's main task.
 - **minor**: a tell in internal tooling, docs, or comments.
 
 When building, there's no report. Fix each hit before calling the work done, and say which overrides were used, if any.

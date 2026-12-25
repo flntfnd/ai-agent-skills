@@ -29,7 +29,7 @@ Load the one or two files the task needs. Not the whole set.
 | WCAG 2.2 AA, contrast, focus, ARIA, form errors, user preferences, testing | [reference/accessibility.md](accessibility.md) |
 | Touch targets, safe areas, pointer input, PWA | [reference/mobile-web.md](mobile-web.md) |
 | Security headers, CSP, input validation, Core Web Vitals, bundles | [reference/security-performance.md](security-performance.md) |
-| Blend modes, clip-path, filters, custom cursor, SVG, Canvas 2D | [reference/advanced-visual-techniques.md](advanced-visual-techniques.md) |
+| Blend modes, clip-path, filters, masks and edge fades, progressive blur, custom cursor, SVG, Canvas 2D | [reference/advanced-visual-techniques.md](advanced-visual-techniques.md) |
 | Baseline status of every web feature the skills name, support policy, fallbacks | [reference/browser-compatibility.md](browser-compatibility.md) |
 
 Other skills own the rest. Motion tokens and CSS motion technique: `motion-design`. Palette values: `color-system`. Token names: `figma-design-system` (`reference/token-architecture.md`). Style languages: `visual-styles`. Anything on Railway, including the Supabase secret key and JWT verification: `backend-conventions`. Keystatic on Astro sites: `site-content-editing`.
@@ -1128,6 +1128,7 @@ When the user asks for reduced motion:
 - **Scroll-linked motion goes.** No parallax, no scroll-driven transforms, no pinned or scrubbed sequences. Content sits in its final position. Smooth scrolling is off.
 - **Autoplaying and looping decoration stops.** A spinner that says "working" can stay.
 - **Feedback stays.** Color, opacity, and state changes still happen. Reduced motion never means a control gives no response.
+- **The final state, not a faster animation.** Shortening the same travel isn't reduced motion: the vestibular trigger is the movement, not its length. And skipping an animation lands on where it would have ended, never on where it started. Content that waits for an entrance animation is already in place.
 
 Android's "Remove animations" goes further. It zeroes the animator duration scale, so Compose animations jump to their end state and no substitute fade runs. See [android-compose.md](../motion-design/android-compose.md#reduce-motion).
 

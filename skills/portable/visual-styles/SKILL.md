@@ -1,6 +1,6 @@
 ---
 name: visual-styles
-description: "Reference for 15 deliberate visual design languages applied as overrides of native platform defaults on iOS, iPadOS, macOS, Android, and Web -- Neo-Minimalism, Neo-Brutalism, Brutalism (Pure), Liquid Glass, Glassmorphism/Frosted glass, Neumorphism/Soft UI, Claymorphism, Kinetic Typography, Futuristic/Sci-Fi/HUD, Bento Grid, Editorial/Structural, Organic/Biomorphic, Texture/Tactile/grain, Retro Computing (Y2K, CRT, terminal, retro window chrome), and Calm/Anti-Distraction. Use when a UI, screen, mockup, component, or design system needs an explicit named style instead of the native look, when choosing between styles, or when checking that an implementation reads as its style. Each style has one reference file: visual signature, tokens, component rules, \"wrong if\" checklist, accessibility, and SwiftUI, Compose, and CSS code. Load only the chosen style's file."
+description: "Reference for 16 deliberate visual design languages applied as overrides of native platform defaults on iOS, iPadOS, macOS, Android, and Web: Neo-Minimalism, Neo-Brutalism, Brutalism (Pure), Liquid Glass, Glassmorphism, Neumorphism/Soft UI, Claymorphism, Kinetic Typography, Futuristic/Sci-Fi/HUD, Bento Grid, Editorial/Structural, Organic/Biomorphic, Texture/Tactile, Retro Computing (Y2K, CRT, terminal), Calm/Anti-Distraction, and Skeuomorphism (physical controls, knobs, faders, hardware panels). Each style has one reference file with visual signature, tokens, component rules, a wrong-if checklist, accessibility, and SwiftUI, Compose, and CSS code. Load only the chosen style's file. Use when a UI, screen, component, or design system needs an explicit named style instead of the native look, when choosing between styles, or when checking an implementation reads as its style (\"make this neo-brutalist,\" \"glassmorphism card,\" \"retro CRT look,\" \"skeuomorphic knob\")."
 ---
 
 # Visual Styles
@@ -54,6 +54,7 @@ Native: platform APIs only. No web views, no PNGs standing in for an effect. Web
 | 13. Texture / Tactile | Grain on every surface at differentiated intensities, warm desaturated "printed" palette | [texture-tactile.md](reference/texture-tactile.md) |
 | 14. Retro Computing | One committed era: phosphor terminal with scanlines, bevelled window chrome, or early web | [retro-computing.md](reference/retro-computing.md) |
 | 15. Calm / Anti-Distraction | Extreme whitespace, three colors, near-invisible navigation, opacity-only motion | [calm-anti-distraction.md](reference/calm-anti-distraction.md) |
+| 16. Skeuomorphism | Controls shaped like their physical objects, lit from one source above: raised caps, recessed wells, knobs, faders | [skeuomorphism.md](reference/skeuomorphism.md) |
 
 ## Telling Neighbors Apart
 
@@ -65,6 +66,7 @@ The pairs that get confused, and the deciding trait. Each file's "Not to be conf
 - **Futuristic vs Retro Computing**: crisp, forward-looking, multi-accent glow vs a lo-fi period screen.
 - **Neumorphism vs Claymorphism**: elements that match the background, shaped by paired shadows vs inflated elements with their own pastel fill.
 - **Texture / Tactile vs a grain accent**: differentiated material on every surface vs one faint global layer inside another style.
+- **Skeuomorphism vs Neumorphism**: controls with their own materials and a light from above vs everything in the background color, shaped by paired shadows.
 - **Bento vs a card grid**: unequal tiles where size means importance vs equal tiles.
 
 ## Cross-Style Rules

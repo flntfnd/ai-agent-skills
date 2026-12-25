@@ -18,11 +18,11 @@ skills/claude/motion-design/SKILL.md          Animation                 (all pla
 skills/claude/rust-conventions/SKILL.md       Rust                      (services, CLIs, audio, FFI)
 skills/claude/backend-conventions/SKILL.md    Railway backend services  (API servers, workers, cron; non-Next.js)
 skills/claude/figma-design-system/SKILL.md    Figma design systems      (process, gates, token naming)
-skills/claude/visual-styles/SKILL.md          15 visual styles          (all platforms)
+skills/claude/visual-styles/SKILL.md          16 visual styles          (all platforms)
 skills/claude/design-exploration/SKILL.md     Agent-originated design   (only when I hand over the look)
 skills/claude/anti-slop/SKILL.md              AI tells that never ship  (visual, motion, copy, proof, code)
 skills/claude/color-system/SKILL.md           Curated color library     (Swiss + Bauhaus + modernist)
-skills/claude/code-audit/SKILL.md             Audit checklists
+skills/claude/code-audit/SKILL.md             Audit checklists          (and the verification loop)
 
 skills/portable/                              the same skills for other agents (generated)
 skills/bundled/                               one self-contained file per topic (generated)
@@ -70,6 +70,11 @@ Every topic has one owner. The other skills point at it. They don't keep their o
 | Collection empty states and content stress cases | `figma-design-system` (`reference/component-architecture.md`) |
 | Web typography craft (measure, line breaks, `text-box`, fallback metrics) | `web-platform` (`reference/typography.md`) |
 | UX heuristic critique | `code-audit` (`reference/ux-critique.md`) |
+| Calling work done: acceptance gates, the independent judge, scoring, screenshot evidence | `code-audit` (`reference/verification-loop.md`). `design-exploration`'s finish review is the same loop for a direction. |
+| Originality risk against a reference | `code-audit` (`reference/originality.md`) |
+| Layout and production defects (clipped popovers, wrapped buttons, content stuck invisible) | `anti-slop` (`reference/layout-and-production.md`) |
+| Web animation performance and lifecycle: offscreen pausing, WebGL context loss, teardown, leak verification | `motion-design` (`reference/performance-and-lifecycle.md`) |
+| Apple performance profiling | `apple-platform` (`reference/performance.md`). `xctrace` mechanics stay with the `xcode-integration:xctrace` plugin skill. |
 | Originating a direction when I hand over the look: the rut list, the roll, the direction contract, the fresh-context review | `design-exploration` |
 
 Version numbers and anything else that moves fast live in one dated place per skill. Nowhere else.
@@ -80,7 +85,7 @@ Version numbers and anything else that moves fast live in one dated place per sk
 
 ### `apple-platform`
 
-iOS / iPadOS / macOS, SwiftUI only. Full Liquid Glass API surface (`.glassEffect()`, `GlassEffectContainer`, morphing, button styles, GPU/performance rules), semantic color and typography tokens, HIG motion, navigation patterns, design-file frame structures, custom rendering (SwiftUI Canvas, `Animatable`, `AttributedString`, Metal shader modifiers), and accessibility. OS versions and what changed between releases live in `reference/platform-status.md` so dated content never contaminates the stable reference.
+iOS / iPadOS / macOS, SwiftUI only. Full Liquid Glass API surface (`.glassEffect()`, `GlassEffectContainer`, morphing, button styles, GPU/performance rules), semantic color and typography tokens, HIG motion, navigation patterns, design-file frame structures, custom rendering (SwiftUI Canvas, `Animatable`, `AttributedString`, Metal shader modifiers), and accessibility. `reference/performance.md` picks the Instruments template by symptom and covers scheme diagnostics, `OSSignposter`, field data, and the 27 `MetricManager` (only under an opt-in the spec names). `reference/web-content.md` hosts a bundled web build in SwiftUI's `WebView` and `WebPage`: a custom URL scheme instead of `file://`, a navigation decider, script messages without a retain cycle, and reloading after the content process ends. OS versions and what changed between releases live in `reference/platform-status.md` so dated content never contaminates the stable reference.
 
 ### `android-platform`
 
@@ -88,11 +93,11 @@ Jetpack Compose, Material 3 Expressive, current stable Android. M3 color roles a
 
 ### `web-platform`
 
-Semantic HTML, custom CSS, TypeScript, Next.js App Router (Cache Components, `"use cache"`, `proxy.ts`), Astro (content collections, server islands), and Supabase through `@supabase/ssr` with the Vercel/Railway lane rules enforced in actual code patterns. Typography craft in `reference/typography.md`: measure, `text-wrap`, heading rhythm, `text-box` trim in controls, fallback font metrics, tabular numerals, themed browser surfaces. Advanced visual techniques (blend modes, clip-path, SVG, Canvas 2D), security headers, Core Web Vitals, WCAG 2.2. The largest skill in the library, split into reference files by subtopic. `reference/browser-compatibility.md` is the one answer to "is this safe to ship."
+Semantic HTML, custom CSS, TypeScript, Next.js App Router (Cache Components, `"use cache"`, `proxy.ts`), Astro (content collections, server islands), and Supabase through `@supabase/ssr` with the Vercel/Railway lane rules enforced in actual code patterns. Typography craft in `reference/typography.md`: measure, `text-wrap`, heading rhythm, `text-box` trim in controls, fallback font metrics, tabular numerals, themed browser surfaces. Advanced visual techniques (blend modes, clip-path, masks and edge fades, progressive blur, SVG, Canvas 2D), security headers, Core Web Vitals, WCAG 2.2. The largest skill in the library, split into reference files by subtopic. `reference/browser-compatibility.md` is the one answer to "is this safe to ship."
 
 ### `motion-design`
 
-Cross-platform animation: the spring-vs-ease decision, duration bounds, and reduced-motion policy inline in `SKILL.md`, then per-platform reference files (SwiftUI, Compose, CSS/View Transitions, GSAP, Three.js core, Three.js shaders/particles). It defines the motion tokens every other skill uses. GSAP's plugin set (ScrollTrigger, SplitText, Flip, MorphSVG) is fully free now, no license key needed.
+Cross-platform animation: the spring-vs-ease decision, duration bounds, and reduced-motion policy inline in `SKILL.md`, then per-platform reference files (SwiftUI, Compose, CSS/View Transitions, GSAP, Three.js core, Three.js shaders/particles). It defines the motion tokens every other skill uses. Reduced motion means the final state, never a shorter version of the same travel. `reference/performance-and-lifecycle.md` is the web lifecycle: measure what's running, pause offscreen CSS animations and loops, a complete first frame with a poster under every canvas, WebGL context loss, a teardown checklist, and route cycling to prove nothing leaks. Three.js sizes from the canvas with `ResizeObserver` and keeps the renderer's and the composer's pixel ratios in step. GSAP's plugin set (ScrollTrigger, SplitText, Flip, MorphSVG) is fully free now, no license key needed.
 
 ### `figma-design-system`
 
@@ -100,7 +105,7 @@ My opinionated design-system process, not MCP tool mechanics. It explicitly defe
 
 ### `visual-styles`
 
-15 distinct visual languages (Neo-Minimalism, Neo-Brutalism, Brutalism Pure, Liquid Glass, Glassmorphism, Neumorphism, Claymorphism, Kinetic Typography, Futuristic/Sci-Fi, Bento Grid, Editorial/Structural, Organic/Biomorphic, Texture/Tactile, Retro Computing, Calm/Anti-Distraction), each with its own reference file: Visual Signature, "Wrong if" checklist, token modifications, component rules, accessibility, and iOS/Android/Web implementation code. `SKILL.md` only routes. Each style file is self-contained, so one style loads one file. Four of them (Neo-Minimalism, Editorial, Futuristic, Neo-Brutalism) are also the looks models drift to unprompted, so those files carry an extra "Wrong if (default rendition)" line: the style with nothing of the product in it fails.
+16 distinct visual languages (Neo-Minimalism, Neo-Brutalism, Brutalism Pure, Liquid Glass, Glassmorphism, Neumorphism, Claymorphism, Kinetic Typography, Futuristic/Sci-Fi, Bento Grid, Editorial/Structural, Organic/Biomorphic, Texture/Tactile, Retro Computing, Calm/Anti-Distraction, Skeuomorphism), each with its own reference file: Visual Signature, "Wrong if" checklist, token modifications, component rules, accessibility, and iOS/Android/Web implementation code. `SKILL.md` only routes. Each style file is self-contained, so one style loads one file. Four of them (Neo-Minimalism, Editorial, Futuristic, Neo-Brutalism) are also the looks models drift to unprompted, so those files carry an extra "Wrong if (default rendition)" line: the style with nothing of the product in it fails.
 
 ### `design-exploration`
 
@@ -108,7 +113,7 @@ The one time the agent designs instead of implementing, and only when I explicit
 
 ### `anti-slop`
 
-The patterns that make work read as unattended model output, and the rule that none of them ship. Five families, one reference file each: visual (purple-to-cyan gradients, gradient text, glow and orbs, glass cards, nested cards, colored side stripes, emoji squircles, eyebrow pills, the one italic serif word, marker underlines, bento by default), motion and interaction (pulsing status dots tied to nothing, shimmer, rotating border beams, count-up stats, marquees, fake AI input bars, scroll-jacking, hover-only menus, timer spinners), copy (negative parallelism, false reveals, fragment triads, inflated significance, trailing "-ing" clauses, stock headings, staccato fragments, the hype vocabulary, emoji in text, chat and placeholder leftovers), fake proof (invented testimonials, borrowed logos, made-up metrics), and code (emoji and narration in comments, hype in logs, dummy data, `alert()`, duplicate patterns). Visual also covers unthemed component kits, one radius everywhere, dark-only builds, AI imagery in place of the product, and unfinished scaffold defaults (favicon, page title, link preview, builder badges). Each tell has its legitimate version and what to do instead, with SwiftUI and Compose equivalents. A ban lifts only when I name the thing or a chosen style is built on it. Fake proof never ships as real, even on request. `reference/detection.md` has `rg` patterns (each one tested against generated pages, native samples, and fixtures written to trip it), the makeover test (would ten stock edits turn a plain page into this?), and the cover test (hide the name: could it be any product?). The rule's floor is in `CLAUDE.md` because a skill only loads when its description matches.
+The patterns that make work read as unattended model output, and the rule that none of them ship. Five families, one reference file each: visual (purple-to-cyan gradients, gradient text, glow and orbs, glass cards, nested cards, colored side stripes, emoji squircles, eyebrow pills, the one italic serif word, marker underlines, bento by default), motion and interaction (pulsing status dots tied to nothing, shimmer, rotating border beams, count-up stats, marquees, fake AI input bars, scroll-jacking, hover-only menus, timer spinners), copy (negative parallelism, false reveals, fragment triads, inflated significance, trailing "-ing" clauses, stock headings, staccato fragments, the hype vocabulary, emoji in text, chat and placeholder leftovers), fake proof (invented testimonials, borrowed logos, made-up metrics), and code (emoji and narration in comments, hype in logs, dummy data, `alert()`, duplicate patterns). Visual also covers unthemed component kits, one radius everywhere, dark-only builds, AI imagery in place of the product, and unfinished scaffold defaults (favicon, page title, link preview, builder badges). Each tell has its legitimate version and what to do instead, with SwiftUI and Compose equivalents. A ban lifts only when I name the thing or a chosen style is built on it. Fake proof never ships as real, even on request. `reference/layout-and-production.md` covers what a model leaves behind because nobody looked at the render: headings closer to the section above than their own content, popovers clipped by `overflow`, wrapped button labels, dark mode as black plus neon, content stuck at opacity 0 when a script fails. `reference/detection.md` has `rg` patterns (each one tested against generated pages, native samples, and fixtures written to trip it), the makeover test (would ten stock edits turn a plain page into this?), the cover test (hide the name: could it be any product?), the clusters that turn ten hits into one root cause, and the removal test for fixing a tell: subtract first, replace only what was really lost. The rule's floor is in `CLAUDE.md` because a skill only loads when its description matches.
 
 ### `color-system`
 
@@ -116,7 +121,7 @@ Named primitives from Swiss International Style poster design and the Bauhaus pr
 
 ### `code-audit`
 
-Report-only audit checklist in seven categories: code, UI/design-system coherence, audio thread, security, Figma file handoff, the Rust toolchain gates, and a UX critique that runs only when asked (Nielsen's ten heuristics scored 0 to 4, plus a cognitive-load count, in `reference/ux-critique.md`). The UI pass runs the `anti-slop` checks, and the code pass flags emoji and narration in comments and logs. Fake proof on a shipping surface is critical. One severity scheme (critical, warning, minor) and one report format. It finds and reports. It doesn't fix unless asked.
+Report-only audit checklist: code, UI/design-system coherence, audio thread, security, Figma file handoff, the Rust toolchain gates, and a UX critique that runs only when asked (Nielsen's ten heuristics scored 0 to 4, plus a cognitive-load count, in `reference/ux-critique.md`). Reports group symptoms by root cause and say what was checked and what couldn't be. `reference/verification-loop.md` is how work gets called done: the request turned into checkable gates before work starts, a judge with a fresh context who didn't build it, anchored scores that never round up, and real screenshots labeled for what they prove. `reference/originality.md` checks work built from a reference for originality risk, with evidence from both sides and never a legal conclusion. The UI pass runs the `anti-slop` checks, and the code pass flags emoji and narration in comments and logs. Fake proof on a shipping surface is critical. One severity scheme (critical, warning, minor) and one report format. It finds and reports. It doesn't fix unless asked.
 
 ### `rust-conventions`
 
@@ -127,6 +132,20 @@ Extends CLAUDE.md's floor rules (no bare `unwrap()`, `thiserror`/`anyhow` split,
 Standalone Railway backend work that isn't behind a Next.js route: API servers, background workers, cron jobs, queue consumers. Covers health checks, graceful shutdown (SIGTERM/draining), deploy config as Infrastructure as Code in `.railway/railway.ts`, the Supabase secret-key admin client and why RLS-bypass is safe here per the lane rules, verifying user JWTs against the JWKS, Postgres connection modes, cron vs worker vs queue with retry and idempotency, and structured logging. Explicitly defers to `rust-conventions` when the language is Rust, and to `web-platform`'s Supabase integration reference for anything inside the Next.js request cycle. This skill exists for everything outside both of those.
 
 ---
+
+## Writing a skill
+
+The rules every edit to `skills/claude/` follows.
+
+- **Name the mechanism in one sentence** before writing the rules. If it can't be said in one, it's two topics.
+- **Every rule names the failure it prevents.** "Size from the canvas, not the window, or the scene blurs when a sidebar opens." A rule without its failure gets dropped the first time it's inconvenient.
+- **Numbers, not adjectives.** "Cap the pixel ratio at 2," not "keep resolution reasonable." "250 ms," not "a short delay."
+- **Keep the expensive gotchas, written symptom first.** Color space, layout timing, stacking contexts, ordering, platform quirks: the things that cost an afternoon. Say what it looks like when it goes wrong, then why.
+- **Separate the mechanism from its staging.** What makes the technique work is the rule. The demo's colors, copy, and layout are incidental and don't go in.
+- **Fold in accessibility and lifecycle.** Reduced motion, contrast, focus, teardown, offscreen pausing. A technique isn't documented until those are.
+- **State the cost honestly.** Bundle size, GPU time, battery, implementation time.
+- **One owner per topic.** Check the table above first. Add to the owner, or point at it. Never a second copy.
+- **Verify against the current source.** The installed SDK, the pinned package, the official docs, dated in the file's Status block. Every code sample has to pass `checks/`.
 
 ## Other agents
 

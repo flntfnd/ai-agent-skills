@@ -450,7 +450,7 @@ No polyfills for anything above 95% support. The one polyfill I carry is Tempora
 
 ##### Widely Available
 
-- **CSS:** cascade layers, container size queries and `cq*` units, nesting, `:has()`, `oklch()`/`oklab()`, `color-mix()`, subgrid, `dvh`/`svh`/`lvh`, `linear()` easing, individual `translate`/`scale`/`rotate`, `:focus-visible`, `:user-valid`/`:user-invalid`, `:modal`, `clip-path`, `mix-blend-mode`, scroll snap, `touch-action`, `env()` safe-area insets, `overscroll-behavior: contain`, `@media (hover)` and `(pointer)`, `prefers-reduced-motion`, `prefers-contrast`, `forced-colors`
+- **CSS:** cascade layers, container size queries and `cq*` units, nesting, `:has()`, `oklch()`/`oklab()`, `color-mix()`, subgrid, `dvh`/`svh`/`lvh`, `linear()` easing, individual `translate`/`scale`/`rotate`, `:focus-visible`, `:user-valid`/`:user-invalid`, `:modal`, `clip-path`, unprefixed `mask-image` and the `mask` shorthand, `mix-blend-mode`, scroll snap, `touch-action`, `env()` safe-area insets, `overscroll-behavior: contain`, `@media (hover)` and `(pointer)`, `prefers-reduced-motion`, `prefers-contrast`, `forced-colors`
 - **HTML:** `<dialog>`, `inert`, `loading="lazy"`, `<search>`, import maps, AVIF and WebP
 - **JS:** `structuredClone`, `Array.fromAsync`, `Object.groupBy`, `Promise.withResolvers`, `AbortSignal.timeout` and `.any`
 - **APIs:** Web Animations, ResizeObserver, IntersectionObserver, Pointer Events, WebGL 2, OffscreenCanvas

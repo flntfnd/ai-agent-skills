@@ -29,7 +29,7 @@ Load the one or two files the task needs. Not the whole set.
 | WCAG 2.2 AA, contrast, focus, ARIA, form errors, user preferences, testing | [reference/accessibility.md](accessibility.md) |
 | Touch targets, safe areas, pointer input, PWA | [reference/mobile-web.md](mobile-web.md) |
 | Security headers, CSP, input validation, Core Web Vitals, bundles | [reference/security-performance.md](security-performance.md) |
-| Blend modes, clip-path, filters, custom cursor, SVG, Canvas 2D | [reference/advanced-visual-techniques.md](advanced-visual-techniques.md) |
+| Blend modes, clip-path, filters, masks and edge fades, progressive blur, custom cursor, SVG, Canvas 2D | [reference/advanced-visual-techniques.md](advanced-visual-techniques.md) |
 | Baseline status of every web feature the skills name, support policy, fallbacks | [reference/browser-compatibility.md](browser-compatibility.md) |
 
 Other skills own the rest. Motion tokens and CSS motion technique: `motion-design`. Palette values: `color-system`. Token names: `figma-design-system` (`reference/token-architecture.md`). Style languages: `visual-styles`. Anything on Railway, including the Supabase secret key and JWT verification: `backend-conventions`. Keystatic on Astro sites: `site-content-editing`.
@@ -121,7 +121,7 @@ No polyfills for anything above 95% support. The one polyfill I carry is Tempora
 
 ### Widely Available
 
-- **CSS:** cascade layers, container size queries and `cq*` units, nesting, `:has()`, `oklch()`/`oklab()`, `color-mix()`, subgrid, `dvh`/`svh`/`lvh`, `linear()` easing, individual `translate`/`scale`/`rotate`, `:focus-visible`, `:user-valid`/`:user-invalid`, `:modal`, `clip-path`, `mix-blend-mode`, scroll snap, `touch-action`, `env()` safe-area insets, `overscroll-behavior: contain`, `@media (hover)` and `(pointer)`, `prefers-reduced-motion`, `prefers-contrast`, `forced-colors`
+- **CSS:** cascade layers, container size queries and `cq*` units, nesting, `:has()`, `oklch()`/`oklab()`, `color-mix()`, subgrid, `dvh`/`svh`/`lvh`, `linear()` easing, individual `translate`/`scale`/`rotate`, `:focus-visible`, `:user-valid`/`:user-invalid`, `:modal`, `clip-path`, unprefixed `mask-image` and the `mask` shorthand, `mix-blend-mode`, scroll snap, `touch-action`, `env()` safe-area insets, `overscroll-behavior: contain`, `@media (hover)` and `(pointer)`, `prefers-reduced-motion`, `prefers-contrast`, `forced-colors`
 - **HTML:** `<dialog>`, `inert`, `loading="lazy"`, `<search>`, import maps, AVIF and WebP
 - **JS:** `structuredClone`, `Array.fromAsync`, `Object.groupBy`, `Promise.withResolvers`, `AbortSignal.timeout` and `.any`
 - **APIs:** Web Animations, ResizeObserver, IntersectionObserver, Pointer Events, WebGL 2, OffscreenCanvas

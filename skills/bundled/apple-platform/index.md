@@ -16,6 +16,8 @@ Baseline is iOS 27 / iPadOS 27 / macOS 27 Golden Gate, built with the Xcode 27 S
 | Navigation & components | Tab bars and tab roles, search, iPad and Mac sidebars, toolbars (grouping, overflow, pinning, minimization), menus, sheets, floating actions, inactive windows, foldable layout | [reference/navigation-components.md](navigation-components.md) |
 | Accessibility | Reduce Transparency, Increase Contrast, Reduce Motion, the Liquid Glass slider, Dynamic Type, VoiceOver, contrast on glass, touch targets | [reference/accessibility.md](accessibility.md) |
 | Custom rendering | SwiftUI Canvas, `@Animatable` shapes, `AttributedString` typography, shader effects, Metal | [reference/custom-rendering.md](custom-rendering.md) |
+| Performance | Choosing an Instruments template by symptom, Release builds on device, scheme diagnostics, `OSSignposter` intervals, field data from the Organizer and `MetricManager`, a review checklist. `xctrace` mechanics are the `xcode-integration:xctrace` skill | [reference/performance.md](performance.md) |
+| Web content | Hosting a bundled web build with SwiftUI `WebView` and `WebPage`: custom URL scheme, navigation decider, `callJavaScript`, script messages without a retain cycle, process termination, App Review limits | [reference/web-content.md](web-content.md) |
 | Design file frames | iPhone and iPad frame structure, safe areas, and layer order for Figma work | [reference/design-file-frames.md](design-file-frames.md) |
 | Platform status | Current OS, Xcode, and Swift versions with dates, the 26 to 27 design and API delta, names that changed before release, deprecations | [reference/platform-status.md](platform-status.md) |
 

@@ -28,7 +28,7 @@ Load the one or two files the task needs. Not the whole set.
 | WCAG 2.2 AA, contrast, focus, ARIA, form errors, user preferences, testing | [reference/accessibility.md](reference/accessibility.md) |
 | Touch targets, safe areas, pointer input, PWA | [reference/mobile-web.md](reference/mobile-web.md) |
 | Security headers, CSP, input validation, Core Web Vitals, bundles | [reference/security-performance.md](reference/security-performance.md) |
-| Blend modes, clip-path, filters, custom cursor, SVG, Canvas 2D | [reference/advanced-visual-techniques.md](reference/advanced-visual-techniques.md) |
+| Blend modes, clip-path, filters, masks and edge fades, progressive blur, custom cursor, SVG, Canvas 2D | [reference/advanced-visual-techniques.md](reference/advanced-visual-techniques.md) |
 | Baseline status of every web feature the skills name, support policy, fallbacks | [reference/browser-compatibility.md](reference/browser-compatibility.md) |
 
 Other skills own the rest. Motion tokens and CSS motion technique: `motion-design`. Palette values: `color-system`. Token names: `figma-design-system` (`reference/token-architecture.md`). Style languages: `visual-styles`. Anything on Railway, including the Supabase secret key and JWT verification: `backend-conventions`. Keystatic on Astro sites: `site-content-editing`.

@@ -1,6 +1,7 @@
 ---
 name: code-audit
-description: Report-only audit against the house rules in CLAUDE.md across seven categories -- general code quality, UI and design-system coherence, a heuristic UX critique, real-time audio thread safety, auth/API/data-layer security (Supabase keys, RLS, JWT verification, input validation, PII in logs, retired config and legacy keys), Figma design file handoff readiness, and the Rust toolchain gates (fmt, clippy, tests, cargo audit, cargo deny). Rates each finding critical, warning, or minor with a location, and changes nothing unless asked. Use when the user asks for an audit, a pre-merge or pre-handoff sweep, a security check of auth, API, or data-layer code, a Figma file handoff check, a UX review or critique of a flow, or wants dead code, leaks, hardcoded design values, token drift, RLS or JWT gaps, or audio-thread allocations found and reported. Rust review depth lives in rust-conventions, the design-file gates and Figma process in figma-design-system; this skill is the checklist and the report format.
+description: Report-only audit against the house rules in CLAUDE.md -- general code quality, UI and design-system coherence, a heuristic UX critique, real-time audio thread safety, auth/API/data-layer security (Supabase keys, RLS, JWT verification, input validation, PII in logs, retired config and legacy keys), Figma design file handoff readiness, and the Rust toolchain gates (fmt, clippy, tests, cargo audit, cargo deny) -- plus an originality check of work built from a reference, and the verification loop for calling work done (acceptance gates, an independent fresh-context judge, anchored scoring, screenshot evidence). Rates each finding critical, warning, or minor with a location, and changes nothing unless asked. Rust review depth lives in rust-conventions, the design-file gates and Figma process in figma-design-system; this skill is the checklist and the report format.
+when_to_use: Use when the user asks for an audit, a pre-merge or pre-handoff sweep, a security check of auth, API, or data-layer code, a Figma file handoff check, a UX review or critique of a flow, or wants dead code, leaks, hardcoded design values, token drift, RLS or JWT gaps, or audio-thread allocations found and reported; when asked whether a design or page copies its reference too closely; and when a result has to meet a bar ("make it polished," "get it to a 9," "keep going until it matches," "verify it's done") or a build is about to be reported as finished.
 ---
 
 # Audit
@@ -11,8 +12,9 @@ An audit reports. It doesn't fix. Don't edit files, don't run `--fix`, don't ins
 
 1. **Scope.** Run the categories the work touches. Name the ones you skipped and why.
 2. **Inspect.** Read the actual code or file. Every finding has a location: `path:line`, or page and layer name in a design file. If you couldn't confirm it, say so. Don't report a guess as a finding.
-3. **Report.** Group by category, most severe first, in the format below.
-4. **Stop.** If I ask for fixes, do critical first, then re-run the checks that found them.
+3. **Group by root cause.** When several findings come from one decision (one hardcoded value copied into twelve files, one missing token, one card pattern reused everywhere), report the cause once and list the locations under it. Ten symptoms of one cause is one finding.
+4. **Report.** Group by category, most severe first, in the format below. Say what you actually checked and what you couldn't.
+5. **Stop.** If I ask for fixes, do critical first, then re-run the checks that found them.
 
 | The work touches | Run |
 | --- | --- |
@@ -23,6 +25,8 @@ An audit reports. It doesn't fix. Don't edit files, don't run `--fix`, don't ins
 | A Figma file headed for handoff | Design Files |
 | A flow or screen I ask to have UX-reviewed or critiqued | UX. Only when asked, it's judgment, not a rule check |
 | Any Rust crate | Code, Rust Toolchain, plus the audit checklist in `rust-conventions` |
+| Work built from a reference someone pointed to, or I ask whether it's too close | Originality |
+| A build being reported as done, or a result I asked to be held to a bar | Verification |
 
 ## Severity
 
@@ -39,15 +43,22 @@ Between two levels, pick the higher one and say why.
 ```
 ## <Category>
 - [critical] path/to/file.ts:42 -- what is wrong, why it matters. Fix: one line.
-- [warning]  ...
+- [warning]  One root cause, stated once -- why it matters. Fix: one line.
+    - path/a.ts:12
+    - path/b.ts:30
 - [minor]    ...
 
 ## <Category with nothing to report>
 No findings.
 
+Checked: <what was actually read, run, or rendered: files, widths, schemes, commands>
+Unknowns: <what couldn't be confirmed and why: no device, no access, a tool not installed>
 Skipped: <categories> (<reason>)
 Totals: <n> critical, <n> warning, <n> minor
+Biggest fix: <the one change that resolves the most, or the most severe>
 ```
+
+A UI or UX review leads with the highest-impact findings. Past about eight, the rest are grouped by root cause or listed as minor, so the report stays a list someone can act on.
 
 ## Code
 
@@ -73,12 +84,21 @@ Token names come from `figma-design-system`. Motion tokens come from `motion-des
 6. **Custom vs. stock**: any stock components standing in where custom was intended?
 7. **Accessibility**: contrast, target size, labels, and focus order, per the platform skill's accessibility reference
 8. **Screen composition**: eyebrow text above headings, copy that describes the interface, text over budget, type or spacing under the minimums. Criteria are in `figma-design-system` (`reference/screen-composition.md`).
-10. **AI tells**: run the `anti-slop` grep pass and its makeover and cover tests (`reference/detection.md`), including copy and comments. Fake proof on a shipping surface is critical. Any other tell, or two on one screen, is a warning. A tell is fine only with an override that skill allows, so name it.
 9. **Collection states and content stress**: lists and grids missing the distinct empty states, text-bearing components with no handling for long, RTL, or enlarged text. Lists are in `figma-design-system` (`reference/component-architecture.md`). On web, physical `left`/`right` properties where logical ones belong (`web-platform`, `reference/css.md`).
+10. **AI tells**: run the `anti-slop` grep pass and its makeover and cover tests (`reference/detection.md`), including copy and comments. Fake proof on a shipping surface is critical. Any other tell, or two on one screen, is a warning. A tell is fine only with an override that skill allows, so name it. Clusters of tells are reported as one finding, per that file.
+11. **Rendered defects**: look at the rendered surface for the layout and production defects in `anti-slop` (`reference/layout-and-production.md`): clipped popovers, covered controls, wrapped buttons, content stuck invisible when a script doesn't run, layout shift. A UI finding made from source alone says so.
 
 ## UX
 
 Run this only when I ask for a UX review or critique of a flow or screen. Walk the flow as the person using it, score Nielsen's ten heuristics 0 to 4, count the cognitive load at each decision point, and report findings in the standard format with the heuristic each one breaks. The procedure, scoring anchors, and report header are in [reference/ux-critique.md](reference/ux-critique.md).
+
+## Originality
+
+Run this when the work was built from a reference, or when I ask whether it's too close to one. Inventory what makes the reference recognizable, mark each item borrowed, transformed, or absent, pair the evidence from both sides, and run the inverse cover test. Findings are originality risks, never legal conclusions. The procedure and severity are in [reference/originality.md](reference/originality.md).
+
+## Verification
+
+Run this before reporting a build as done, and whenever I ask for a result held to a bar ("polished," "matches the design," "get it to a 9"). Turn the request into an acceptance matrix of checkable gates, have someone who didn't build it judge it from a fresh context, attach real evidence for every gate, and stop honestly when a gate is blocked. Scoring, the evidence rules, and the report are in [reference/verification-loop.md](reference/verification-loop.md).
 
 ## Audio Thread
 

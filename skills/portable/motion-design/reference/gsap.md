@@ -144,6 +144,13 @@ SplitText.create(".headline", {
 
 Split only what you animate. Every char is a DOM node. Without `autoSplit`, wait for `document.fonts.ready` first or the line breaks will be wrong. Leave the default `aria: "auto"` on. It labels the element with the full text and hides the fragments from screen readers.
 
+That label is plain text. Anything inside the split element that has meaning of its own (a link, an `<abbr>`, emphasis a screen reader announces) is lost to assistive tech. So:
+
+- **Never split a link, a button, or any text containing one.** Split the heading next to it, not the control.
+- **When the animated text must contain a link**, split with `aria: "hidden"`, so the whole split element is hidden, and put an untouched copy of the same markup beside it, visually hidden, for screen readers.
+- **Check it with a real screen reader.** VoiceOver on macOS and iOS at least. Support for labels on non-interactive elements varies, and a label that reads in one browser can be skipped in another.
+- **The text is readable without JavaScript.** SplitText runs on markup that's already there. Don't ship the text empty and inject it.
+
 ## FLIP Animations
 
 FLIP (First, Last, Invert, Play) animates a layout change by measuring before and after and animating a transform between them: reordering, reparenting, and size changes without animating `width`, `height`, or position.

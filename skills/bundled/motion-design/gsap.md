@@ -16,7 +16,7 @@ Motion is the only design property that exists in time. A bad animation isn't re
 4. **Timing functions are named tokens.** No inline `cubic-bezier()`, bare duration, or spring constant at a call site. A token is the only way a motion language stays consistent and gets retuned in one place.
 5. **Springs for user-triggered motion, ease curves for system-triggered motion.** The reason is below.
 6. **Never linear for UI transitions.** Linear is right in exactly two places: continuous loops, and scroll-linked animation, where scroll position is the clock and any easing fights the user's finger.
-7. **Honor reduced motion on every platform.** Replace spatial motion with a fade or an instant change. Don't remove the feedback itself.
+7. **Honor reduced motion on every platform.** Show the final state: replace spatial motion with a fade or an instant change. A shorter version of the same travel doesn't count. Don't remove the feedback itself.
 
 ### Quick Reference
 
@@ -28,8 +28,9 @@ Load only the file for the platform or library in play.
 | Spring physics vocabulary, animation principles applied to UI, why reduced motion matters | [reference/foundations.md](foundations.md) |
 | Web: `linear()` springs, `@starting-style` entry/exit, intrinsic-size animation, Web Animations API, scroll-driven animations, View Transitions, `prefers-reduced-motion` | [reference/web-css-transitions.md](web-css-transitions.md) |
 | GSAP timelines, ScrollTrigger, SplitText, Flip, `useGSAP`, `gsap.matchMedia()`, cleanup; Lenis | [reference/gsap.md](gsap.md) |
-| Three.js: WebGLRenderer vs WebGPURenderer, scene setup, DOM-canvas sync, scroll-driven camera, materials, lighting, disposal | [reference/threejs-core.md](threejs-core.md) |
+| Three.js: WebGLRenderer vs WebGPURenderer, scene setup, sizing from the canvas, pixel ratio with post-processing, DOM-canvas sync, scroll-driven camera, materials, lighting, disposal | [reference/threejs-core.md](threejs-core.md) |
 | Three.js: post-processing on both renderers, style-specific GLSL, particles | [reference/threejs-shaders-particles.md](threejs-shaders-particles.md) |
+| Web performance and lifecycle: measuring what runs, pausing offscreen CSS and loops, the no-JS first frame and poster fallbacks, WebGL context loss, teardown and leak checklist, route-cycle verification | [reference/performance-and-lifecycle.md](performance-and-lifecycle.md) |
 | SwiftUI: springs, gestures and velocity, keyframes, phases, shared-element and navigation transitions, symbol effects, reordering | [reference/ios-swiftui.md](ios-swiftui.md) |
 | Compose: `AnimationSpec`, `MotionScheme`, animation APIs, shared elements, decay, performance | [reference/android-compose.md](android-compose.md) |
 
@@ -216,6 +217,13 @@ SplitText.create(".headline", {
 ```
 
 Split only what you animate. Every char is a DOM node. Without `autoSplit`, wait for `document.fonts.ready` first or the line breaks will be wrong. Leave the default `aria: "auto"` on. It labels the element with the full text and hides the fragments from screen readers.
+
+That label is plain text. Anything inside the split element that has meaning of its own (a link, an `<abbr>`, emphasis a screen reader announces) is lost to assistive tech. So:
+
+- **Never split a link, a button, or any text containing one.** Split the heading next to it, not the control.
+- **When the animated text must contain a link**, split with `aria: "hidden"`, so the whole split element is hidden, and put an untouched copy of the same markup beside it, visually hidden, for screen readers.
+- **Check it with a real screen reader.** VoiceOver on macOS and iOS at least. Support for labels on non-interactive elements varies, and a label that reads in one browser can be skipped in another.
+- **The text is readable without JavaScript.** SplitText runs on markup that's already there. Don't ship the text empty and inject it.
 
 ### FLIP Animations
 

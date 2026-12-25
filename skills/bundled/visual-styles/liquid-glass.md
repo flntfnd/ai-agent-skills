@@ -55,6 +55,7 @@ Native: platform APIs only. No web views, no PNGs standing in for an effect. Web
 | 13. Texture / Tactile | Grain on every surface at differentiated intensities, warm desaturated "printed" palette | [texture-tactile.md](texture-tactile.md) |
 | 14. Retro Computing | One committed era: phosphor terminal with scanlines, bevelled window chrome, or early web | [retro-computing.md](retro-computing.md) |
 | 15. Calm / Anti-Distraction | Extreme whitespace, three colors, near-invisible navigation, opacity-only motion | [calm-anti-distraction.md](calm-anti-distraction.md) |
+| 16. Skeuomorphism | Controls shaped like their physical objects, lit from one source above: raised caps, recessed wells, knobs, faders | [skeuomorphism.md](skeuomorphism.md) |
 
 ### Telling Neighbors Apart
 
@@ -66,6 +67,7 @@ The pairs that get confused, and the deciding trait. Each file's "Not to be conf
 - **Futuristic vs Retro Computing**: crisp, forward-looking, multi-accent glow vs a lo-fi period screen.
 - **Neumorphism vs Claymorphism**: elements that match the background, shaped by paired shadows vs inflated elements with their own pastel fill.
 - **Texture / Tactile vs a grain accent**: differentiated material on every surface vs one faint global layer inside another style.
+- **Skeuomorphism vs Neumorphism**: controls with their own materials and a light from above vs everything in the background color, shaped by paired shadows.
 - **Bento vs a card grid**: unequal tiles where size means importance vs equal tiles.
 
 ### Cross-Style Rules

@@ -99,5 +99,7 @@ SPEC={
  'visual_styles__neumorphism__0':{'params':'interaction: MutableInteractionSource, shape: Shape, toneLight: Color, toneDark: Color','imports':['androidx.compose.ui.graphics.shadow.Shadow']},
  'visual_styles__organic_biomorphic__0':{'params':'blobRounding: List<CornerRounding>, gradientForest: List<Color>, blobInset: Dp','imports':['androidx.graphics.shapes.RoundedPolygon','androidx.graphics.shapes.CornerRounding','androidx.graphics.shapes.toPath']},
  'visual_styles__retro_computing__0':{'params':'scanlinePeriod: Dp, scanlineColor: Color'},
+ 'visual_styles__skeuomorphism__0':{'params':f'interaction: MutableInteractionSource, shape: Shape, toneLight: Color, toneDark: Color, contactOffset: Dp, onClick: {F0}','tokens':['tokens.motion'],
+   'imports':['androidx.compose.ui.graphics.shadow.Shadow']},
  'visual_styles__texture_tactile__0':{'params':'grainMedium: Float'},
 }

@@ -65,6 +65,11 @@ What each tell looks like, the narrow case where a legitimate version exists, an
 | No human anywhere on a page selling to humans: no founder, team, customer, or real face | Products where people truly aren't the point (an API, a library) | Who made it and who uses it, real and with permission |
 | The stock pricing table: Starter $0, Pro $29, Enterprise "Custom," identical checkmark lists | Real tiers that happen to look like that | The real plans, with the real differences leading. If pricing isn't set, a marked placeholder |
 | An FAQ accordion added because landing pages have one | Real questions real customers asked | Answer the questions in the page itself. If an FAQ exists, it holds real questions |
+| A section that looks imported: its own type, radius, palette, density, or motion, unlike the rest of the page | None | Every section inherits the page's tokens. A section that needs different ones needs a reason written down |
+| Several unrelated style ideas on one page (glass hero, brutalist cards, editorial footer) with no hierarchy between them | A chosen style that defines a contrast on purpose | One direction. A second idea only where the direction contract allows it, per `design-exploration` |
+| A reference copied literally: its layout, its type, its signature moves, with the copy swapped | A design I handed over | Take the principle the reference shows and rebuild it for this product. `code-audit` (`reference/originality.md`) checks how close the result sits |
+| Stock photography standing in as product evidence | Editorial photography that isn't claiming to show the product or its customers | Real photos of the real product, people, and place, or a marked placeholder |
+| Generated imagery shipped without checking it: hands, text in the image, logos, lighting, context | None, on a surface that claims to show reality | Real imagery. Where generated art is the brand's chosen medium, check every image as closely as a photo |
 
 ## Components
 
@@ -80,6 +85,8 @@ What each tell looks like, the narrow case where a legitimate version exists, an
 | An "Ask AI anything..." input bar with a sparkle icon and a "Run" button | The product's actual AI input, wired to the real feature | Remove it if it isn't the feature. If it is, design it like any other input |
 | Sparkle (✨, SF Symbol `sparkles`, Material `auto_awesome`) as decoration | The platform's own symbol on a feature that really is generative AI, in the place the platform uses it | No sparkle. A generative feature is named by what it does |
 | A brand mark that is an emoji or a glyph | None | The real logo, or the name set in type. Never invent a brand mark |
+| Icons from several families mixed on one surface: different stroke weights, fills, corner styles | None | One icon set, at one weight and grid, per platform |
+| A brand mark approximated in text or redrawn as an invented SVG when the official asset exists | None | The official asset, from the brand's own press or design kit |
 | A component kit as installed: shadcn/ui or Tailwind UI with its default theme (zinc neutrals, default radius, default ring), Lucide line icons on every card (sparkles, rocket, shield, zap) | A kit used as primitives and themed entirely from the project's tokens | The kit's structure with the project's tokens. Icons only where they label something, from one chosen set |
 
 ## Unfinished Defaults

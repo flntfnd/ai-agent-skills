@@ -518,6 +518,7 @@ When the user asks for reduced motion:
 - **Scroll-linked motion goes.** No parallax, no scroll-driven transforms, no pinned or scrubbed sequences. Content sits in its final position. Smooth scrolling is off.
 - **Autoplaying and looping decoration stops.** A spinner that says "working" can stay.
 - **Feedback stays.** Color, opacity, and state changes still happen. Reduced motion never means a control gives no response.
+- **The final state, not a faster animation.** Shortening the same travel isn't reduced motion: the vestibular trigger is the movement, not its length. And skipping an animation lands on where it would have ended, never on where it started. Content that waits for an entrance animation is already in place.
 
 Android's "Remove animations" goes further. It zeroes the animator duration scale, so Compose animations jump to their end state and no substitute fade runs. See [android-compose.md](../motion-design/android-compose.md#reduce-motion).
 

@@ -7,6 +7,7 @@ Motion that performs activity instead of reporting it, and controls that look in
 - [Fake Liveness](#fake-liveness)
 - [Decorative Motion](#decorative-motion)
 - [Fake Interactivity](#fake-interactivity)
+- [Reduced Motion Done Wrong](#reduced-motion-done-wrong)
 - [The Test](#the-test)
 
 ## Fake Liveness
@@ -36,6 +37,11 @@ Motion that performs activity instead of reporting it, and controls that look in
 | Animated gradient text or gradient borders that shift hue | None | Solid color |
 | Meteors, shooting stars, beams, or lines that chase the scroll or the cursor | None | A still page |
 | Content that only appears after a scroll-triggered animation, so a fast scroll, a failed script, or Reduce Motion leaves gaps | None | Content present in the HTML and visible by default. Motion, if any, enhances what's already there |
+| Bounce or elastic easing on ordinary state changes: a toggle, a tab switch, a list update | A spring with overshoot on a gesture-driven element, from the spring tokens | The spring or ease token the state change calls for, per `motion-design` |
+| Scale or rotate on image hover by default | An image that is a link, where the change marks the target | No hover motion on images. A link's hover state lives on the link |
+| Parallax layers moving at different speeds behind text | A scrubbed sequence the design specifies, with the text on a still layer | Still layers under text. Depth, if any, on imagery away from reading |
+| A pinned scroll story that holds the reader longer than its content earns | None | Pin only as long as the content changes. If the pinned frame doesn't change for a screen of scrolling, unpin it |
+| Several perpetual animations running at once | One ambient loop the design specifies, paused off screen | At most one, and only when it reports something |
 
 ## Fake Interactivity
 
@@ -48,6 +54,16 @@ Motion that performs activity instead of reporting it, and controls that look in
 | Scroll-jacking: the page takes over the wheel or the swipe, snaps between panels, or scrolls at its own speed | A full-screen presentation the person entered on purpose, with a way out | Native scrolling. Scroll-driven effects, if any, follow the scroll, never replace it |
 | Menus, actions, or key information that only appear on hover | Secondary affordances that also appear on focus and have a touch equivalent | Visible controls. Anything shown on hover is also reachable by focus and by touch |
 | Spinners or skeletons on a timer with no request behind them, "to feel like it's working" | None | Show loading only while something is loading |
+| Smooth scrolling added without checking what it breaks: anchors, keyboard scrolling, find in page, scroll restoration on back | A smoothed scroll the design asks for, built on native scroll (Lenis), checked against each of those | Native scrolling. With Lenis, test every one of those before calling it done. One smooth-scroll engine per page, never two |
+| Transitions that block input until they finish | None | Interruptible motion. Input is accepted the moment the user acts |
+
+## Reduced Motion Done Wrong
+
+| Tell | Instead |
+| --- | --- |
+| Reduce Motion only shortens the animation: the same travel, the same parallax, faster | The final state, shown directly. Spatial motion becomes a fade or an instant change, per `motion-design` (`reference/cross-platform-tokens.md`) |
+| Reduce Motion skips the animation and leaves the content at its start state | The end state is the resting state. Skipping an animation lands on where it would have ended |
+| Reduce Motion turns off feedback along with travel | Color, opacity, and state changes stay |
 
 ## The Test
 

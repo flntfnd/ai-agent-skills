@@ -2,7 +2,7 @@
 
 Does the right skill load for a request a real person would type? An agent decides from `name`, `description` and `when_to_use` alone, so this is a test of those three fields.
 
-- `cases.json`: 96 requests, each with the skills that should load.
+- `cases.json`: 101 requests, each with the skills that should load.
 - `run.mjs`: runs them through Claude Code and reports what loaded.
 - `RESULTS.md`: the last recorded run, with a diagnosis for every failure.
 

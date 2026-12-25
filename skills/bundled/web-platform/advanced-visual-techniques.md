@@ -29,7 +29,7 @@ Load the one or two files the task needs. Not the whole set.
 | WCAG 2.2 AA, contrast, focus, ARIA, form errors, user preferences, testing | [reference/accessibility.md](accessibility.md) |
 | Touch targets, safe areas, pointer input, PWA | [reference/mobile-web.md](mobile-web.md) |
 | Security headers, CSP, input validation, Core Web Vitals, bundles | [reference/security-performance.md](security-performance.md) |
-| Blend modes, clip-path, filters, custom cursor, SVG, Canvas 2D | [reference/advanced-visual-techniques.md](advanced-visual-techniques.md) |
+| Blend modes, clip-path, filters, masks and edge fades, progressive blur, custom cursor, SVG, Canvas 2D | [reference/advanced-visual-techniques.md](advanced-visual-techniques.md) |
 | Baseline status of every web feature the skills name, support policy, fallbacks | [reference/browser-compatibility.md](browser-compatibility.md) |
 
 Other skills own the rest. Motion tokens and CSS motion technique: `motion-design`. Palette values: `color-system`. Token names: `figma-design-system` (`reference/token-architecture.md`). Style languages: `visual-styles`. Anything on Railway, including the Supabase secret key and JWT verification: `backend-conventions`. Keystatic on Astro sites: `site-content-editing`.
@@ -104,6 +104,7 @@ Two rules cover everything here. Decorative motion sits inside `@media (prefers-
 - [Blend Modes](#blend-modes)
 - [clip-path and shape()](#clip-path-and-shape)
 - [Filters](#filters)
+- [Masks and Progressive Blur](#masks-and-progressive-blur)
 - [Custom Cursor](#custom-cursor)
 - [SVG](#svg)
 - [Canvas 2D](#canvas-2d)
@@ -179,6 +180,93 @@ Grain over a surface (Neo-Minimalism, Texture) is a pseudo-element with an inlin
 - `backdrop-filter` needs a partly transparent background to show anything. Contrast-check text over it against the worst-case content behind. Give it an opaque fallback under `prefers-reduced-transparency`.
 - A filter creates a stacking context and a containing block for fixed-position descendants. A `position: fixed` child of a filtered element stops being fixed to the viewport.
 - Blur cost grows with radius and area. A full-viewport animated `backdrop-filter` is the usual cause of dropped frames on phones.
+
+### Masks and Progressive Blur
+
+`mask-image` hides part of an element by an image's alpha. Anything that paints an image works as the mask, gradients included. Opaque parts of the mask show the element, transparent parts hide it. The colors in a mask gradient only carry alpha, so `black` and `transparent` here are mask values, not palette colors.
+
+An edge fade on a horizontal scroller, so items read as continuing past the edge:
+
+```css
+:root {
+    --effect-fade-length: 3rem;
+}
+
+.scroller-fade {
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        black var(--effect-fade-length),
+        black calc(100% - var(--effect-fade-length)),
+        transparent
+    );
+}
+```
+
+The fade hides real content at both ends, including the first item before any scrolling and the last item at the end. Pair it with `scroll-padding-inline` and inline padding at least as wide as the fade, so an item can always scroll fully into the clear area. Never fade text that has nowhere to scroll.
+
+A progressive blur goes from sharp to heavily blurred across a band, the way a lens loses focus, instead of a single blur with a hard edge. One `backdrop-filter` can't vary across its area, so stack layers. Each one doubles the blur of the last and is masked to its own overlapping band:
+
+```html
+<div class="progressive-blur" aria-hidden="true">
+    <div></div><div></div><div></div><div></div>
+</div>
+```
+
+```css
+:root {
+    --progressive-blur-size: 6rem;
+    --effect-blur-step-1: 1px;
+    --effect-blur-step-2: 2px;
+    --effect-blur-step-3: 4px;
+    --effect-blur-step-4: 8px;
+}
+
+/* Sits under a sticky header: strongest at the top edge, gone by the bottom of the band */
+.progressive-blur {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 0;
+    block-size: var(--progressive-blur-size);
+    pointer-events: none;
+
+    & > * {
+        position: absolute;
+        inset: 0;
+    }
+
+    & > :nth-child(1) {
+        backdrop-filter: blur(var(--effect-blur-step-1));
+        mask-image: linear-gradient(to top, transparent 0%, black 12.5%, black 37.5%, transparent 50%);
+    }
+    & > :nth-child(2) {
+        backdrop-filter: blur(var(--effect-blur-step-2));
+        mask-image: linear-gradient(to top, transparent 12.5%, black 37.5%, black 62.5%, transparent 75%);
+    }
+    & > :nth-child(3) {
+        backdrop-filter: blur(var(--effect-blur-step-3));
+        mask-image: linear-gradient(to top, transparent 37.5%, black 62.5%, black 87.5%, transparent 100%);
+    }
+    & > :nth-child(4) {
+        backdrop-filter: blur(var(--effect-blur-step-4));
+        mask-image: linear-gradient(to top, transparent 62.5%, black 87.5%);
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .progressive-blur > * {
+        backdrop-filter: none;
+    }
+    .progressive-blur {
+        background: linear-gradient(to bottom, var(--color-semantic-background-primary), transparent);
+    }
+}
+```
+
+- **Where it belongs.** Under a sticky header, a toolbar, or a bottom bar, where content scrolls beneath the navigation layer. Not on content cards. A blur on every surface is the glass tell in `anti-slop`.
+- **Cost.** Each layer is its own backdrop pass over the band. Four layers is the ceiling on phones. Keep the band short, never animate the blur, and check scrolling on a mid-range phone.
+- **Contrast.** Text sitting on the band needs its contrast checked against the worst content that can scroll under it.
+- **Each band overlaps its neighbors** so no seam shows between blur levels. Changing the number of layers means re-spacing every stop.
 
 ### Custom Cursor
 

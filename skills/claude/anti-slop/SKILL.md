@@ -1,6 +1,6 @@
 ---
 name: anti-slop
-description: The list of AI tells that never ship -- the visual, motion, copy, fake-proof, and code patterns that make work read as unattended model output, each with what to do instead. Covers purple-to-cyan gradients and gradient text, glow halos and ambient orbs, glass cards everywhere, nested cards, fat colored left borders, emoji icon squircles, eyebrow pills, the one italic serif word, marker underlines, bento-by-default, the three-card feature grid, pulsing status dots tied to nothing, shimmer and rotating border beams, count-up stats, logo marquees, fake testimonials and invented numbers, sparkle emoji, "it's not just X, it's Y" and the rest of the prose tropes, unthemed component kits, scaffold and chat leftovers, emoji-narrated code comments, and their SwiftUI and Compose equivalents. Includes the override rule (only a named instruction from me lifts a ban), grep patterns, and a pre-ship check.
+description: The list of AI tells that never ship -- the visual, motion, copy, fake-proof, and code patterns that make work read as unattended model output, each with what to do instead. Covers purple-to-cyan gradients and gradient text, glow halos and ambient orbs, glass cards everywhere, nested cards, fat colored left borders, emoji icon squircles, eyebrow pills, the one italic serif word, marker underlines, bento-by-default, the three-card feature grid, pulsing status dots tied to nothing, shimmer and rotating border beams, count-up stats, logo marquees, fake testimonials and invented numbers, sparkle emoji, "it's not just X, it's Y" and the rest of the prose tropes, unthemed component kits, scaffold and chat leftovers, emoji-narrated code comments, layout and production defects nobody looked at (clipped popovers, wrapped buttons, content stuck invisible), and their SwiftUI and Compose equivalents. Includes the override rule (only a named instruction from me lifts a ban), grep patterns, and a pre-ship check.
 when_to_use: Use whenever building, restyling, or reviewing any UI, page, screen, component, or design file, writing or editing interface or marketing copy, or writing, reviewing, or cleaning up code comments, log lines, or commit messages (emoji in comments, comments that narrate the code), on any platform -- and whenever asked whether something looks AI-generated, generic, vibecoded, or like slop.
 ---
 
@@ -81,6 +81,15 @@ One line each. The reference files have the reasoning, the legitimate version, a
 - Invented metrics: 99.99% uptime, 10x faster, 14.8M+ users, +420% YoY, "Join 50,000+ teams."
 - Certification badges the product doesn't hold.
 
+**Layout and production defects** ([reference/layout-and-production.md](reference/layout-and-production.md))
+- A heading closer to the section above than to its own content. One spacing value everywhere. Marketing spacing on a dashboard.
+- A border and a diffuse shadow on the same edge. Popovers clipped by `overflow`. Sticky layers covering content or focus.
+- Button labels wrapping to two lines. Centered or justified paragraphs.
+- Dark mode as black plus neon. Status colors as decoration. Color as the only signal.
+- Equal primary actions. A destructive action styled as routine. A selected state drawn as a stray outline.
+- Content stuck at opacity 0 when a script doesn't run. No first frame without JavaScript. Layouts that only work with placeholder-length text.
+- "Done" said from the source, without looking at the render.
+
 **Code** ([reference/code.md](reference/code.md))
 - Emoji in comments, logs, commit messages, and identifiers.
 - Comments narrating the obvious ("Abort safely if element wasn't found!").
@@ -95,6 +104,9 @@ Run this on anything with a UI or copy, on every platform:
 2. **The makeover test.** Ten edits turn a plain, human-made page into generated output (listed in `detection.md`). If the work already looks like the result of those edits, it fails, whatever else is true.
 3. **The cover test.** Cover the product name and logo. If the screen could belong to any product in the category, it's slop even with every ban respected. Fix the structure, not the decoration. `screen-composition.md` and `design-exploration` have the tools.
 4. **The two-tell rule.** Two tells on one screen is a fail, even if each one has an excuse.
+5. **The rendered check.** Look at the result at every width it ships at, in both schemes, with real content, and with a script failing. The defects in `layout-and-production.md` only show there.
+
+Fix with the removal test in `detection.md`: name the tell, state its job, remove it, and add something back only if something real was lost. When hits cluster, fix the decision behind the cluster once.
 
 A finding reports the location, the tell, and the fix in the `code-audit` format. When reviewing, report. When building, fix before saying it's done.
 
@@ -102,7 +114,7 @@ A finding reports the location, the tell, and the fix in the `code-audit` format
 
 | Need | Owner |
 | --- | --- |
-| The tells, the override rule, detection | This skill |
+| The tells, layout and production defects, the override rule, detection | This skill |
 | Text budget, eyebrow ban, minimum room, surface modes | `figma-design-system` (`reference/screen-composition.md`) |
 | Direction-level ruts: the four looks models drift to when designing | `design-exploration` (`reference/derive-and-roll.md`) |
 | Styles that legitimately use a pattern on this list | `visual-styles`, one file per style |

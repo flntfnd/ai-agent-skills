@@ -1,6 +1,6 @@
 ---
 name: motion-design
-description: "Cross-platform animation reference for web, iOS/iPadOS/macOS (SwiftUI), and Android (Jetpack Compose), and the canonical definition of the motion tokens (spring, duration, easing) other skills use. Covers the spring-vs-ease decision, duration bounds, and reduced-motion policy; CSS transitions, linear() spring easing, @starting-style entry/exit, scroll-driven animations, View Transitions, Web Animations API; GSAP timelines, ScrollTrigger, SplitText, Flip, useGSAP; Lenis smooth scrolling; Three.js with WebGLRenderer or WebGPURenderer/TSL, post-processing, GLSL shaders, particles; SwiftUI springs, keyframe and phase animators, matchedGeometryEffect, navigation transitions, symbol effects; Compose AnimationSpec, shared elements, and Material 3 Expressive MotionScheme. Use when implementing, reviewing, or specifying UI motion, transitions, springs, easing curves, scroll animations, parallax, shared-element or page transitions, kinetic typography, micro-interactions, or WebGL/WebGPU shader effects."
+description: "Cross-platform animation reference for web, SwiftUI, and Jetpack Compose, and the canonical definition of the motion tokens (spring, duration, easing). Covers the spring-vs-ease decision, duration bounds, and reduced-motion policy; CSS transitions, linear() springs, @starting-style, scroll-driven animations, View Transitions, Web Animations API; GSAP timelines, ScrollTrigger, SplitText, Flip; Lenis; Three.js with WebGLRenderer or WebGPURenderer, post-processing, pixel ratio, context loss, shaders, particles; web animation performance and lifecycle (offscreen pausing, teardown, leak checks); SwiftUI springs, keyframes, transitions; Compose AnimationSpec and MotionScheme. Use when implementing, reviewing, or specifying UI motion, transitions, springs, easing, scroll animations, parallax, page transitions, kinetic typography, micro-interactions, or WebGL/WebGPU effects, or when an animated page is janky, drains battery, leaks, or shows a blank canvas."
 ---
 
 # Motion Design
@@ -15,7 +15,7 @@ Motion is the only design property that exists in time. A bad animation isn't re
 4. **Timing functions are named tokens.** No inline `cubic-bezier()`, bare duration, or spring constant at a call site. A token is the only way a motion language stays consistent and gets retuned in one place.
 5. **Springs for user-triggered motion, ease curves for system-triggered motion.** The reason is below.
 6. **Never linear for UI transitions.** Linear is right in exactly two places: continuous loops, and scroll-linked animation, where scroll position is the clock and any easing fights the user's finger.
-7. **Honor reduced motion on every platform.** Replace spatial motion with a fade or an instant change. Don't remove the feedback itself.
+7. **Honor reduced motion on every platform.** Show the final state: replace spatial motion with a fade or an instant change. A shorter version of the same travel doesn't count. Don't remove the feedback itself.
 
 ## Quick Reference
 
@@ -27,8 +27,9 @@ Load only the file for the platform or library in play.
 | Spring physics vocabulary, animation principles applied to UI, why reduced motion matters | [reference/foundations.md](reference/foundations.md) |
 | Web: `linear()` springs, `@starting-style` entry/exit, intrinsic-size animation, Web Animations API, scroll-driven animations, View Transitions, `prefers-reduced-motion` | [reference/web-css-transitions.md](reference/web-css-transitions.md) |
 | GSAP timelines, ScrollTrigger, SplitText, Flip, `useGSAP`, `gsap.matchMedia()`, cleanup; Lenis | [reference/gsap.md](reference/gsap.md) |
-| Three.js: WebGLRenderer vs WebGPURenderer, scene setup, DOM-canvas sync, scroll-driven camera, materials, lighting, disposal | [reference/threejs-core.md](reference/threejs-core.md) |
+| Three.js: WebGLRenderer vs WebGPURenderer, scene setup, sizing from the canvas, pixel ratio with post-processing, DOM-canvas sync, scroll-driven camera, materials, lighting, disposal | [reference/threejs-core.md](reference/threejs-core.md) |
 | Three.js: post-processing on both renderers, style-specific GLSL, particles | [reference/threejs-shaders-particles.md](reference/threejs-shaders-particles.md) |
+| Web performance and lifecycle: measuring what runs, pausing offscreen CSS and loops, the no-JS first frame and poster fallbacks, WebGL context loss, teardown and leak checklist, route-cycle verification | [reference/performance-and-lifecycle.md](reference/performance-and-lifecycle.md) |
 | SwiftUI: springs, gestures and velocity, keyframes, phases, shared-element and navigation transitions, symbol effects, reordering | [reference/ios-swiftui.md](reference/ios-swiftui.md) |
 | Compose: `AnimationSpec`, `MotionScheme`, animation APIs, shared elements, decay, performance | [reference/android-compose.md](reference/android-compose.md) |
 

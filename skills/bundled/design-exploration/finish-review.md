@@ -356,6 +356,15 @@ One line each. The reference files have the reasoning, the legitimate version, a
 - Invented metrics: 99.99% uptime, 10x faster, 14.8M+ users, +420% YoY, "Join 50,000+ teams."
 - Certification badges the product doesn't hold.
 
+**Layout and production defects** ([reference/layout-and-production.md](../anti-slop/layout-and-production.md))
+- A heading closer to the section above than to its own content. One spacing value everywhere. Marketing spacing on a dashboard.
+- A border and a diffuse shadow on the same edge. Popovers clipped by `overflow`. Sticky layers covering content or focus.
+- Button labels wrapping to two lines. Centered or justified paragraphs.
+- Dark mode as black plus neon. Status colors as decoration. Color as the only signal.
+- Equal primary actions. A destructive action styled as routine. A selected state drawn as a stray outline.
+- Content stuck at opacity 0 when a script doesn't run. No first frame without JavaScript. Layouts that only work with placeholder-length text.
+- "Done" said from the source, without looking at the render.
+
 **Code** ([reference/code.md](../anti-slop/code.md))
 - Emoji in comments, logs, commit messages, and identifiers.
 - Comments narrating the obvious ("Abort safely if element wasn't found!").
@@ -370,6 +379,9 @@ Run this on anything with a UI or copy, on every platform:
 2. **The makeover test.** Ten edits turn a plain, human-made page into generated output (listed in `detection.md`). If the work already looks like the result of those edits, it fails, whatever else is true.
 3. **The cover test.** Cover the product name and logo. If the screen could belong to any product in the category, it's slop even with every ban respected. Fix the structure, not the decoration. `screen-composition.md` and `design-exploration` have the tools.
 4. **The two-tell rule.** Two tells on one screen is a fail, even if each one has an excuse.
+5. **The rendered check.** Look at the result at every width it ships at, in both schemes, with real content, and with a script failing. The defects in `layout-and-production.md` only show there.
+
+Fix with the removal test in `detection.md`: name the tell, state its job, remove it, and add something back only if something real was lost. When hits cluster, fix the decision behind the cluster once.
 
 A finding reports the location, the tell, and the fix in the `code-audit` format. When reviewing, report. When building, fix before saying it's done.
 
@@ -377,7 +389,7 @@ A finding reports the location, the tell, and the fix in the `code-audit` format
 
 | Need | Owner |
 | --- | --- |
-| The tells, the override rule, detection | This skill |
+| The tells, layout and production defects, the override rule, detection | This skill |
 | Text budget, eyebrow ban, minimum room, surface modes | `figma-design-system` (`reference/screen-composition.md`) |
 | Direction-level ruts: the four looks models drift to when designing | `design-exploration` (`reference/derive-and-roll.md`) |
 | Styles that legitimately use a pattern on this list | `visual-styles`, one file per style |

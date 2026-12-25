@@ -20,6 +20,8 @@ Baseline is iOS 27 / iPadOS 27 / macOS 27 Golden Gate, built with the Xcode 27 S
 | Navigation & components | Tab bars and tab roles, search, iPad and Mac sidebars, toolbars (grouping, overflow, pinning, minimization), menus, sheets, floating actions, inactive windows, foldable layout | [reference/navigation-components.md](navigation-components.md) |
 | Accessibility | Reduce Transparency, Increase Contrast, Reduce Motion, the Liquid Glass slider, Dynamic Type, VoiceOver, contrast on glass, touch targets | [reference/accessibility.md](accessibility.md) |
 | Custom rendering | SwiftUI Canvas, `@Animatable` shapes, `AttributedString` typography, shader effects, Metal | [reference/custom-rendering.md](custom-rendering.md) |
+| Performance | Choosing an Instruments template by symptom, Release builds on device, scheme diagnostics, `OSSignposter` intervals, field data from the Organizer and `MetricManager`, a review checklist. `xctrace` mechanics are the `xcode-integration:xctrace` skill | [reference/performance.md](performance.md) |
+| Web content | Hosting a bundled web build with SwiftUI `WebView` and `WebPage`: custom URL scheme, navigation decider, `callJavaScript`, script messages without a retain cycle, process termination, App Review limits | [reference/web-content.md](web-content.md) |
 | Design file frames | iPhone and iPad frame structure, safe areas, and layer order for Figma work | [reference/design-file-frames.md](design-file-frames.md) |
 | Platform status | Current OS, Xcode, and Swift versions with dates, the 26 to 27 design and API delta, names that changed before release, deprecations | [reference/platform-status.md](platform-status.md) |
 
@@ -407,6 +409,7 @@ When the user asks for reduced motion:
 - **Scroll-linked motion goes.** No parallax, no scroll-driven transforms, no pinned or scrubbed sequences. Content sits in its final position. Smooth scrolling is off.
 - **Autoplaying and looping decoration stops.** A spinner that says "working" can stay.
 - **Feedback stays.** Color, opacity, and state changes still happen. Reduced motion never means a control gives no response.
+- **The final state, not a faster animation.** Shortening the same travel isn't reduced motion: the vestibular trigger is the movement, not its length. And skipping an animation lands on where it would have ended, never on where it started. Content that waits for an entrance animation is already in place.
 
 Android's "Remove animations" goes further. It zeroes the animator duration scale, so Compose animations jump to their end state and no substitute fade runs. See [android-compose.md](../motion-design/android-compose.md#reduce-motion).
 

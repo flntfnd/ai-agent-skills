@@ -81,6 +81,15 @@ One line each. The reference files have the reasoning, the legitimate version, a
 - Invented metrics: 99.99% uptime, 10x faster, 14.8M+ users, +420% YoY, "Join 50,000+ teams."
 - Certification badges the product doesn't hold.
 
+**Layout and production defects** ([reference/layout-and-production.md](layout-and-production.md))
+- A heading closer to the section above than to its own content. One spacing value everywhere. Marketing spacing on a dashboard.
+- A border and a diffuse shadow on the same edge. Popovers clipped by `overflow`. Sticky layers covering content or focus.
+- Button labels wrapping to two lines. Centered or justified paragraphs.
+- Dark mode as black plus neon. Status colors as decoration. Color as the only signal.
+- Equal primary actions. A destructive action styled as routine. A selected state drawn as a stray outline.
+- Content stuck at opacity 0 when a script doesn't run. No first frame without JavaScript. Layouts that only work with placeholder-length text.
+- "Done" said from the source, without looking at the render.
+
 **Code** ([reference/code.md](code.md))
 - Emoji in comments, logs, commit messages, and identifiers.
 - Comments narrating the obvious ("Abort safely if element wasn't found!").
@@ -95,6 +104,9 @@ Run this on anything with a UI or copy, on every platform:
 2. **The makeover test.** Ten edits turn a plain, human-made page into generated output (listed in `detection.md`). If the work already looks like the result of those edits, it fails, whatever else is true.
 3. **The cover test.** Cover the product name and logo. If the screen could belong to any product in the category, it's slop even with every ban respected. Fix the structure, not the decoration. `screen-composition.md` and `design-exploration` have the tools.
 4. **The two-tell rule.** Two tells on one screen is a fail, even if each one has an excuse.
+5. **The rendered check.** Look at the result at every width it ships at, in both schemes, with real content, and with a script failing. The defects in `layout-and-production.md` only show there.
+
+Fix with the removal test in `detection.md`: name the tell, state its job, remove it, and add something back only if something real was lost. When hits cluster, fix the decision behind the cluster once.
 
 A finding reports the location, the tell, and the fix in the `code-audit` format. When reviewing, report. When building, fix before saying it's done.
 
@@ -102,7 +114,7 @@ A finding reports the location, the tell, and the fix in the `code-audit` format
 
 | Need | Owner |
 | --- | --- |
-| The tells, the override rule, detection | This skill |
+| The tells, layout and production defects, the override rule, detection | This skill |
 | Text budget, eyebrow ban, minimum room, surface modes | `figma-design-system` (`reference/screen-composition.md`) |
 | Direction-level ruts: the four looks models drift to when designing | `design-exploration` (`reference/derive-and-roll.md`) |
 | Styles that legitimately use a pattern on this list | `visual-styles`, one file per style |
@@ -176,6 +188,11 @@ What each tell looks like, the narrow case where a legitimate version exists, an
 | No human anywhere on a page selling to humans: no founder, team, customer, or real face | Products where people truly aren't the point (an API, a library) | Who made it and who uses it, real and with permission |
 | The stock pricing table: Starter $0, Pro $29, Enterprise "Custom," identical checkmark lists | Real tiers that happen to look like that | The real plans, with the real differences leading. If pricing isn't set, a marked placeholder |
 | An FAQ accordion added because landing pages have one | Real questions real customers asked | Answer the questions in the page itself. If an FAQ exists, it holds real questions |
+| A section that looks imported: its own type, radius, palette, density, or motion, unlike the rest of the page | None | Every section inherits the page's tokens. A section that needs different ones needs a reason written down |
+| Several unrelated style ideas on one page (glass hero, brutalist cards, editorial footer) with no hierarchy between them | A chosen style that defines a contrast on purpose | One direction. A second idea only where the direction contract allows it, per `design-exploration` |
+| A reference copied literally: its layout, its type, its signature moves, with the copy swapped | A design I handed over | Take the principle the reference shows and rebuild it for this product. `code-audit` (`reference/originality.md`) checks how close the result sits |
+| Stock photography standing in as product evidence | Editorial photography that isn't claiming to show the product or its customers | Real photos of the real product, people, and place, or a marked placeholder |
+| Generated imagery shipped without checking it: hands, text in the image, logos, lighting, context | None, on a surface that claims to show reality | Real imagery. Where generated art is the brand's chosen medium, check every image as closely as a photo |
 
 ### Components
 
@@ -191,6 +208,8 @@ What each tell looks like, the narrow case where a legitimate version exists, an
 | An "Ask AI anything..." input bar with a sparkle icon and a "Run" button | The product's actual AI input, wired to the real feature | Remove it if it isn't the feature. If it is, design it like any other input |
 | Sparkle (✨, SF Symbol `sparkles`, Material `auto_awesome`) as decoration | The platform's own symbol on a feature that really is generative AI, in the place the platform uses it | No sparkle. A generative feature is named by what it does |
 | A brand mark that is an emoji or a glyph | None | The real logo, or the name set in type. Never invent a brand mark |
+| Icons from several families mixed on one surface: different stroke weights, fills, corner styles | None | One icon set, at one weight and grid, per platform |
+| A brand mark approximated in text or redrawn as an invented SVG when the official asset exists | None | The official asset, from the brand's own press or design kit |
 | A component kit as installed: shadcn/ui or Tailwind UI with its default theme (zinc neutrals, default radius, default ring), Lucide line icons on every card (sparkles, rocket, shield, zap) | A kit used as primitives and themed entirely from the project's tokens | The kit's structure with the project's tokens. Icons only where they label something, from one chosen set |
 
 ### Unfinished Defaults
@@ -220,3 +239,73 @@ The same tells exist in native code. Each is the SwiftUI or Compose version of a
 | Pulsing status | `.symbolEffect(.pulse)` or a repeating animation on a static dot | `rememberInfiniteTransition` on a static dot |
 
 On native, the platform's own component wins over all of these: system materials only where the platform uses them, SF Symbols and Material Symbols for icons, and the system's own status presentation. `apple-platform` and `android-platform` define it.
+
+## Shared definitions
+
+What this file relies on from other skills, copied in so nothing needs looking up.
+
+### From code-audit: Originality Check
+
+Whether work built from a reference has turned into a copy of it. Run it when the work started from a reference (a live site, an app, a screenshot, a Figma community file, a design someone pointed to), and when I ask whether something is too close to its source.
+
+Findings are **originality risks**. They're not legal conclusions. Never call a finding plagiarism or infringement, and never say the work is cleared. The check shows how close the work sits and what to change. Whether something is legally a problem isn't a call this check makes.
+
+##### Contents
+
+- [What's Exempt](#whats-exempt)
+- [How It Runs](#how-it-runs)
+- [Layers](#layers)
+- [Severity](#severity)
+- [Report](#report)
+
+##### What's Exempt
+
+- **A design I handed over.** If my Figma file draws it, it's the spec, not a reference.
+- **Our own products.** Replicating a live app of ours in Figma, per `figma-design-system` (`reference/workflows-and-handoff.md`), copies on purpose.
+- **Platform conventions.** A tab bar, a sidebar, a standard sheet, Material components. Everyone shares these, and the platform skills require them.
+- **Licensed assets used under their license.** Check that the license covers this use, and that attribution is in place where the license requires it.
+
+##### How It Runs
+
+1. **Collect the references.** Only the ones actually supplied or used: URLs, screenshots, files. Name each one. Don't search for lookalikes nobody used.
+2. **Inventory each reference.** List what makes it recognizable: its layout skeleton, signature moves, type pairing, palette, copy lines, illustrations and photos, icons, motion, and any code it ships.
+3. **Mark each item** against the work: **borrowed** (the same expression), **transformed** (the same principle, a different expression), or **absent**.
+4. **Pair the evidence.** Every borrowed finding shows both sides: a screenshot crop from each, the two passages of copy, the two code blocks. A finding without both halves isn't reported.
+5. **Check the history.** For copied text or code, `git log -S '<distinctive string>' --oneline` shows the commit that introduced it, and `git log -p -S` shows what came with it.
+6. **Run the inverse cover test.** Cover both logos. If someone who knows the reference would name it when shown the work, the work is too close as a whole, whatever each item scored.
+
+##### Layers
+
+| Layer | Borrowed looks like | Transformed looks like |
+| --- | --- | --- |
+| Structure | The same section order, grid, and proportions | The same idea (lead with the product, proof second) in a layout built for this content |
+| Signature moves | The reference's one memorable gesture, reproduced | A gesture of this product's own, doing the same job |
+| Type and color | The same pairing and the same palette | A pairing and palette chosen from this product's direction, per `color-system` or the project's own |
+| Copy | Sentences or headlines carried over with the nouns swapped | Copy written from this product's facts |
+| Assets | The reference's images, illustrations, icons, or fonts | Our own assets, or licensed ones |
+| Motion | The same sequence, timing, and choreography | Motion designed for this content, per `motion-design` |
+| Code | Source copied in: CSS, shaders, components | Code written for this project. Copied code under a license that allows it, with its notice kept |
+
+##### Severity
+
+Uses the `code-audit` levels:
+
+- **critical**: the reference's own assets shipping without a license (images, illustrations, fonts, icons), its copy shipping verbatim, or its code shipping without a license that allows it. The work fails the inverse cover test.
+- **warning**: a borrowed signature move, a borrowed structure with the same proportions, or a borrowed type and palette pairing.
+- **minor**: a borrowed detail that's close to common practice: a spacing rhythm, a hover treatment.
+
+##### Report
+
+```
+## Originality
+References: <name and source of each one checked>
+Inverse cover test: pass | fail (<why>)
+
+- [critical] src/app/page.tsx:40 -- hero headline matches reference A's verbatim ("..." vs "..."). Introduced in a1b2c3d. Fix: write from the product's own facts.
+- [warning]  Home, hero frame -- reference A's split hero with the oversized product crop at the same proportions (crops attached). Fix: keep the lead-with-product idea, build a layout for this content.
+
+Transformed: <items that took the principle and changed the expression>
+Unknowns: <anything that couldn't be compared, and why>
+```
+
+Each finding is an originality risk and is labeled as one. It is never a legal conclusion.
