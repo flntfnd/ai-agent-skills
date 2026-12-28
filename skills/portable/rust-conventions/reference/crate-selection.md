@@ -14,14 +14,14 @@ For current best-of-class, check `blessed.rs` or `lib.rs`. For advisories, run `
 
 ## Version snapshot
 
-As of 2026-12-25. This is the only place in the skill with exact versions. It's dated for a reason: re-check crates.io before a pin goes into a manifest.
+As of 2026-12-28. This is the only place in the skill with exact versions. It's dated for a reason: re-check crates.io before a pin goes into a manifest.
 
 | Item | Current | Notes |
 | --- | --- | --- |
 | Rust stable | 1.101.0 | Never pin 1.98.0 or 1.99.0: both had point releases for miscompilations. |
 | Not stable | | Return type notation, `async fn` in `dyn Trait`, `gen` blocks, `try` blocks. |
 | Edition | 2024 | The latest. Needs 1.85 or later. |
-| `tokio` | 1.55.0 | MSRV 1.85. LTS lines: 1.51.x (to March 2027), 1.53.x (to September 2027). Skip 1.54.0. |
+| `tokio` | 1.55.1 | MSRV 1.85. LTS lines: 1.51.x (to March 2027), 1.53.x (to September 2027). Skip 1.54.0. |
 | `tokio-util` | 0.7.20 | |
 | `axum` | 0.8.9 | 0.9 unreleased. |
 | `tower` / `tower-http` | 0.5.3 / 0.7.1 | |
@@ -29,7 +29,7 @@ As of 2026-12-25. This is the only place in the skill with exact versions. It's 
 | `reqwest` | 0.13.5 | |
 | `rustls` | 0.23.49 | The lockfile has to be at or past 0.23.46. Several advisories were fixed in autumn 2026. |
 | `serde` / `serde_json` | 1.0.230 / 1.0.157 | serde_json has to be at or past 1.0.157: RUSTSEC-2026-0650 (parsing a `Value` from untrusted input can overflow the stack), RUSTSEC-2026-0649 (`RawValue` deserialized from a `Map` skipped JSON validation), and RUSTSEC-2026-0659 (non-UTF-8 error message from a `bool` map key). |
-| `thiserror` / `anyhow` | 2.0.24 / 1.0.105 | |
+| `thiserror` / `anyhow` | 2.0.27 / 1.0.105 | |
 | `tracing` / `tracing-subscriber` | 0.1.45 / 0.3.24 | |
 | `opentelemetry`, `opentelemetry_sdk`, `opentelemetry-otlp` | 0.33.1 | Released in lockstep. Keep on one minor. |
 | `tracing-opentelemetry` | 0.34.0 | Pairs with opentelemetry 0.33. |
